@@ -5,11 +5,15 @@ import os
 import sys
 from pathlib import Path
 from typing import Any
+lazy import logging
 
 from diskcache.fanout import FanoutCache
 from django.contrib.auth.hashers import PBKDF2PasswordHasher
 from django.utils.translation import gettext_lazy
 from dotenv import load_dotenv
+lazy import sentry_sdk
+lazy from sentry_sdk.integrations.django import DjangoIntegration
+lazy from sentry_sdk.integrations.logging import LoggingIntegration
 
 BASE_DIR = Path(__file__).resolve().parent.parent
 BUILD_TAG = os.environ.get("BUILD_TAG", "unknown")
@@ -80,16 +84,28 @@ else:
     SENTRY_SDK_ACTIVE = False
 
 if SENTRY_SDK_ACTIVE:
-    import sentry_sdk
-    from sentry_sdk.integrations.django import DjangoIntegration
-
+    # keep sentry-sdk 2.x defaults (send_default_pii=False, error logs as events)
+    _sentry_denylist = ["forwarded", "-ip", "remote-", "via", "-user"]
     sentry_sdk.init(
-        integrations=[DjangoIntegration()],
+        integrations=[
+            DjangoIntegration(),
+            LoggingIntegration(event_level=logging.ERROR, level=None),
+        ],
         dsn=os.environ["SENTRY_DSN"],
         server_name=MAIN_DOMAIN,
         environment=os.environ.get("SENTRY_ENVIRONMENT", "local"),
         release=BUILD_TAG,
         traces_sample_rate=float(os.environ.get("SENTRY_TRACES_SAMPLE_RATE", "0.1")),
+        data_collection={
+            "user_info": False,
+            "http_headers": {
+                "request": {"mode": "denylist", "terms": _sentry_denylist}
+            },
+            "cookies": {"mode": "denylist", "terms": _sentry_denylist},
+            "url_query_params": {"mode": "denylist", "terms": _sentry_denylist},
+            "database_query_data": False,
+            "queues": False,
+        },
     )
 
 ADMINS = [DEFAULT_FROM_EMAIL]
