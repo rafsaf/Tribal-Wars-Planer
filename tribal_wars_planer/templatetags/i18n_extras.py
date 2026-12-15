@@ -14,7 +14,7 @@ def lang_path_next(full_path):
     current active language.
     """
     # 1. Get the current active language code (e.g., 'en', 'pt-br')
-    lang_code = translation.get_language()
+    lang_code = translation.get_language() or "pl"
 
     # 2. Calculate the length of the prefix to remove:
     #    1 (leading slash) + len(lang_code) = prefix_length

@@ -373,7 +373,7 @@ def stripe_checkout_session(request: Request):  # pragma: no cover
         success = reverse("base:payment_done")
         cancel = reverse("base:premium")
         try:
-            language = translation.get_language()
+            language = translation.get_language() or "pl"
             checkout_session = stripe.checkout.Session.create(
                 success_url=f"{scheme}://{host}{success}",
                 cancel_url=f"{scheme}://{host}{cancel}",

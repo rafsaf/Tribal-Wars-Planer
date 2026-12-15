@@ -106,7 +106,7 @@ def add_edit_shipment(request: HttpRequest, pk: int | None = None) -> HttpRespon
                 first_ov.outline_overview_id,
                 show_hidden=first_ov.show_hidden,
                 player=first_ov.player,
-                language=translation.get_language(),
+                language=translation.get_language() or "pl",
                 version=1,
             )
             serializer.is_valid()
@@ -120,7 +120,7 @@ def add_edit_shipment(request: HttpRequest, pk: int | None = None) -> HttpRespon
                     overview.outline_overview_id,
                     show_hidden=overview.show_hidden,
                     player=overview.player,
-                    language=translation.get_language(),
+                    language=translation.get_language() or "pl",
                     version=1,
                 )
                 serializer.is_valid()

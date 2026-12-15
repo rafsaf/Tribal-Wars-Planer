@@ -1024,13 +1024,13 @@ class PeriodForm(forms.ModelForm):
 
     def __init__(self, *args, **kwargs):
         super().__init__(*args, **kwargs)
-        self.fields["status"].choices = [
+        self.fields["status"].choices = [  # type: ignore
             ("", "---"),
-            *[choice for choice in self.fields["status"].choices if choice[0] != ""],
+            *[choice for choice in self.fields["status"].choices if choice[0] != ""],  # type: ignore
         ]
-        self.fields["unit"].choices = [
+        self.fields["unit"].choices = [  # type: ignore
             ("", "---"),
-            *[choice for choice in self.fields["unit"].choices if choice[0] != ""],
+            *[choice for choice in self.fields["unit"].choices if choice[0] != ""],  # type: ignore
         ]
         self.fields["status"].widget.attrs["class"] = "form-control"
         self.fields["unit"].widget.attrs["class"] = "form-control"
