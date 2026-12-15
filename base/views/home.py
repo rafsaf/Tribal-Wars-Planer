@@ -46,7 +46,7 @@ def base_view(request) -> HttpResponse:
 
 def base_documentation(request: HttpRequest):
     """base documentation view"""
-    language = translation.get_language()
+    language = translation.get_language() or "pl"
     if request.path.startswith(language):
         return HttpResponseRedirect(language + request.path.removesuffix("/") + "/")
     raise Http404()

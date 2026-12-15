@@ -150,7 +150,7 @@ def account_restore(request: HttpRequest) -> HttpResponse:
     user = get_object_or_404(User.objects.select_related("profile"), pk=obj.get("pk"))
     profile: Profile = user.profile  # type: ignore
 
-    if int(profile.deleted_at.timestamp()) != obj["iat"]:
+    if profile.deleted_at is None or int(profile.deleted_at.timestamp()) != obj["iat"]:
         return render(request, "base/user/restore.html", context={"expired": True})
 
     if request.method == "POST":
