@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-21 15:11+0100\n"
+"POT-Creation-Date: 2026-12-15 22:18+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -587,6 +587,10 @@ msgid ""
 msgstr ""
 "Se marcado, as mensagens diretas na aba Resultados terão um link seguro para "
 "o planejador"
+
+#: base/forms.py:1298
+msgid "Email"
+msgstr "E-mail"
 
 #: base/models/outline.py:62 base/models/outline.py:69
 #: base/models/target_vertex.py:25 base/models/target_vertex.py:32
@@ -3085,6 +3089,45 @@ msgstr "Código: "
 msgid "Activate account"
 msgstr "Ativar conta"
 
+#: templates/django_registration/activation_form.html:21
+#: templates/django_registration/activation_resend_form.html:7
+#: templates/django_registration/registration_form.html:19
+msgid "Resend activation email"
+msgstr "Reenviar e-mail de ativação"
+
+#: templates/django_registration/activation_resend_done.html:7
+msgid "Activation email sent."
+msgstr "E-mail de ativação enviado."
+
+#: templates/django_registration/activation_resend_done.html:8
+msgid ""
+"If a not activated account exists with the email you entered, you should "
+"receive a new activation link shortly. The link is valid for 24h. Please "
+"check your spam folder too. If your account is already active, use password "
+"recovery instead."
+msgstr ""
+"Se existir uma conta não ativada com o e-mail informado, você receberá um "
+"novo link de ativação em breve. O link é válido por 24h. Verifique também "
+"sua pasta de spam. Se sua conta já estiver ativa, use a recuperação de senha."
+
+#: templates/django_registration/activation_resend_done.html:9
+#: templates/django_registration/registration_form.html:18
+#: templates/two_factor/_wizard_forms.html:13
+msgid "Password recovery"
+msgstr "Recuperação de senha"
+
+#: templates/django_registration/activation_resend_form.html:8
+msgid ""
+"Enter the email address you registered with. If your account is not "
+"activated yet, we will send you a new activation link."
+msgstr ""
+"Digite o endereço de e-mail usado no cadastro. Se sua conta ainda não foi "
+"ativada, enviaremos um novo link de ativação."
+
+#: templates/django_registration/activation_resend_form.html:11
+msgid "Send activation email"
+msgstr "Enviar e-mail de ativação"
+
 #: templates/django_registration/registration_complete.html:7
 msgid "Congratulations, you have successfully registered!"
 msgstr "Parabéns, você se registrou com sucesso!"
@@ -3096,6 +3139,14 @@ msgid ""
 msgstr ""
 "Por favor, verifique seu e-mail, você deve receber o URL de ativação em um "
 "segundo. O link é válido por 24 horas."
+
+#: templates/django_registration/registration_complete.html:12
+msgid "Didn't get the email? Check your spam folder or"
+msgstr "Não recebeu o e-mail? Verifique sua pasta de spam ou"
+
+#: templates/django_registration/registration_complete.html:12
+msgid "resend activation email"
+msgstr "reenvie o e-mail de ativação"
 
 #: templates/django_registration/registration_disallowed.html:9
 msgid ""
@@ -3113,6 +3164,10 @@ msgstr ""
 #: templates/django_registration/registration_form.html:13
 msgid "Create an account"
 msgstr "Criar uma conta"
+
+#: templates/django_registration/registration_form.html:16
+msgid "Already registered?"
+msgstr "Já tem uma conta?"
 
 #: templates/email_delete_account_body.html:4
 #, python-format
@@ -3288,11 +3343,7 @@ msgstr ""
 msgid "You are already logged in as"
 msgstr "Você já está logado como"
 
-#: templates/two_factor/_wizard_forms.html:13
-msgid "Password recovery"
-msgstr "Recuperação de senha"
-
-#: tribal_wars_planer/settings.py:496
+#: tribal_wars_planer/settings.py:512
 msgid "Your Plemiona Planer Login Code"
 msgstr "Seu código de login do Plemiona Planer"
 

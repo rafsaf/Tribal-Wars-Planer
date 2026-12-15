@@ -1,0 +1,12 @@
+{% extends "base/base.html" %}
+{% load i18n %}
+
+{% block content %}
+    <div class="container-md py-5" style="min-height: 70vh; max-width:900px !important; font-size:larger;">
+        <div style="margin-left:-15px;margin-right:-15px;">
+            <h3>{% trans 'Activation email sent.' %}</h3>
+            <p>{% trans 'If a not activated account exists with the email you entered, you should receive a new activation link shortly. The link is valid for 24h. Please check your spam folder too. If your account is already active, use password recovery instead.' %}</p>
+            <p><a href="{% url 'password_reset' %}">{% trans 'Password recovery' %}</a></p>
+        </div>
+    </div>
+{% endblock %}

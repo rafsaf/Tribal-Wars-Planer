@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Tribal-Wars-Planer\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-21 15:11+0100\n"
+"POT-Creation-Date: 2026-12-15 22:18+0100\n"
 "PO-Revision-Date: 2025-09-27 11:36+0200\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: Czech\n"
@@ -581,6 +581,10 @@ msgid ""
 msgstr ""
 "Pokud je zaškrtnuto, přímé zprávy na kartě Výsledky budou mít bezpečný odkaz "
 "na plánovač"
+
+#: base/forms.py:1298
+msgid "Email"
+msgstr "E-mail"
 
 #: base/models/outline.py:62 base/models/outline.py:69
 #: base/models/target_vertex.py:25 base/models/target_vertex.py:32
@@ -2755,8 +2759,8 @@ msgid ""
 "%(start)s -> %(target)s<br>Newbie protection: attacker points %(points)s "
 "differ from target points %(target_points)s by more than %(ratio)s:1."
 msgstr ""
-"%(start)s -> %(target)s<br>Ochrana nováčků: body útočníka %(points)s se "
-"liší od bodů cíle %(target_points)s o více než %(ratio)s:1."
+"%(start)s -> %(target)s<br>Ochrana nováčků: body útočníka %(points)s se liší "
+"od bodů cíle %(target_points)s o více než %(ratio)s:1."
 
 #: base/views/outline_initial_changes.py:141
 #: base/views/outline_initial_changes.py:399
@@ -3063,6 +3067,45 @@ msgstr "Kód: "
 msgid "Activate account"
 msgstr "Aktivovat účet"
 
+#: templates/django_registration/activation_form.html:21
+#: templates/django_registration/activation_resend_form.html:7
+#: templates/django_registration/registration_form.html:19
+msgid "Resend activation email"
+msgstr "Znovu odeslat aktivační e-mail"
+
+#: templates/django_registration/activation_resend_done.html:7
+msgid "Activation email sent."
+msgstr "Aktivační e-mail byl odeslán."
+
+#: templates/django_registration/activation_resend_done.html:8
+msgid ""
+"If a not activated account exists with the email you entered, you should "
+"receive a new activation link shortly. The link is valid for 24h. Please "
+"check your spam folder too. If your account is already active, use password "
+"recovery instead."
+msgstr ""
+"Pokud existuje neaktivovaný účet se zadaným e-mailem, brzy obdržíte nový "
+"aktivační odkaz. Odkaz je platný 24 hodin. Zkontrolujte také složku se "
+"spamem. Pokud je váš účet již aktivní, použijte obnovu hesla."
+
+#: templates/django_registration/activation_resend_done.html:9
+#: templates/django_registration/registration_form.html:18
+#: templates/two_factor/_wizard_forms.html:13
+msgid "Password recovery"
+msgstr "Obnova hesla"
+
+#: templates/django_registration/activation_resend_form.html:8
+msgid ""
+"Enter the email address you registered with. If your account is not "
+"activated yet, we will send you a new activation link."
+msgstr ""
+"Zadejte e-mailovou adresu, kterou jste použili při registraci. Pokud váš "
+"účet ještě není aktivován, pošleme vám nový aktivační odkaz."
+
+#: templates/django_registration/activation_resend_form.html:11
+msgid "Send activation email"
+msgstr "Odeslat aktivační e-mail"
+
 #: templates/django_registration/registration_complete.html:7
 msgid "Congratulations, you have successfully registered!"
 msgstr "Gratulujeme, úspěšně jste se zaregistrovali!"
@@ -3074,6 +3117,14 @@ msgid ""
 msgstr ""
 "Zkontrolujte prosím svůj e-mail, za chvíli byste měli obdržet aktivační URL. "
 "Odkaz je platný 24 hodin."
+
+#: templates/django_registration/registration_complete.html:12
+msgid "Didn't get the email? Check your spam folder or"
+msgstr "Nepřišel vám e-mail? Zkontrolujte složku se spamem nebo"
+
+#: templates/django_registration/registration_complete.html:12
+msgid "resend activation email"
+msgstr "si nechte znovu poslat aktivační e-mail"
 
 #: templates/django_registration/registration_disallowed.html:9
 msgid ""
@@ -3091,6 +3142,10 @@ msgstr ""
 #: templates/django_registration/registration_form.html:13
 msgid "Create an account"
 msgstr "Vytvořit účet"
+
+#: templates/django_registration/registration_form.html:16
+msgid "Already registered?"
+msgstr "Už jste zaregistrováni?"
 
 #: templates/email_delete_account_body.html:4
 #, python-format
@@ -3263,11 +3318,7 @@ msgstr "Resetujte si heslo k účtu plemiona-planer.pl - odkaz na změnu hesla"
 msgid "You are already logged in as"
 msgstr "Jste již přihlášeni jako"
 
-#: templates/two_factor/_wizard_forms.html:13
-msgid "Password recovery"
-msgstr "Obnova hesla"
-
-#: tribal_wars_planer/settings.py:496
+#: tribal_wars_planer/settings.py:512
 msgid "Your Plemiona Planer Login Code"
 msgstr "Váš přihlašovací kód do Plánovače pro Divoké Kmeny"
 

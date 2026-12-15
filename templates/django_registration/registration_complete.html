@@ -7,6 +7,9 @@
             <h2>{% trans 'Congratulations, you have successfully registered!' %}</h2>
             <br>
             {% trans 'Please check you email, you should get activation url in a second. The link is valid for 24h.' %}
+            <br>
+            <br>
+            {% trans "Didn't get the email? Check your spam folder or" %} <a href="{% url 'activation_resend' %}">{% trans 'resend activation email' %}</a>.
         </div>
     </div>
 {% endblock %}

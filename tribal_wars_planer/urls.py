@@ -28,7 +28,7 @@ from django_registration.backends.activation.views import (
     ActivationView,
     RegistrationView,
 )
-from django_registration.forms import RegistrationFormCaseInsensitive
+from django_registration.forms import RegistrationFormUniqueEmail
 from drf_spectacular.views import (
     SpectacularAPIView,
     SpectacularRedocView,
@@ -37,6 +37,7 @@ from drf_spectacular.views import (
 from two_factor.urls import urlpatterns as tf_urls
 
 from base.views.analytics import plausible_config_script, plausible_proxy_script
+from base.views.registration import activation_resend
 
 urlpatterns = [
     path("api/", include("rest_api.urls")),
@@ -76,6 +77,14 @@ urlpatterns += i18n_patterns(  # type: ignore
         ),
         name="django_registration_activation_complete",
     ),
+    path("activate/resend/", activation_resend, name="activation_resend"),
+    path(
+        "activate/resend/done/",
+        TemplateView.as_view(
+            template_name="django_registration/activation_resend_done.html"
+        ),
+        name="activation_resend_done",
+    ),
     path(
         "activate/<str:activation_key>/",
         ActivationView.as_view(),
@@ -83,7 +92,7 @@ urlpatterns += i18n_patterns(  # type: ignore
     ),
     path(
         "register/",
-        RegistrationView.as_view(form_class=RegistrationFormCaseInsensitive),
+        RegistrationView.as_view(form_class=RegistrationFormUniqueEmail),
         name="django_registration_register",
     ),
     path(

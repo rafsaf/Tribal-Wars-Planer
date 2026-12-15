@@ -12,6 +12,12 @@
             <form class="no-ind-ul" autocomplete="off" method='POST'>{% csrf_token %} {{ form|crispy }}
                 <button onclick="this.disabled=true;this.form.submit();" class="btn btn-ocean mt-3 plausible-event-name=TWP+Auth+Click plausible-event-action=submit plausible-event-target=create_account" type="submit">{% trans 'Create an account' %}</button>
             </form>
+            <hr class="mt-4 mb-3">
+            <p class="text-muted mb-2">{% trans 'Already registered?' %}</p>
+            <ul class="list-unstyled">
+                <li class="mb-1"><a href="{% url 'password_reset' %}">{% trans 'Password recovery' %}</a></li>
+                <li><a href="{% url 'activation_resend' %}">{% trans 'Resend activation email' %}</a></li>
+            </ul>
             <br>
             <br>
         </div>

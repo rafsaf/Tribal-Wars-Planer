@@ -1292,3 +1292,7 @@ class ChangeProfileForm(forms.ModelForm):
         widgets = {
             "sending_option": forms.RadioSelect,
         }
+
+
+class ResendActivationForm(forms.Form):
+    email = forms.EmailField(label=gettext_lazy("Email"), max_length=254)

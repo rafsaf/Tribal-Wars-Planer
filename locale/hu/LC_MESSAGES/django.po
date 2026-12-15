@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-21 15:11+0100\n"
+"POT-Creation-Date: 2026-12-15 22:18+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -592,6 +592,10 @@ msgid ""
 msgstr ""
 "Ha be van jelölve, az Eredmények lapon lévő közvetlen üzenetek biztonságos "
 "linket tartalmaznak a tervezőhöz"
+
+#: base/forms.py:1298
+msgid "Email"
+msgstr "E-mail"
 
 #: base/models/outline.py:62 base/models/outline.py:69
 #: base/models/target_vertex.py:25 base/models/target_vertex.py:32
@@ -2777,9 +2781,8 @@ msgid ""
 "%(start)s -> %(target)s<br>Newbie protection: attacker points %(points)s "
 "differ from target points %(target_points)s by more than %(ratio)s:1."
 msgstr ""
-"%(start)s -> %(target)s<br>Újonc-védelem: a támadó pontjai (%(points)s) "
-"több mint %(ratio)s:1 arányban térnek el a cél pontjaitól "
-"(%(target_points)s)."
+"%(start)s -> %(target)s<br>Újonc-védelem: a támadó pontjai (%(points)s) több "
+"mint %(ratio)s:1 arányban térnek el a cél pontjaitól (%(target_points)s)."
 
 #: base/views/outline_initial_changes.py:141
 #: base/views/outline_initial_changes.py:399
@@ -3094,6 +3097,45 @@ msgstr "Kód: "
 msgid "Activate account"
 msgstr "Fiók aktiválása"
 
+#: templates/django_registration/activation_form.html:21
+#: templates/django_registration/activation_resend_form.html:7
+#: templates/django_registration/registration_form.html:19
+msgid "Resend activation email"
+msgstr "Aktiváló e-mail újraküldése"
+
+#: templates/django_registration/activation_resend_done.html:7
+msgid "Activation email sent."
+msgstr "Az aktiváló e-mail elküldve."
+
+#: templates/django_registration/activation_resend_done.html:8
+msgid ""
+"If a not activated account exists with the email you entered, you should "
+"receive a new activation link shortly. The link is valid for 24h. Please "
+"check your spam folder too. If your account is already active, use password "
+"recovery instead."
+msgstr ""
+"Ha létezik nem aktivált fiók a megadott e-mail-címmel, hamarosan új aktiváló "
+"linket kap. A link 24 óráig érvényes. Kérjük, ellenőrizze a spam mappát is. "
+"Ha fiókja már aktív, használja helyette a jelszó-helyreállítást."
+
+#: templates/django_registration/activation_resend_done.html:9
+#: templates/django_registration/registration_form.html:18
+#: templates/two_factor/_wizard_forms.html:13
+msgid "Password recovery"
+msgstr "Jelszó-helyreállítás"
+
+#: templates/django_registration/activation_resend_form.html:8
+msgid ""
+"Enter the email address you registered with. If your account is not "
+"activated yet, we will send you a new activation link."
+msgstr ""
+"Adja meg a regisztrációkor használt e-mail-címet. Ha fiókja még nincs "
+"aktiválva, új aktiváló linket küldünk."
+
+#: templates/django_registration/activation_resend_form.html:11
+msgid "Send activation email"
+msgstr "Aktiváló e-mail küldése"
+
 #: templates/django_registration/registration_complete.html:7
 msgid "Congratulations, you have successfully registered!"
 msgstr "Gratulálunk, sikeresen regisztrált!"
@@ -3105,6 +3147,14 @@ msgid ""
 msgstr ""
 "Kérjük, ellenőrizze az e-mailjét, egy másodpercen belül meg kell kapnia az "
 "aktiválási URL-t. A link 24 órán át érvényes."
+
+#: templates/django_registration/registration_complete.html:12
+msgid "Didn't get the email? Check your spam folder or"
+msgstr "Nem kapta meg az e-mailt? Ellenőrizze a spam mappát, vagy"
+
+#: templates/django_registration/registration_complete.html:12
+msgid "resend activation email"
+msgstr "kérje az aktiváló e-mail újraküldését"
 
 #: templates/django_registration/registration_disallowed.html:9
 msgid ""
@@ -3123,6 +3173,10 @@ msgstr ""
 #: templates/django_registration/registration_form.html:13
 msgid "Create an account"
 msgstr "Fiók létrehozása"
+
+#: templates/django_registration/registration_form.html:16
+msgid "Already registered?"
+msgstr "Már regisztrált?"
 
 #: templates/email_delete_account_body.html:4
 #, python-format
@@ -3306,11 +3360,7 @@ msgstr ""
 msgid "You are already logged in as"
 msgstr "Már be van jelentkezve mint"
 
-#: templates/two_factor/_wizard_forms.html:13
-msgid "Password recovery"
-msgstr "Jelszó-helyreállítás"
-
-#: tribal_wars_planer/settings.py:496
+#: tribal_wars_planer/settings.py:512
 msgid "Your Plemiona Planer Login Code"
 msgstr "Az Ön Plemiona Planer bejelentkezési kódja"
 
