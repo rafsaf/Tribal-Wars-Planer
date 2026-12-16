@@ -28,7 +28,8 @@ from django_registration.backends.activation.views import (
     ActivationView,
     RegistrationView,
 )
-from django_registration.forms import RegistrationFormCaseInsensitive
+from django_registration.forms import RegistrationFormUniqueEmail
+from django_ses.views import SESEventWebhookView
 from drf_spectacular.views import (
     SpectacularAPIView,
     SpectacularRedocView,
@@ -36,7 +37,9 @@ from drf_spectacular.views import (
 )
 from two_factor.urls import urlpatterns as tf_urls
 
+from base.forms import LimitedPasswordResetForm
 from base.views.analytics import plausible_config_script, plausible_proxy_script
+from base.views.registration import activation_resend
 
 urlpatterns = [
     path("api/", include("rest_api.urls")),
@@ -63,6 +66,15 @@ urlpatterns = [
     ),
 ]
 
+if settings.AWS_SNS_EVENT_TRUSTED_TOPIC_ARNS:
+    urlpatterns.append(
+        path(
+            "api/ses-webhook/",
+            SESEventWebhookView.as_view(),
+            name="ses_event_webhook",
+        )
+    )
+
 urlpatterns += i18n_patterns(  # type: ignore
     path("admin/", admin.site.urls),
     path("", include("base.urls")),
@@ -76,6 +88,14 @@ urlpatterns += i18n_patterns(  # type: ignore
         ),
         name="django_registration_activation_complete",
     ),
+    path("activate/resend/", activation_resend, name="activation_resend"),
+    path(
+        "activate/resend/done/",
+        TemplateView.as_view(
+            template_name="django_registration/activation_resend_done.html"
+        ),
+        name="activation_resend_done",
+    ),
     path(
         "activate/<str:activation_key>/",
         ActivationView.as_view(),
@@ -83,7 +103,7 @@ urlpatterns += i18n_patterns(  # type: ignore
     ),
     path(
         "register/",
-        RegistrationView.as_view(form_class=RegistrationFormCaseInsensitive),
+        RegistrationView.as_view(form_class=RegistrationFormUniqueEmail),
         name="django_registration_register",
     ),
     path(
@@ -109,7 +129,11 @@ urlpatterns += i18n_patterns(  # type: ignore
         views.PasswordChangeDoneView.as_view(),
         name="password_change_done",
     ),
-    path("password_reset/", views.PasswordResetView.as_view(), name="password_reset"),
+    path(
+        "password_reset/",
+        views.PasswordResetView.as_view(form_class=LimitedPasswordResetForm),
+        name="password_reset",
+    ),
     path(
         "password_reset/done/",
         views.PasswordResetDoneView.as_view(),

@@ -16,6 +16,10 @@
                     <button onclick="this.disabled=true;this.form.submit();" class="btn btn-ocean my-3" type="submit">{% trans 'Activate account' %}</button>
                 </form>
             {% endif %}
+            {% if activation_error or form.errors %}
+                <hr class="mt-4 mb-3">
+                <p><a href="{% url 'activation_resend' %}">{% trans 'Resend activation email' %}</a></p>
+            {% endif %}
         </div>
     </div>
 {% endblock %}

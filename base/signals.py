@@ -9,6 +9,7 @@ from django.db import transaction
 from django.db.models.signals import post_save
 from django.dispatch import receiver
 from django.utils import timezone
+from django_ses import signals as ses_signals
 lazy from dateutil.relativedelta import relativedelta
 
 import metrics
@@ -81,3 +82,46 @@ def handle_payment(sender, instance: Payment, created: bool, **kwargs) -> None:
             instance.new_date = user_profile.validity_date
             user_profile.save()
             instance.save()
+
+
+@receiver(ses_signals.message_sent)
+def ses_message_sent(sender, message, **kwargs) -> None:
+    metrics.EMAILS.labels("sent").inc()
+    log.info(
+        "ses sent message_id=%s to=%s",
+        message.extra_headers.get("message_id"),
+        ",".join(message.recipients()),
+    )
+
+
+@receiver(ses_signals.delivery_received)
+def ses_delivery_received(sender, mail_obj, delivery_obj, **kwargs) -> None:
+    metrics.EMAILS.labels("delivery").inc()
+
+
+@receiver(ses_signals.bounce_received)
+def ses_bounce_received(sender, mail_obj, bounce_obj, **kwargs) -> None:
+    metrics.EMAILS.labels("bounce").inc()
+    log.warning(
+        "ses bounce type=%s/%s message_id=%s to=%s",
+        bounce_obj.get("bounceType"),
+        bounce_obj.get("bounceSubType"),
+        (mail_obj or {}).get("messageId"),
+        ",".join(
+            r.get("emailAddress", "") for r in bounce_obj.get("bouncedRecipients", [])
+        ),
+    )
+
+
+@receiver(ses_signals.complaint_received)
+def ses_complaint_received(sender, mail_obj, complaint_obj, **kwargs) -> None:
+    metrics.EMAILS.labels("complaint").inc()
+    log.warning(
+        "ses complaint type=%s message_id=%s to=%s",
+        complaint_obj.get("complaintFeedbackType"),
+        (mail_obj or {}).get("messageId"),
+        ",".join(
+            r.get("emailAddress", "")
+            for r in complaint_obj.get("complainedRecipients", [])
+        ),
+    )

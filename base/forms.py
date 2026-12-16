@@ -8,6 +8,8 @@ import re
 
 from django import forms
 from django.conf import settings
+from django.contrib.auth.forms import PasswordResetForm
+from django.core.cache import cache
 from django.core.validators import MaxValueValidator, MinValueValidator
 from django.db.models import Model
 from django.db.models.query import QuerySet
@@ -1292,3 +1294,38 @@ class ChangeProfileForm(forms.ModelForm):
         widgets = {
             "sending_option": forms.RadioSelect,
         }
+
+
+EMAIL_SEND_LIMIT = 5
+EMAIL_SEND_LIMIT_WINDOW_SECONDS = 3600
+EMAIL_SEND_LIMIT_ERROR = gettext_lazy(
+    "Too many emails were sent to this address. Please try again in an hour."
+)
+
+
+def email_send_limit_reached(action: str, email: str) -> bool:
+    key = f"email_send_limit:{action}:{email.lower()}"
+    cache.add(key, 0, EMAIL_SEND_LIMIT_WINDOW_SECONDS)
+    try:
+        return cache.incr(key) > EMAIL_SEND_LIMIT
+    except ValueError:
+        # key expired between add and incr, or dummy cache
+        return False
+
+
+class ResendActivationForm(forms.Form):
+    email = forms.EmailField(label=gettext_lazy("Email"), max_length=254)
+
+    def clean_email(self) -> str:
+        email: str = self.cleaned_data["email"]
+        if email_send_limit_reached("activation_resend", email):
+            raise forms.ValidationError(EMAIL_SEND_LIMIT_ERROR)
+        return email
+
+
+class LimitedPasswordResetForm(PasswordResetForm):
+    def clean_email(self) -> str:
+        email: str = self.cleaned_data["email"]
+        if email_send_limit_reached("password_reset", email):
+            raise forms.ValidationError(EMAIL_SEND_LIMIT_ERROR)
+        return email

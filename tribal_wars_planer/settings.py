@@ -319,6 +319,13 @@ AWS_ACCESS_KEY_ID = os.environ.get("AWS_ACCESS_KEY_ID", "")
 AWS_SECRET_ACCESS_KEY = os.environ.get("AWS_SECRET_ACCESS_KEY", "")
 AWS_SES_REGION_NAME = os.environ.get("AWS_SES_REGION_NAME", "")
 AWS_SES_REGION_ENDPOINT = os.environ.get("AWS_SES_REGION_ENDPOINT", "")
+AWS_SES_CONFIGURATION_SET = os.environ.get("AWS_SES_CONFIGURATION_SET") or None
+# SES events webhook is enabled only when trusted SNS topics are set
+AWS_SNS_EVENT_TRUSTED_TOPIC_ARNS = [
+    arn
+    for arn in os.environ.get("AWS_SNS_EVENT_TRUSTED_TOPIC_ARNS", "").split(",")
+    if arn
+]
 INPUT_OUTLINE_MAX_TARGETS = int(os.environ.get("INPUT_OUTLINE_MAX_TARGETS", "10000"))
 
 TRIBALWARS_ANDROID_APP_NAME = "air.com.innogames.staemme"
