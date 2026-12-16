@@ -10,6 +10,8 @@ from django.test import TestCase, override_settings
 from django.urls import reverse
 from django.utils import timezone
 
+from base.forms import EMAIL_SEND_LIMIT, EMAIL_SEND_LIMIT_ERROR
+
 LOCMEM_CACHE = {"default": {"BACKEND": "django.core.cache.backends.locmem.LocMemCache"}}
 
 
@@ -99,7 +101,9 @@ class ActivationResend(TestCase):
         assert user.is_active
 
     def test_activation_resend___no_email_for_unknown_or_active_user(self):
-        User.objects.create_user(username="active", email="active@example.com")
+        User.objects.create_user(
+            username="active", email="active@example.com", password="x"
+        )
 
         for email in ["active@example.com", "unknown@example.com"]:
             response = self.client.post(reverse(self.PATH), data={"email": email})
@@ -117,13 +121,43 @@ class ActivationResend(TestCase):
 
         assert len(mail.outbox) == 0
 
-    def test_activation_resend___cooldown_per_email(self):
+    def test_activation_resend___limit_per_email(self):
         create_inactive_user("inactive", "inactive@example.com")
 
-        self.client.post(reverse(self.PATH), data={"email": "inactive@example.com"})
+        for _ in range(EMAIL_SEND_LIMIT):
+            response = self.client.post(
+                reverse(self.PATH), data={"email": "inactive@example.com"}
+            )
+            assert response.status_code == 302
         response = self.client.post(
             reverse(self.PATH), data={"email": "INACTIVE@example.com"}
         )
 
-        assert response.status_code == 302
-        assert len(mail.outbox) == 1
+        assert response.status_code == 200
+        assert response.context["form"].errors["email"] == [EMAIL_SEND_LIMIT_ERROR]
+        assert len(mail.outbox) == EMAIL_SEND_LIMIT
+
+
+@override_settings(CACHES=LOCMEM_CACHE)
+class PasswordResetLimit(TestCase):
+    def setUp(self):
+        cache.clear()
+
+    def test_password_reset___limit_per_email(self):
+        User.objects.create_user(
+            username="active", email="active@example.com", password="x"
+        )
+
+        for _ in range(EMAIL_SEND_LIMIT):
+            response = self.client.post(
+                reverse("password_reset"), data={"email": "active@example.com"}
+            )
+            assert response.status_code == 302
+            assert getattr(response, "url") == reverse("password_reset_done")
+        response = self.client.post(
+            reverse("password_reset"), data={"email": "ACTIVE@example.com"}
+        )
+
+        assert response.status_code == 200
+        assert response.context["form"].errors["email"] == [EMAIL_SEND_LIMIT_ERROR]
+        assert len(mail.outbox) == EMAIL_SEND_LIMIT

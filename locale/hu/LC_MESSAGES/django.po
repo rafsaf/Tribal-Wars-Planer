@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-15 22:18+0100\n"
+"POT-Creation-Date: 2026-12-16 21:38+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -17,26 +17,26 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
-#: base/forms.py:102 base/forms.py:121 base/templates/base/base_planer.html:10
+#: base/forms.py:104 base/forms.py:123 base/templates/base/base_planer.html:10
 msgid "Outline Name"
 msgstr "Terv neve"
 
-#: base/forms.py:105 base/forms.py:122 base/templates/base/base_planer.html:11
+#: base/forms.py:107 base/forms.py:124 base/templates/base/base_planer.html:11
 #: shipments/templates/my_shipments.html:11
 #: utils/basic/info_generatation.py:139
 msgid "Date"
 msgstr "Dátum"
 
-#: base/forms.py:109 base/templates/base/base_planer.html:13
+#: base/forms.py:111 base/templates/base/base_planer.html:13
 #: shipments/templates/my_shipments.html:13
 msgid "World"
 msgstr "Világ"
 
-#: base/forms.py:126
+#: base/forms.py:128
 msgid "Use unused troops"
 msgstr "Fel nem használt csapatok használata"
 
-#: base/forms.py:130
+#: base/forms.py:132
 msgid ""
 "Use unused army or deff troops from result tab from parent outline in Troops "
 "data tab"
@@ -44,21 +44,21 @@ msgstr ""
 "Használja a fel nem használt támadó- vagy védekező sereget a szülő terv "
 "eredmény lapjáról a Csapatok adat lapon"
 
-#: base/forms.py:141 base/models/outline.py:131 base/models/outline.py:309
+#: base/forms.py:143 base/models/outline.py:131 base/models/outline.py:309
 #: base/models/profile.py:19
 msgid "Army collection"
 msgstr "Csapatösszesítő"
 
-#: base/forms.py:159 base/forms.py:285
+#: base/forms.py:161 base/forms.py:287
 msgid "Text cannot be empty!"
 msgstr "A szöveg nem lehet üres!"
 
-#: base/forms.py:207 base/forms.py:338
+#: base/forms.py:209 base/forms.py:340
 #, python-format
 msgid "[coord: %(coord)s] - [world: %(world)s]: no such village"
 msgstr "[koordináta: %(coord)s] - [világ: %(world)s]: nincs ilyen falu"
 
-#: base/forms.py:215 base/forms.py:346
+#: base/forms.py:217 base/forms.py:348
 #, python-format
 msgid ""
 "[coord: %(coord)s] - [world: %(world)s] - [player: %(player)s] - [tribe: "
@@ -67,12 +67,12 @@ msgstr ""
 "[koordináta: %(coord)s] - [világ: %(world)s] - [játékos: %(player)s] - "
 "[klán: %(tribe)s]"
 
-#: base/forms.py:234 base/forms.py:368
+#: base/forms.py:236 base/forms.py:370
 #, python-format
 msgid "Village in this line is duplicated: %(coord)s"
 msgstr "A falu ebben a sorban duplikálva van: %(coord)s"
 
-#: base/forms.py:252
+#: base/forms.py:254
 msgid ""
 "This doesn't look like a valid input for THIS form. Did you want to input it "
 "into the 'Deff collection' form instead?"
@@ -80,12 +80,12 @@ msgstr ""
 "Ez nem tűnik érvényes adatnak EHHEZ az űrlaphoz. Talán a 'Védelem összesítő' "
 "űrlapra gondoltál?"
 
-#: base/forms.py:265 base/models/outline.py:132 base/models/outline.py:311
+#: base/forms.py:267 base/models/outline.py:132 base/models/outline.py:311
 #: base/models/profile.py:20
 msgid "Deff collection "
 msgstr "Védelem összesítő "
 
-#: base/forms.py:386
+#: base/forms.py:388
 msgid ""
 "This doesn't look like a valid input for THIS form. Did you want to input it "
 "into the 'Army collection' form instead?"
@@ -93,41 +93,41 @@ msgstr ""
 "Ez nem tűnik érvényes adatnak EHHEZ az űrlaphoz. Talán a 'Csapatösszesítő' "
 "űrlapra gondoltál?"
 
-#: base/forms.py:397
+#: base/forms.py:399
 msgid "Ally tribe"
 msgstr "Szövetséges klán"
 
-#: base/forms.py:404 base/forms.py:420
+#: base/forms.py:406 base/forms.py:422
 msgid "Select tribe from list"
 msgstr "Válasszon klánt a listából"
 
-#: base/forms.py:413
+#: base/forms.py:415
 msgid "Enemy tribe"
 msgstr "Ellenséges klán"
 
-#: base/forms.py:431
+#: base/forms.py:433
 msgid "Radius"
 msgstr "Sugár"
 
-#: base/forms.py:434
+#: base/forms.py:436
 msgid "Greater than or equal to 0 and less than or equal to 1000."
 msgstr "Nagyobb vagy egyenlő, mint 0 és kisebb vagy egyenlő, mint 1000."
 
-#: base/forms.py:442
+#: base/forms.py:444
 msgid "Excluded enemy villages"
 msgstr "Kizárt ellenséges falvak"
 
-#: base/forms.py:444
+#: base/forms.py:446
 msgid "Exact coords separated by a space or an entry."
 msgstr "Pontos koordináták szóközzel vagy bejegyzéssel elválasztva."
 
-#: base/forms.py:468 base/templates/base/base.html:250
+#: base/forms.py:470 base/templates/base/base.html:250
 #: base/templates/base/new_outline/new_outline_initial_period2.html:37
 #: base/templates/base/new_outline/new_outline_initial_period2_1.html:47
 msgid "Targets"
 msgstr "Célpontok"
 
-#: base/forms.py:516
+#: base/forms.py:518
 #, python-format
 msgid ""
 "You are trying to mantain more than %s targets in total - that is global "
@@ -136,27 +136,27 @@ msgstr ""
 "Több mint %s célpontot próbál fenntartani összesen - ez a célpontok számának "
 "globális korlátja.<br> Kérjük, csökkentse a célpontok teljes számát."
 
-#: base/forms.py:539
+#: base/forms.py:541
 msgid "Min. off units number"
 msgstr "Min. támadósereg egységszám"
 
-#: base/forms.py:540
+#: base/forms.py:542
 msgid "Max. off units number"
 msgstr "Max. támadósereg egységszám"
 
-#: base/forms.py:542
+#: base/forms.py:544
 msgid "Minimum distance from front line"
 msgstr "Minimális távolság a frontvonaltól"
 
-#: base/forms.py:544
+#: base/forms.py:546
 msgid "Max Distance for nobles"
 msgstr "Max távolság a nemesek számára"
 
-#: base/forms.py:546
+#: base/forms.py:548
 msgid "Max Distance for offs and ruins"
 msgstr "Max távolság támadóseregeknek és rombolásokhoz"
 
-#: base/forms.py:551
+#: base/forms.py:553
 msgid ""
 "Greater than or equal to 1 and less than or equal to 28000. Only offs above "
 "this value will be considered full offs and will be written out."
@@ -164,7 +164,7 @@ msgstr ""
 "Nagyobb vagy egyenlő, mint 1 és kisebb vagy egyenlő, mint 28000. Csak az e "
 "feletti támadóseregek számítanak teljes támadóseregnek, és kerülnek kiírásra."
 
-#: base/forms.py:554
+#: base/forms.py:556
 msgid ""
 "Defaults to 28000. Similar to minimum off units number, must be greater than "
 "it."
@@ -172,7 +172,7 @@ msgstr ""
 "Alapértelmezés szerint 28000. Hasonló a minimális támadósereg egységszámhoz, "
 "nagyobbnak kell lennie annál."
 
-#: base/forms.py:557
+#: base/forms.py:559
 msgid ""
 "Greater than or equal to 0 and less than or equal to 500. Villages closer to "
 "the enemy than this value will be considered front-line and not written out "
@@ -182,7 +182,7 @@ msgstr ""
 "ellenséghez ennél közelebbi falvak frontvonali falvaknak minősülnek, és "
 "alapértelmezés szerint nem kerülnek kiírásra."
 
-#: base/forms.py:560
+#: base/forms.py:562
 msgid ""
 "Greater than or equal to 0 and less than or equal to 1000. This is STRICT "
 "limit of distance for any OFF regardless of distance from the front line."
@@ -191,15 +191,15 @@ msgstr ""
 "távolsági korlát minden TÁMADÓ számára, függetlenül a frontvonaltól való "
 "távolságtól."
 
-#: base/forms.py:565
+#: base/forms.py:567
 msgid "Excluded enemy villages coords (secluded villages)"
 msgstr "Kizárt ellenséges falvak koordinátái (elzárt falvak)"
 
-#: base/forms.py:569
+#: base/forms.py:571
 msgid "Exact coords separated by a space or an entry"
 msgstr "Pontos koordináták szóközzel vagy bejegyzéssel elválasztva"
 
-#: base/forms.py:577
+#: base/forms.py:579
 #, python-format
 msgid ""
 "Greater than or equal to 0 and less than or equal to your world maximum: "
@@ -210,33 +210,33 @@ msgstr ""
 "%(max_noble_distance)s. Ez SZIGORÚ távolsági korlát minden NEMES számára, "
 "függetlenül a frontvonaltól való távolságtól."
 
-#: base/forms.py:589
+#: base/forms.py:591
 #, python-format
 msgid "Ensure this value is less than or equal to %(value)s."
 msgstr ""
 "Győződjön meg róla, hogy ez az érték kisebb vagy egyenlő, mint %(value)s."
 
-#: base/forms.py:631
+#: base/forms.py:633
 msgid "Show all hidden"
 msgstr "Összes rejtett mutatása"
 
-#: base/forms.py:632
+#: base/forms.py:634
 msgid "Title of message:"
 msgstr "Üzenet címe:"
 
-#: base/forms.py:633
+#: base/forms.py:635
 msgid "Content of message:"
 msgstr "Üzenet tartalma:"
 
-#: base/forms.py:634 base/forms.py:1282
+#: base/forms.py:636 base/forms.py:1284
 msgid "Sending Options:"
 msgstr "Küldési opciók:"
 
-#: base/forms.py:635 base/forms.py:1283
+#: base/forms.py:637 base/forms.py:1285
 msgid "Add links to direct messages:"
 msgstr "Linkek hozzáadása a közvetlen üzenetekhez:"
 
-#: base/forms.py:639
+#: base/forms.py:641
 #: base/templates/base/new_outline/new_outline_results.html:139
 msgid ""
 "By checking this option, players will see the commands of all other players "
@@ -247,11 +247,11 @@ msgstr ""
 "parancsát a saját célpontjaikra. Alapértelmezés szerint ez nincs "
 "bekapcsolva, és a játékosok csak a saját parancsaikat látják."
 
-#: base/forms.py:641
+#: base/forms.py:643
 msgid "Title, maximum length 200."
 msgstr "Cím, maximális hossz 200."
 
-#: base/forms.py:643
+#: base/forms.py:645
 msgid ""
 "BBCode message, maximum length 2000. Hint: Format text in game and paste "
 "here."
@@ -259,29 +259,29 @@ msgstr ""
 "BBCode üzenet, maximális hossz 2000. Tipp: Formázza a szöveget a játékban, "
 "és illessze be ide."
 
-#: base/forms.py:646
+#: base/forms.py:648
 msgid ""
 "Directly messages will bahave poorly with many (more than 80-100) commands"
 msgstr ""
 "A közvetlen üzenetek rosszul fognak működni sok (több mint 80-100) paranccsal"
 
-#: base/forms.py:649
+#: base/forms.py:651
 msgid ""
 "If checked, direct messages from options above will have safe link to planer"
 msgstr ""
 "Ha be van jelölve, a fenti opciókból származó közvetlen üzenetek biztonságos "
 "linket tartalmaznak a tervezőhöz"
 
-#: base/forms.py:659
+#: base/forms.py:661
 msgid "Set sending option as default choice for next outlines"
 msgstr ""
 "Küldési opció beállítása alapértelmezett választásként a következő tervekhez"
 
-#: base/forms.py:671
+#: base/forms.py:673
 msgid "Input type for planer"
 msgstr "Bemeneti típus a tervezőhöz"
 
-#: base/forms.py:675 base/templates/base/new_outline/new_outline.html:36
+#: base/forms.py:677 base/templates/base/new_outline/new_outline.html:36
 msgid ""
 "Data for planer tab may be from Army or Defence tabs. Army - all troops "
 "(also that are outside of villages), Defence - only troops from villages."
@@ -290,55 +290,55 @@ msgstr ""
 "minden csapat (azok is, amelyek a falvakon kívül vannak), Védelem - csak a "
 "falvakból származó csapatok."
 
-#: base/forms.py:685
+#: base/forms.py:687
 msgid "Set as default choice for next outlines"
 msgstr "Beállítás alapértelmezett választásként a következő tervekhez"
 
-#: base/forms.py:698
+#: base/forms.py:700
 msgid "Set new date"
 msgstr "Új dátum beállítása"
 
-#: base/forms.py:764
+#: base/forms.py:766
 msgid "Choose the default distance of the written offs:"
 msgstr "Válassza ki az írott támadók alapértelmezett távolságát:"
 
-#: base/forms.py:767
+#: base/forms.py:769
 msgid "Choose the default distance of the written nobles:"
 msgstr "Válassza ki az írott nemesek alapértelmezett távolságát:"
 
-#: base/forms.py:769
+#: base/forms.py:771
 msgid "Choose how to split offs with nobles:"
 msgstr "Válassza ki, hogyan ossza fel a támadókat nemesekkel:"
 
-#: base/forms.py:771
+#: base/forms.py:773
 msgid "Choose prefered way of writing required nobles:"
 msgstr "Válassza ki a kívánt nemesek írásának preferált módját:"
 
-#: base/forms.py:774
+#: base/forms.py:776
 msgid "Choose how noble commands should be written out:"
 msgstr "Válassza ki, hogyan kell kiírni a nemes parancsokat:"
 
-#: base/forms.py:777
+#: base/forms.py:779
 msgid "Maximum number of fakes from one off village:"
 msgstr "Maximális fake-ek száma egy támadó faluból:"
 
-#: base/forms.py:780
+#: base/forms.py:782
 msgid "Determine which villages to write fake attacks from:"
 msgstr "Határozza meg, mely falvakból írjon fake támadásokat:"
 
-#: base/forms.py:783
+#: base/forms.py:785
 msgid "Max. number of nobles send per village:"
 msgstr "Max. nemesek száma falvanként:"
 
-#: base/forms.py:786
+#: base/forms.py:788
 msgid "Min. off units for every noble"
 msgstr "Min. támadósereg egység minden nemeshez"
 
-#: base/forms.py:789
+#: base/forms.py:791
 msgid "Min. off units for every fake noble"
 msgstr "Min. támadósereg egység minden fake nemeshez"
 
-#: base/forms.py:794
+#: base/forms.py:796
 msgid ""
 "For 4 nobles in village, first option would <b>try</b> to send them all 4x "
 "on target X, second would randomly send from 1 to 4 nobles to single target "
@@ -350,7 +350,7 @@ msgstr ""
 "célpontra vagy több célpontra (szükség szerint), az utolsó opció pedig 1x-et "
 "küldene X1, X2, X2, X4-re (egy nemes célpontonként)."
 
-#: base/forms.py:797
+#: base/forms.py:799
 msgid ""
 "For 20000 troops and 4 nobles in village, first option would try to use 4 x "
 "5000, second 1 x 19700 + 3 x 100, and last 4 x 100, where 100 can be changed "
@@ -361,7 +361,7 @@ msgstr ""
 "100-at, ahol a 100 megváltoztatható a \"Min. támadósereg egység minden "
 "nemeshez\"-ben."
 
-#: base/forms.py:800
+#: base/forms.py:802
 msgid ""
 "Defaults to 8. Between 0 and 250. For example you may want only 4 nobles "
 "from single village or even 1 (with full off). Best works with \"Min. off "
@@ -372,7 +372,7 @@ msgstr ""
 "legjobban a \"Min. támadósereg egység minden nemeshez\" alatti opcióval "
 "működik. Ugyanez a korlát érvényes a fake nemesekre is."
 
-#: base/forms.py:807
+#: base/forms.py:809
 msgid ""
 "Defaults to just 100. Must be between 0 and 28000. This is strict minimum so "
 "if village have nobles, but not enough off units, Planer won't use it. Use "
@@ -387,7 +387,7 @@ msgstr ""
 "támadósereg egysége van, és ez az opció 100-ra van állítva, csak 2 nemest "
 "lehet valaha használni. A másik 2 mindig figyelmen kívül lesz hagyva."
 
-#: base/forms.py:810
+#: base/forms.py:812
 msgid ""
 "Defaults to 0. Must be between 0 and 200. You probably don't want to waste "
 "troops for fake nobles, but there are cases where this makes sense."
@@ -396,15 +396,15 @@ msgstr ""
 "csapatokat pazarolni a fake nemesekre, de vannak esetek, amikor ennek van "
 "értelme."
 
-#: base/forms.py:838
+#: base/forms.py:840
 msgid "Minimum number of catapults in one ruin attack:"
 msgstr "Katapultok minimális száma egy rom elleni támadásban:"
 
-#: base/forms.py:841
+#: base/forms.py:843
 msgid "Minimum off units for every ruin attack:"
 msgstr "Minimális támadó egységek minden romboló támadáshoz:"
 
-#: base/forms.py:852
+#: base/forms.py:854
 #, python-format
 msgid ""
 "Defaults to %(default)s (between %(min)s-%(max)s). Minimum catapults that "
@@ -416,7 +416,7 @@ msgstr ""
 "számra nincs szükség, mivel a jelenlegi algoritmus tetszőleges számú "
 "katapultot támogat."
 
-#: base/forms.py:862
+#: base/forms.py:864
 #, python-format
 msgid ""
 "Defaults to %(default)s (between %(min)s-%(max)s). Minimum off units that "
@@ -426,48 +426,48 @@ msgstr ""
 "támadósereg egységek, amelyeket minden romboló támadáshoz hozzáadnak. Ha 0, "
 "az azt jelenti, hogy csak katapultokat küldenek."
 
-#: base/forms.py:881
+#: base/forms.py:883
 msgid "Only attackers ABOVE this morale value can be used:"
 msgstr "Csak e feletti morál értékkel rendelkező támadók használhatók:"
 
-#: base/forms.py:883
+#: base/forms.py:885
 msgid "Is morale calculation active in this outline:"
 msgstr "Aktív-e a morál számítás ebben a tervben:"
 
-#: base/forms.py:928
+#: base/forms.py:930
 msgid "Choose whether to avoid the night bonus"
 msgstr "Válassza ki, hogy elkerüli-e az éjszakai bónuszt"
 
-#: base/forms.py:934
+#: base/forms.py:936
 msgid "Approximate hours of entry"
 msgstr "Hozzávetőleges érkezési órák"
 
-#: base/forms.py:941
+#: base/forms.py:943
 msgid "Approximate hours of the last entry"
 msgstr "Utolsó érkezés hozzávetőleges órái"
 
-#: base/forms.py:961
+#: base/forms.py:963
 msgid "First value must be less or equal to second!"
 msgstr "Az első értéknek kisebbnek vagy egyenlőnek kell lennie a másodiknál!"
 
-#: base/forms.py:972
+#: base/forms.py:974
 msgid "Sum of off"
 msgstr "Támadósereg összege"
 
-#: base/forms.py:978
+#: base/forms.py:980
 msgid "Off without catapults"
 msgstr "Támadósereg katapultok nélkül"
 
-#: base/forms.py:984
+#: base/forms.py:986
 #: base/templates/base/new_outline/new_outline_initial_period1.html:193
 msgid "Catapults"
 msgstr "Katapultok"
 
-#: base/forms.py:990 base/models/period_model.py:23
+#: base/forms.py:992 base/models/period_model.py:23
 msgid "Noble"
 msgstr "Nemes"
 
-#: base/forms.py:1000 base/forms.py:1018
+#: base/forms.py:1002 base/forms.py:1020
 #: base/templates/base/new_outline/new_outline_initial_period2_1.html:132
 #: base/templates/base/new_outline/new_outline_initial_period2_1.html:201
 #: base/templates/base/new_outline/new_outline_initial_period2_1.html:243
@@ -475,7 +475,7 @@ msgstr "Nemes"
 msgid "From"
 msgstr "Innen"
 
-#: base/forms.py:1003 base/forms.py:1019
+#: base/forms.py:1005 base/forms.py:1021
 #: base/templates/base/new_outline/new_outline_initial_period2_1.html:133
 #: base/templates/base/new_outline/new_outline_initial_period2_1.html:202
 #: base/templates/base/new_outline/new_outline_initial_period2_1.html:244
@@ -483,7 +483,7 @@ msgstr "Innen"
 msgid "To"
 msgstr "Ide"
 
-#: base/forms.py:1017
+#: base/forms.py:1019
 #: base/templates/base/new_outline/new_outline_initial_period2_1.html:128
 #: base/templates/base/new_outline/new_outline_initial_period2_1.html:196
 #: base/templates/base/new_outline/new_outline_initial_period2_1.html:238
@@ -491,7 +491,7 @@ msgstr "Ide"
 msgid "Mode"
 msgstr "Mód"
 
-#: base/forms.py:1020
+#: base/forms.py:1022
 #: base/templates/base/new_outline/new_outline_initial_period2_1.html:129
 #: base/templates/base/new_outline/new_outline_initial_period2_1.html:198
 #: base/templates/base/new_outline/new_outline_initial_period2_1.html:240
@@ -499,7 +499,7 @@ msgstr "Mód"
 msgid "Unit"
 msgstr "Egység"
 
-#: base/forms.py:1021
+#: base/forms.py:1023
 #: base/templates/base/new_outline/new_outline_initial_period2_1.html:130
 #: base/templates/base/new_outline/new_outline_initial_period2_1.html:203
 #: base/templates/base/new_outline/new_outline_initial_period2_1.html:245
@@ -507,7 +507,7 @@ msgstr "Egység"
 msgid "Min. time"
 msgstr "Min. idő"
 
-#: base/forms.py:1022
+#: base/forms.py:1024
 #: base/templates/base/new_outline/new_outline_initial_period2_1.html:131
 #: base/templates/base/new_outline/new_outline_initial_period2_1.html:204
 #: base/templates/base/new_outline/new_outline_initial_period2_1.html:246
@@ -515,25 +515,25 @@ msgstr "Min. idő"
 msgid "Max. time"
 msgstr "Max. idő"
 
-#: base/forms.py:1106 base/forms.py:1116
+#: base/forms.py:1108 base/forms.py:1118
 msgid "Mode All can be used only once per unit"
 msgstr "Az Összes mód csak egyszer használható egységenként"
 
-#: base/forms.py:1124
+#: base/forms.py:1126
 msgid "Mode All must be used at least once for noble and for off."
 msgstr ""
 "Az Összes módot legalább egyszer használni kell a nemeshez és a "
 "támadósereghez is."
 
-#: base/forms.py:1164
+#: base/forms.py:1166
 msgid "You need a premium account to add more targets here."
 msgstr "Prémium fiókra van szüksége, hogy több célpontot adjon hozzá itt."
 
-#: base/forms.py:1174
+#: base/forms.py:1176
 msgid "Village with that coords did not found."
 msgstr "Nem található falu ezekkel a koordinátákkal."
 
-#: base/forms.py:1181
+#: base/forms.py:1183
 msgid ""
 "Found more than one village in database, this is the bug. Write me: "
 "<rafal.safin@rafsaf.pl>"
@@ -541,59 +541,64 @@ msgstr ""
 "Több mint egy falut találtam az adatbázisban, ez egy hiba. Írjon nekem: "
 "<rafal.safin@rafsaf.pl>"
 
-#: base/forms.py:1195
+#: base/forms.py:1197
 msgid "Choose server"
 msgstr "Válasszon szervert"
 
-#: base/forms.py:1196
+#: base/forms.py:1198
 msgid "World prefix"
 msgstr "Világ előtag"
 
-#: base/forms.py:1207
+#: base/forms.py:1209
 msgid "Unallowed symbols in postfix field! Are you sure it is valid?"
 msgstr ""
 "Nem megengedett szimbólumok az utótag mezőben! Biztos benne, hogy érvényes?"
 
-#: base/forms.py:1227
+#: base/forms.py:1229
 msgid "World is already added!"
 msgstr "A világ már hozzá van adva!"
 
-#: base/forms.py:1235 base/forms.py:1246
+#: base/forms.py:1237 base/forms.py:1248
 msgid "Connection error, world does not exists or is archived!"
 msgstr "Kapcsolati hiba, a világ nem létezik vagy archiválva van!"
 
-#: base/forms.py:1259 base/forms.py:1276
+#: base/forms.py:1261 base/forms.py:1278
 msgid "Please select your server:"
 msgstr "Kérjük, válassza ki a szerverét:"
 
-#: base/forms.py:1278
+#: base/forms.py:1280
 msgid "Turn on morale calculations in every outline by default:"
 msgstr "Morál számítások bekapcsolása minden tervben alapértelmezés szerint:"
 
-#: base/forms.py:1280
+#: base/forms.py:1282
 msgid "Default input type for planer"
 msgstr "Alapértelmezett bemeneti típus a tervezőhöz"
 
-#: base/forms.py:1281
+#: base/forms.py:1283
 msgid "Please select your currency:"
 msgstr "Kérjük, válassza ki a pénznemét:"
 
-#: base/forms.py:1284
+#: base/forms.py:1286
 msgid "Enable shipments feature:"
 msgstr "Szállítmányok funkció engedélyezése:"
 
-#: base/forms.py:1287
+#: base/forms.py:1289
 msgid "Prefered sending option in Results tab"
 msgstr "Előnyben részesített küldési opció az Eredmények lapon"
 
-#: base/forms.py:1289
+#: base/forms.py:1291
 msgid ""
 "If checked, direct messages in Results tab will have safe link to planer"
 msgstr ""
 "Ha be van jelölve, az Eredmények lapon lévő közvetlen üzenetek biztonságos "
 "linket tartalmaznak a tervezőhöz"
 
-#: base/forms.py:1298
+#: base/forms.py:1302
+msgid "Too many emails were sent to this address. Please try again in an hour."
+msgstr ""
+"Túl sok e-mailt küldtünk erre a címre. Kérjük, próbálja újra egy óra múlva."
+
+#: base/forms.py:1317
 msgid "Email"
 msgstr "E-mail"
 
@@ -3360,7 +3365,7 @@ msgstr ""
 msgid "You are already logged in as"
 msgstr "Már be van jelentkezve mint"
 
-#: tribal_wars_planer/settings.py:512
+#: tribal_wars_planer/settings.py:519
 msgid "Your Plemiona Planer Login Code"
 msgstr "Az Ön Plemiona Planer bejelentkezési kódja"
 
