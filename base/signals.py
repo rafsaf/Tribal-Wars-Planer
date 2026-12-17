@@ -85,43 +85,20 @@ def handle_payment(sender, instance: Payment, created: bool, **kwargs) -> None:
 
 
 @receiver(ses_signals.message_sent)
-def ses_message_sent(sender, message, **kwargs) -> None:
+def ses_message_sent(sender, **kwargs) -> None:
     metrics.EMAILS.labels("sent").inc()
-    log.info(
-        "ses sent message_id=%s to=%s",
-        message.extra_headers.get("message_id"),
-        ",".join(message.recipients()),
-    )
 
 
 @receiver(ses_signals.delivery_received)
-def ses_delivery_received(sender, mail_obj, delivery_obj, **kwargs) -> None:
+def ses_delivery_received(sender, **kwargs) -> None:
     metrics.EMAILS.labels("delivery").inc()
 
 
 @receiver(ses_signals.bounce_received)
-def ses_bounce_received(sender, mail_obj, bounce_obj, **kwargs) -> None:
+def ses_bounce_received(sender, **kwargs) -> None:
     metrics.EMAILS.labels("bounce").inc()
-    log.warning(
-        "ses bounce type=%s/%s message_id=%s to=%s",
-        bounce_obj.get("bounceType"),
-        bounce_obj.get("bounceSubType"),
-        (mail_obj or {}).get("messageId"),
-        ",".join(
-            r.get("emailAddress", "") for r in bounce_obj.get("bouncedRecipients", [])
-        ),
-    )
 
 
 @receiver(ses_signals.complaint_received)
-def ses_complaint_received(sender, mail_obj, complaint_obj, **kwargs) -> None:
+def ses_complaint_received(sender, **kwargs) -> None:
     metrics.EMAILS.labels("complaint").inc()
-    log.warning(
-        "ses complaint type=%s message_id=%s to=%s",
-        complaint_obj.get("complaintFeedbackType"),
-        (mail_obj or {}).get("messageId"),
-        ",".join(
-            r.get("emailAddress", "")
-            for r in complaint_obj.get("complainedRecipients", [])
-        ),
-    )

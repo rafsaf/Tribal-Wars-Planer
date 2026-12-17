@@ -57,6 +57,9 @@ class Command(BaseCommand):
                 call_command,
                 command_name="refreshplausiblescriptcache",
             )
+            schedule.every().hour.do(
+                run_threaded, call_command, command_name="sesstatistics"
+            )
             schedule.every(5).minutes.do(
                 run_threaded, call_command, command_name="calculatepaymentfee"
             )

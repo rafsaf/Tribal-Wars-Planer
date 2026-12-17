@@ -326,6 +326,10 @@ AWS_SNS_EVENT_TRUSTED_TOPIC_ARNS = [
     for arn in os.environ.get("AWS_SNS_EVENT_TRUSTED_TOPIC_ARNS", "").split(",")
     if arn
 ]
+# record permanent bounces and complaints in admin "Blacklisted emails",
+# sending is still not blocked by it (AWS_SES_USE_BLACKLIST)
+AWS_SES_ADD_BOUNCE_TO_BLACKLIST = True
+AWS_SES_ADD_COMPLAINT_TO_BLACKLIST = True
 INPUT_OUTLINE_MAX_TARGETS = int(os.environ.get("INPUT_OUTLINE_MAX_TARGETS", "10000"))
 
 TRIBALWARS_ANDROID_APP_NAME = "air.com.innogames.staemme"

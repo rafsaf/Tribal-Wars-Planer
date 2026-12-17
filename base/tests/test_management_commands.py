@@ -3,12 +3,14 @@
 
 import datetime
 from time import time
+from unittest import mock
 
 import pytest
 import requests
 from django.contrib.auth.models import User
 from django.core.management import call_command
 from django.utils import timezone
+from django_ses.models import SESStat
 from freezegun import freeze_time
 
 from base.models import Outline, OutlineOverview, Overview, Payment, Server, World
@@ -351,3 +353,47 @@ def test_refreshplausiblescriptcache_keeps_stale_cache_when_refresh_fails(
     )
 
     call_command("refreshplausiblescriptcache")
+
+
+def test_sesstatistics___skipped_without_ses_backend(settings) -> None:
+    settings.EMAIL_BACKEND = "django.core.mail.backends.locmem.EmailBackend"
+    with mock.patch(
+        "django_ses.management.commands.get_ses_statistics.boto3.client"
+    ) as boto3_client:
+        call_command("sesstatistics")
+
+    boto3_client.assert_not_called()
+    assert not SESStat.objects.exists()
+
+
+def test_sesstatistics___saves_daily_stats(settings) -> None:
+    settings.EMAIL_BACKEND = "django_ses.SESBackend"
+    day = datetime.datetime(2026, 12, 16, tzinfo=datetime.UTC)
+    stats = {
+        "SendDataPoints": [
+            {
+                "Timestamp": day,
+                "DeliveryAttempts": 10,
+                "Bounces": 1,
+                "Complaints": 0,
+                "Rejects": 0,
+            },
+            {
+                "Timestamp": day + datetime.timedelta(hours=1),
+                "DeliveryAttempts": 5,
+                "Bounces": 1,
+                "Complaints": 1,
+                "Rejects": 0,
+            },
+        ]
+    }
+    with mock.patch(
+        "django_ses.management.commands.get_ses_statistics.boto3.client"
+    ) as boto3_client:
+        boto3_client.return_value.get_send_statistics.return_value = stats
+        call_command("sesstatistics")
+
+    stat = SESStat.objects.get(date=day.date())
+    assert stat.delivery_attempts == 15
+    assert stat.bounces == 2
+    assert stat.complaints == 1
