@@ -10,6 +10,7 @@ from django.http import HttpRequest
 # Register your models here.
 from django.urls import reverse
 from django.utils.html import format_html
+from django_ses.models import BlacklistedEmail
 from two_factor.admin import AdminSiteOTPRequired
 
 from base.models.world import World
@@ -23,6 +24,12 @@ admin.site.register(models.PeriodModel)
 admin.site.register(models.Server)
 admin.site.register(models.Message)
 admin.site.register(models.PDFPaymentSummary)
+
+
+@admin.register(BlacklistedEmail)
+class AdminBlacklistedEmail(admin.ModelAdmin):
+    list_display = ["email", "reason"]
+    search_fields = ["email"]
 
 
 @admin.register(models.StripePrice)
