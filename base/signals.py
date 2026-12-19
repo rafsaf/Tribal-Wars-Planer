@@ -4,9 +4,11 @@
 import datetime
 import logging
 
+from django.conf import settings
 from django.contrib.auth.models import User
+from django.contrib.auth.signals import user_logged_in
 from django.db import transaction
-from django.db.models.signals import post_save
+from django.db.models.signals import post_save, pre_delete
 from django.dispatch import receiver
 from django.utils import timezone
 from django_ses import signals as ses_signals
@@ -14,7 +16,7 @@ lazy from dateutil.relativedelta import relativedelta
 
 import metrics
 from base.emails import send_payment_email
-from base.models import Payment, Profile, Server
+from base.models import Payment, Profile, Server, Stats
 from utils.basic import create_test_world
 
 log = logging.getLogger(__name__)
@@ -27,6 +29,22 @@ def create_user_profile(sender, instance, created, **kwargs):
         Profile.objects.create(user=instance, server=default_server)
     else:
         instance.profile.save()
+
+
+@receiver(user_logged_in)
+def update_profile_on_login(sender, request, user, **kwargs) -> None:
+    # updates the instance, post_save of User re-saves the cached profile
+    profile: Profile = user.profile
+    profile.inactivity_warning_sent_at = None
+    language = getattr(request, "LANGUAGE_CODE", None)
+    if language in dict(settings.LANGUAGES):
+        profile.language = language
+    profile.save(update_fields=["inactivity_warning_sent_at", "language"])
+
+
+@receiver(pre_delete, sender=User)
+def anonymize_user_stats(sender, instance: User, **kwargs) -> None:
+    Stats.objects.filter(owner_name=instance.username).update(owner_name="")
 
 
 @receiver(post_save, sender=Server)

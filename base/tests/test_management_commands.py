@@ -2,18 +2,30 @@
 # GNU Affero General Public License v3.0+ (see LICENSE or https://www.gnu.org/licenses/agpl-3.0.txt)
 
 import datetime
+import importlib
 from time import time
 from unittest import mock
 
 import pytest
 import requests
+from django.apps import apps as django_apps
 from django.contrib.auth.models import User
+from django.contrib.auth.signals import user_logged_in
 from django.core.management import call_command
+from django.test import RequestFactory
 from django.utils import timezone
 from django_ses.models import SESStat
 from freezegun import freeze_time
 
-from base.models import Outline, OutlineOverview, Overview, Payment, Server, World
+from base.models import (
+    Outline,
+    OutlineOverview,
+    Overview,
+    Payment,
+    Server,
+    Stats,
+    World,
+)
 from base.models.profile import Profile
 from base.tests.test_utils.create_user import create_user
 from base.views import analytics
@@ -397,3 +409,215 @@ def test_sesstatistics___saves_daily_stats(settings) -> None:
     assert stat.delivery_attempts == 15
     assert stat.bounces == 2
     assert stat.complaints == 1
+
+
+def _create_user_last_login(username: str, last_login: datetime.datetime) -> User:
+    user = User.objects.create_user(
+        username=username,
+        email=f"{username}@example.com",
+        password="password",
+        is_active=True,
+    )
+    User.objects.filter(pk=user.pk).update(
+        last_login=last_login, date_joined=last_login
+    )
+    return User.objects.select_related("profile").get(pk=user.pk)
+
+
+@freeze_time("2026-08-24 12:00:00")
+def test_inactiveaccountsremove_warns_only_eligible_users(mailoutbox) -> None:
+    now = timezone.now()
+    old = now - datetime.timedelta(days=731)
+    inactive = _create_user_last_login("inactive", old)
+    recent = _create_user_last_login("recent", now - datetime.timedelta(days=729))
+    staff = _create_user_last_login("staff", old)
+    User.objects.filter(pk=staff.pk).update(is_staff=True)
+    premium = _create_user_last_login("premium", old)
+    Profile.objects.filter(user=premium).update(
+        validity_date=timezone.localdate() + datetime.timedelta(days=1)
+    )
+    self_deleted = _create_user_last_login("self_deleted", old)
+    Profile.objects.filter(user=self_deleted).update(deleted_at=now)
+    never_logged = _create_user_last_login("never_logged", old)
+    User.objects.filter(pk=never_logged.pk).update(last_login=None)
+
+    call_command("inactiveaccountsremove")
+
+    warned = set(
+        Profile.objects.filter(inactivity_warning_sent_at=now).values_list(
+            "user__username", flat=True
+        )
+    )
+    assert warned == {"inactive", "never_logged"}
+    assert len(mailoutbox) == 2
+    assert {m.to[0] for m in mailoutbox} == {
+        inactive.email,
+        "never_logged@example.com",
+    }
+    for message in mailoutbox:
+        body = message.alternatives[0][0]
+        assert "<a" not in body
+        assert "http" not in body
+    assert User.objects.filter(pk=recent.pk).exists()
+
+    call_command("inactiveaccountsremove")
+    assert len(mailoutbox) == 2
+
+
+@freeze_time("2026-08-24 12:00:00")
+def test_inactiveaccountsremove_deletes_after_removal_days(mailoutbox) -> None:
+    now = timezone.now()
+    user = _create_user_last_login("inactive", now - datetime.timedelta(days=731))
+    payment = Payment.objects.create(
+        user=user,
+        amount=10,
+        payment_date=datetime.date(2024, 8, 1),
+        new_date=datetime.date(2024, 9, 1),
+        send_mail=False,
+    )
+
+    call_command("inactiveaccountsremove")
+    assert len(mailoutbox) == 1
+
+    with freeze_time("2026-08-31 11:59:00"):
+        call_command("inactiveaccountsremove")
+        assert User.objects.filter(pk=user.pk).exists()
+
+    with freeze_time("2026-08-31 12:01:00"):
+        call_command("inactiveaccountsremove")
+        assert not User.objects.filter(pk=user.pk).exists()
+
+    payment.refresh_from_db()
+    assert payment.user is None
+    assert len(mailoutbox) == 1
+
+
+@freeze_time("2026-08-24 12:00:00")
+def test_inactiveaccountsremove_login_after_warning_stops_removal(mailoutbox) -> None:
+    now = timezone.now()
+    user = _create_user_last_login("inactive", now - datetime.timedelta(days=731))
+
+    call_command("inactiveaccountsremove")
+    assert len(mailoutbox) == 1
+
+    # login without signal, only the query check protects the account
+    User.objects.filter(pk=user.pk).update(last_login=now + datetime.timedelta(days=1))
+
+    with freeze_time("2026-09-01 12:00:00"):
+        call_command("inactiveaccountsremove")
+        assert User.objects.filter(pk=user.pk).exists()
+
+
+def test_inactiveaccountsremove_login_signal_clears_warning(client) -> None:
+    user = _create_user_last_login(
+        "inactive", timezone.now() - datetime.timedelta(days=731)
+    )
+    Profile.objects.filter(user=user).update(inactivity_warning_sent_at=timezone.now())
+
+    assert client.login(username="inactive", password="password")
+
+    profile = Profile.objects.get(user=user)
+    assert profile.inactivity_warning_sent_at is None
+
+
+@freeze_time("2026-08-24 12:00:00")
+def test_inactiveaccountsremove_respects_daily_email_limit(
+    settings, mailoutbox
+) -> None:
+    settings.INACTIVE_ACCOUNT_MAX_EMAILS_PER_DAY = 2
+    old = timezone.now() - datetime.timedelta(days=731)
+    for i in range(3):
+        _create_user_last_login(f"inactive_{i}", old)
+
+    call_command("inactiveaccountsremove")
+    assert len(mailoutbox) == 2
+
+    with freeze_time("2026-08-25 11:59:00"):
+        call_command("inactiveaccountsremove")
+        assert len(mailoutbox) == 2
+
+    with freeze_time("2026-08-25 12:01:00"):
+        call_command("inactiveaccountsremove")
+        assert len(mailoutbox) == 3
+
+
+def test_user_delete_anonymizes_stats() -> None:
+    user = _create_user_last_login("stats_owner", timezone.now())
+    Stats.objects.create(
+        outline_pk=1, owner_name="stats_owner", world="pl1", premium_user=False
+    )
+    Stats.objects.create(
+        outline_pk=2, owner_name="other", world="pl1", premium_user=False
+    )
+
+    user.delete()
+
+    assert set(Stats.objects.values_list("owner_name", flat=True)) == {"", "other"}
+
+
+def test_login_updates_profile_language() -> None:
+    user = _create_user_last_login("lang_user", timezone.now())
+    request = RequestFactory().get("/")
+    request.LANGUAGE_CODE = "hu"  # type: ignore
+
+    user_logged_in.send(sender=User, request=request, user=user)
+
+    assert Profile.objects.get(user=user).language == "hu"
+
+
+@freeze_time("2026-08-24 12:00:00")
+def test_inactiveaccountsremove_uses_profile_language(mailoutbox) -> None:
+    user = _create_user_last_login(
+        "inactive", timezone.now() - datetime.timedelta(days=731)
+    )
+    Profile.objects.filter(user=user).update(language="pl")
+
+    call_command("inactiveaccountsremove")
+
+    assert len(mailoutbox) == 1
+    assert "Nie musisz nic robić." in mailoutbox[0].alternatives[0][0]
+
+
+def test_migration_fill_profile_language() -> None:
+    migration = importlib.import_module("base.migrations.0131_profile_language")
+    de_server = Server.objects.create(dns="die-staemme.de", prefix="de")
+    ro_server = Server.objects.create(dns="triburile.ro", prefix="ro")
+
+    from_server = _create_user_last_login("from_server", timezone.now())
+    from_payment = _create_user_last_login("from_payment", timezone.now())
+    old_payment = _create_user_last_login("old_payment", timezone.now())
+    old_payment_eur = _create_user_last_login("old_payment_eur", timezone.now())
+    fallback = _create_user_last_login("fallback", timezone.now())
+    Profile.objects.filter(
+        user__in=[from_server, from_payment, old_payment, old_payment_eur]
+    ).update(server=de_server)
+    Profile.objects.filter(user=fallback).update(server=ro_server)
+    Profile.objects.update(language="pl")
+
+    for i, (user, language, currency, day) in enumerate(
+        [
+            (from_payment, "hu", "HUF", datetime.date(2023, 1, 1)),
+            (from_payment, "cs", "CZK", datetime.date(2024, 1, 1)),
+            (old_payment, "en", "PLN", datetime.date(2022, 1, 1)),
+            (old_payment_eur, "en", "EUR", datetime.date(2022, 1, 1)),
+        ]
+    ):
+        Payment.objects.create(
+            user=user,
+            amount=10,
+            language=language,
+            currency=currency,
+            payment_date=day,
+            event_id=f"evt_{i}",
+            send_mail=False,
+        )
+
+    migration.fill_profile_language(django_apps, None)
+
+    languages = dict(Profile.objects.values_list("user__username", "language"))
+    assert languages["from_server"] == "de"
+    assert languages["from_payment"] == "cs"
+    assert languages["old_payment"] == "pl"
+    assert languages["old_payment_eur"] == "en"
+    assert Payment.objects.get(user=old_payment).language == "pl"
+    assert languages["fallback"] == "pl"

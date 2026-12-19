@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-16 21:38+0100\n"
+"POT-Creation-Date: 2026-12-17 22:22+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -3040,6 +3040,7 @@ msgstr "O mundo de teste que são os primeiros passos com o Planejador"
 
 #: templates/django_registration/activation_email_body.txt:1
 #: templates/email_delete_account_body.html:1
+#: templates/email_inactive_account_body.html:1
 #: templates/email_payment_body.html:1
 #: templates/registration/password_reset_email.html:1
 msgid "Hello, "
@@ -3061,6 +3062,7 @@ msgstr ""
 
 #: templates/django_registration/activation_email_body.txt:8
 #: templates/email_delete_account_body.html:16
+#: templates/email_inactive_account_body.html:15
 #: templates/email_payment_body.html:14
 #: templates/registration/password_reset_email.html:9
 msgid "Sincerely,"
@@ -3188,6 +3190,7 @@ msgid "If you want to recover the account, use following url:"
 msgstr ""
 
 #: templates/email_delete_account_body.html:11
+#: templates/email_inactive_account_body.html:12
 #: templates/email_payment_body.html:9
 msgid "This e-mail was generated automatically, please do not reply."
 msgstr "Este e-mail foi gerado automaticamente, por favor não responda."
@@ -3200,6 +3203,29 @@ msgstr "Se você tiver dúvidas, use o e-mail de contato: rafal.safin@rafsaf.pl"
 #: templates/email_delete_account_title.html:1
 msgid "Plemiona-Planer.pl account removal"
 msgstr ""
+
+#: templates/email_inactive_account_body.html:4
+#, python-format
+msgid ""
+"Your account has not been used since %(last_activity)s. Under EU data "
+"protection law (GDPR), personal data must not be kept longer than necessary, "
+"so inactive accounts are permanently deleted together with their data. Your "
+"account will be deleted on %(removal_date)s."
+msgstr "Sua conta não é usada desde %(last_activity)s. De acordo com a legislação de proteção de dados da UE (GDPR), os dados pessoais não podem ser mantidos por mais tempo do que o necessário, por isso contas inativas são excluídas permanentemente junto com seus dados. Sua conta será excluída em %(removal_date)s."
+
+#: templates/email_inactive_account_body.html:7
+msgid "You don't need to do anything."
+msgstr "Você não precisa fazer nada."
+
+#: templates/email_inactive_account_body.html:9
+msgid ""
+"If you want to keep the account, log in again before that date and the "
+"removal will be stopped."
+msgstr "Se quiser manter a conta, faça login novamente antes dessa data e a exclusão será interrompida."
+
+#: templates/email_inactive_account_title.html:1
+msgid "Plemiona-Planer.pl inactive account removal"
+msgstr "Plemiona-Planer.pl exclusão de conta inativa"
 
 #: templates/email_payment_body.html:4
 msgid "Your payment on"
@@ -3349,7 +3375,7 @@ msgstr ""
 msgid "You are already logged in as"
 msgstr "Você já está logado como"
 
-#: tribal_wars_planer/settings.py:519
+#: tribal_wars_planer/settings.py:530
 msgid "Your Plemiona Planer Login Code"
 msgstr "Seu código de login do Plemiona Planer"
 

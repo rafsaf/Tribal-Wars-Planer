@@ -4,6 +4,8 @@
 from typing import Any
 
 from django.contrib import admin
+from django.contrib.auth.admin import UserAdmin
+from django.contrib.auth.models import User
 from django.db.models.query import QuerySet
 from django.http import HttpRequest
 
@@ -18,6 +20,7 @@ from base.models.world import World
 from . import models
 
 admin.site.__class__ = AdminSiteOTPRequired
+admin.site.unregister(User)
 
 
 admin.site.register(models.PeriodModel)
@@ -74,6 +77,55 @@ class AdminPaymentModel(admin.ModelAdmin):
 class AdminProfileModel(admin.ModelAdmin):
     list_display = ["user", "server", "validity_date"]
     search_fields = ["user__username"]
+
+
+@admin.register(User)
+class AdminUser(UserAdmin):
+    list_display = [
+        "username",
+        "email",
+        "custom_profile",
+        "profile_language",
+        "profile_server",
+        "profile_validity_date",
+        "is_active",
+        "is_staff",
+        "date_joined",
+        "last_login",
+        "profile_deleted_at",
+        "profile_inactivity_warning_sent_at",
+    ]
+    list_filter = [*UserAdmin.list_filter, "profile__language"]
+    list_select_related = ["profile"]
+    ordering = ["-date_joined"]
+
+    @admin.display(description="Profile")
+    def custom_profile(self, obj):
+        link = reverse("admin:base_profile_change", args=[obj.profile.pk])
+        return format_html('<a href="{}">{}</a>', link, obj.profile.pk)
+
+    @admin.display(description="Language", ordering="profile__language")
+    def profile_language(self, obj):
+        return obj.profile.language
+
+    @admin.display(description="Server", ordering="profile__server")
+    def profile_server(self, obj):
+        return obj.profile.server_id
+
+    @admin.display(description="Premium until", ordering="profile__validity_date")
+    def profile_validity_date(self, obj):
+        return obj.profile.validity_date
+
+    @admin.display(description="Deleted at", ordering="profile__deleted_at")
+    def profile_deleted_at(self, obj):
+        return obj.profile.deleted_at
+
+    @admin.display(
+        description="Inactivity warning",
+        ordering="profile__inactivity_warning_sent_at",
+    )
+    def profile_inactivity_warning_sent_at(self, obj):
+        return obj.profile.inactivity_warning_sent_at
 
 
 @admin.register(models.OutlineOverview)
