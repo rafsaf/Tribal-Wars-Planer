@@ -5,18 +5,21 @@
 
 import logging
 import re
+from typing import Any
 
 from django import forms
 from django.conf import settings
-from django.contrib.auth.forms import PasswordResetForm
+from django.contrib.auth.forms import AuthenticationForm, PasswordResetForm
 from django.core.cache import cache
 from django.core.validators import MaxValueValidator, MinValueValidator
 from django.db.models import Model
 from django.db.models.query import QuerySet
 from django.forms import BaseFormSet
 from django.utils.translation import gettext_lazy
+from django_registration.forms import RegistrationFormUniqueEmail
 lazy import bleach
 
+from base.altcha import AltchaFormMixin
 from base.models.outline import Outline
 from base.models.village_model import VillageModel
 from utils import basic, database_update
@@ -1313,19 +1316,34 @@ def email_send_limit_reached(action: str, email: str) -> bool:
         return False
 
 
-class ResendActivationForm(forms.Form):
+def add_email_send_limit_error(form: forms.BaseForm, action: str) -> None:
+    # only after other validation (incl. altcha) passed, to not burn the limit
+    email = form.cleaned_data.get("email")
+    if email and not form.errors and email_send_limit_reached(action, email):
+        form.add_error("email", EMAIL_SEND_LIMIT_ERROR)
+
+
+class ResendActivationForm(AltchaFormMixin, forms.Form):
+    field_order = ["email"]
     email = forms.EmailField(label=gettext_lazy("Email"), max_length=254)
 
-    def clean_email(self) -> str:
-        email: str = self.cleaned_data["email"]
-        if email_send_limit_reached("activation_resend", email):
-            raise forms.ValidationError(EMAIL_SEND_LIMIT_ERROR)
-        return email
+    def clean(self) -> dict[str, Any] | None:
+        cleaned_data = super().clean()
+        add_email_send_limit_error(self, "activation_resend")
+        return cleaned_data
 
 
-class LimitedPasswordResetForm(PasswordResetForm):
-    def clean_email(self) -> str:
-        email: str = self.cleaned_data["email"]
-        if email_send_limit_reached("password_reset", email):
-            raise forms.ValidationError(EMAIL_SEND_LIMIT_ERROR)
-        return email
+class LimitedPasswordResetForm(AltchaFormMixin, PasswordResetForm):
+    def clean(self) -> dict[str, Any] | None:
+        cleaned_data = super().clean()
+        add_email_send_limit_error(self, "password_reset")
+        return cleaned_data
+
+
+class AltchaRegistrationForm(AltchaFormMixin, RegistrationFormUniqueEmail):
+    pass
+
+
+class AltchaAuthenticationForm(AltchaFormMixin, AuthenticationForm):
+    # two_factor wizard must not revalidate it, altcha payload is single use
+    idempotent = False

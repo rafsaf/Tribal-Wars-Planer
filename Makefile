@@ -104,6 +104,11 @@ debug_available_troops:
 	uv run python -m cProfile -o debug_available_troops.prof manage.py debug_available_troops 3
 	uv run snakeviz debug_available_troops.prof
 
+.PHONY: altcha_update
+altcha_update:
+	# make altcha_update [ALTCHA_VERSION=x.y.z], defaults to latest
+	./scripts/altcha_update.sh $(ALTCHA_VERSION)
+
 .PHONY: stripe_listen
 stripe_listen:
 	stripe listen --forward-to http://localhost:8000/api/stripe-webhook/

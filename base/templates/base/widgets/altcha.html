@@ -1,0 +1,5 @@
+{% if widget.enabled %}
+    <script type="module" src="https://cdn.jsdelivr.net/npm/altcha@{{ widget.version }}/dist/main/altcha.i18n.min.js" integrity="{{ widget.integrity }}" crossorigin="anonymous"></script>
+    <script type="module">$altcha.algorithms.set("SCRYPT", () => new Worker("{{ widget.scrypt_worker_url|escapejs }}"));</script>
+    <altcha-widget name="{{ widget.name }}" challenge="{{ widget.challenge_url }}" auto="onload"{% if widget.is_invalid %} class="is-invalid"{% endif %}></altcha-widget>
+{% endif %}

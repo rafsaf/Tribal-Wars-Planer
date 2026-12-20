@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-17 22:22+0100\n"
+"POT-Creation-Date: 2026-12-20 16:41+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -18,47 +18,55 @@ msgstr ""
 "(n%100<12 || n%100>14) ? 1 : n!=1 && (n%10>=0 && n%10<=1) || (n%10>=5 && "
 "n%10<=9) || (n%100>=12 && n%100<=14) ? 2 : 3);\n"
 
-#: base/forms.py:104 base/forms.py:123 base/templates/base/base_planer.html:10
+#: base/altcha.py:70
+msgid "Please complete the verification."
+msgstr "Dokończ weryfikację."
+
+#: base/altcha.py:71
+msgid "Verification failed, please try again."
+msgstr "Weryfikacja nie powiodła się, spróbuj ponownie."
+
+#: base/forms.py:107 base/forms.py:126 base/templates/base/base_planer.html:10
 msgid "Outline Name"
 msgstr "Nazwa Rozpiski"
 
-#: base/forms.py:107 base/forms.py:124 base/templates/base/base_planer.html:11
+#: base/forms.py:110 base/forms.py:127 base/templates/base/base_planer.html:11
 #: shipments/templates/my_shipments.html:11
 #: utils/basic/info_generatation.py:139
 msgid "Date"
 msgstr "Data"
 
-#: base/forms.py:111 base/templates/base/base_planer.html:13
+#: base/forms.py:114 base/templates/base/base_planer.html:13
 #: shipments/templates/my_shipments.html:13
 msgid "World"
 msgstr "Świat"
 
-#: base/forms.py:128
+#: base/forms.py:131
 msgid "Use unused troops"
 msgstr "Użyj niewykorzystane wojska"
 
-#: base/forms.py:132
+#: base/forms.py:135
 msgid ""
 "Use unused army or deff troops from result tab from parent outline in Troops "
 "data tab"
 msgstr ""
 "Użyj niewykorzystane wojska z klonowanej rozpiski w zakładce Dane o wojsku"
 
-#: base/forms.py:143 base/models/outline.py:131 base/models/outline.py:309
+#: base/forms.py:146 base/models/outline.py:131 base/models/outline.py:309
 #: base/models/profile.py:19
 msgid "Army collection"
 msgstr "Zbiórka Wojska"
 
-#: base/forms.py:161 base/forms.py:287
+#: base/forms.py:164 base/forms.py:290
 msgid "Text cannot be empty!"
 msgstr "Tekst nie może być pusty!"
 
-#: base/forms.py:209 base/forms.py:340
+#: base/forms.py:212 base/forms.py:343
 #, python-format
 msgid "[coord: %(coord)s] - [world: %(world)s]: no such village"
 msgstr "[wioska: %(coord)s] - [świat: %(world)s]: taka wioska nie istnieje!"
 
-#: base/forms.py:217 base/forms.py:348
+#: base/forms.py:220 base/forms.py:351
 #, python-format
 msgid ""
 "[coord: %(coord)s] - [world: %(world)s] - [player: %(player)s] - [tribe: "
@@ -67,12 +75,12 @@ msgstr ""
 "[wioska: %(coord)s] - [świat: %(world)s] - [gracz: %(player)s] - [plemię: "
 "%(tribe)s]"
 
-#: base/forms.py:236 base/forms.py:370
+#: base/forms.py:239 base/forms.py:373
 #, python-format
 msgid "Village in this line is duplicated: %(coord)s"
 msgstr "Wioska w tej linii jest podwojona: %(coord)s"
 
-#: base/forms.py:254
+#: base/forms.py:257
 msgid ""
 "This doesn't look like a valid input for THIS form. Did you want to input it "
 "into the 'Deff collection' form instead?"
@@ -80,12 +88,12 @@ msgstr ""
 "To nie wygląda na prawidłowe dane dla TEGO formularza. Może chodziło o "
 "formularz 'Zbiórka Obrona'?"
 
-#: base/forms.py:267 base/models/outline.py:132 base/models/outline.py:311
+#: base/forms.py:270 base/models/outline.py:132 base/models/outline.py:311
 #: base/models/profile.py:20
 msgid "Deff collection "
 msgstr "Zbiórka Obrona"
 
-#: base/forms.py:388
+#: base/forms.py:391
 msgid ""
 "This doesn't look like a valid input for THIS form. Did you want to input it "
 "into the 'Army collection' form instead?"
@@ -93,41 +101,41 @@ msgstr ""
 "To nie wygląda na prawidłowe dane dla TEGO formularza. Może chodziło o "
 "formularz 'Zbiórka Wojska'?"
 
-#: base/forms.py:399
+#: base/forms.py:402
 msgid "Ally tribe"
 msgstr "Własne plemiona"
 
-#: base/forms.py:406 base/forms.py:422
+#: base/forms.py:409 base/forms.py:425
 msgid "Select tribe from list"
 msgstr "Wybierz plemię z listy"
 
-#: base/forms.py:415
+#: base/forms.py:418
 msgid "Enemy tribe"
 msgstr "Przeciwne plemiona"
 
-#: base/forms.py:433
+#: base/forms.py:436
 msgid "Radius"
 msgstr "Promień"
 
-#: base/forms.py:436
+#: base/forms.py:439
 msgid "Greater than or equal to 0 and less than or equal to 1000."
 msgstr "Większa lub równa 0 i mniejsza lub równa 1000."
 
-#: base/forms.py:444
+#: base/forms.py:447
 msgid "Excluded enemy villages"
 msgstr "Wykluczone wysunięte wioski wroga"
 
-#: base/forms.py:446
+#: base/forms.py:449
 msgid "Exact coords separated by a space or an entry."
 msgstr "Dokładne kordy oddzielone spacją lub enterem "
 
-#: base/forms.py:470 base/templates/base/base.html:250
+#: base/forms.py:473 base/templates/base/base.html:250
 #: base/templates/base/new_outline/new_outline_initial_period2.html:37
 #: base/templates/base/new_outline/new_outline_initial_period2_1.html:47
 msgid "Targets"
 msgstr "Cele"
 
-#: base/forms.py:518
+#: base/forms.py:521
 #, python-format
 msgid ""
 "You are trying to mantain more than %s targets in total - that is global "
@@ -137,27 +145,27 @@ msgstr ""
 "możliwą ilość celów aby chronić stronę przed nadużyciami.<br> Prosimy o "
 "zmniejszenie ilości celów poniżej limitu lub kontakt z administracją."
 
-#: base/forms.py:541
+#: base/forms.py:544
 msgid "Min. off units number"
 msgstr "Minimalna liczba jednostek w offie"
 
-#: base/forms.py:542
+#: base/forms.py:545
 msgid "Max. off units number"
 msgstr "Maksymalna liczba jednostek w offie"
 
-#: base/forms.py:544
+#: base/forms.py:547
 msgid "Minimum distance from front line"
 msgstr "Minimalna odległość od linii frontu"
 
-#: base/forms.py:546
+#: base/forms.py:549
 msgid "Max Distance for nobles"
 msgstr "Maksymalna odległość dla szlachciców"
 
-#: base/forms.py:548
+#: base/forms.py:551
 msgid "Max Distance for offs and ruins"
 msgstr "Maksymalna odległość dla offów (i burzaków)"
 
-#: base/forms.py:553
+#: base/forms.py:556
 msgid ""
 "Greater than or equal to 1 and less than or equal to 28000. Only offs above "
 "this value will be considered full offs and will be written out."
@@ -165,7 +173,7 @@ msgstr ""
 "Większa lub równa 1 i mniejsza lub równa 28000. Tylko offy powyżej tej "
 "wielkości będą uznane za pełne offy i rozpisane"
 
-#: base/forms.py:556
+#: base/forms.py:559
 msgid ""
 "Defaults to 28000. Similar to minimum off units number, must be greater than "
 "it."
@@ -173,7 +181,7 @@ msgstr ""
 "Domyślnie rozsądnie duże 28000. Podobna do minimalnej liczby jednostek w "
 "offie, ale musi być większa niż ona."
 
-#: base/forms.py:559
+#: base/forms.py:562
 msgid ""
 "Greater than or equal to 0 and less than or equal to 500. Villages closer to "
 "the enemy than this value will be considered front-line and not written out "
@@ -183,7 +191,7 @@ msgstr ""
 "najbliższego wroga od tej wartości będą uznane za frontowe i nie będą "
 "domyślnie rozpisane"
 
-#: base/forms.py:562
+#: base/forms.py:565
 msgid ""
 "Greater than or equal to 0 and less than or equal to 1000. This is STRICT "
 "limit of distance for any OFF regardless of distance from the front line."
@@ -192,16 +200,16 @@ msgstr ""
 "limit odległości dla każdego OFFA bez względu na ustawienia dotyczące frontu "
 "i odległości od niego."
 
-#: base/forms.py:567
+#: base/forms.py:570
 msgid "Excluded enemy villages coords (secluded villages)"
 msgstr ""
 "Nieuwzględniane przy liczeniu frontowych offów wioski wroga (diody itp.)"
 
-#: base/forms.py:571
+#: base/forms.py:574
 msgid "Exact coords separated by a space or an entry"
 msgstr "Dokładne kordy oddzielone spacją lub enterem "
 
-#: base/forms.py:579
+#: base/forms.py:582
 #, python-format
 msgid ""
 "Greater than or equal to 0 and less than or equal to your world maximum: "
@@ -213,32 +221,32 @@ msgstr ""
 "każdego SZLACHCICA bez względu na ustawienia dotyczące frontu i odległości "
 "od niego."
 
-#: base/forms.py:591
+#: base/forms.py:594
 #, python-format
 msgid "Ensure this value is less than or equal to %(value)s."
 msgstr "Upewnij się, że wartość jest mniejsza bądź równa %(value)s."
 
-#: base/forms.py:633
+#: base/forms.py:636
 msgid "Show all hidden"
 msgstr "Pokaż wszystkie ukryte"
 
-#: base/forms.py:634
+#: base/forms.py:637
 msgid "Title of message:"
 msgstr "Tytuł wiadomości"
 
-#: base/forms.py:635
+#: base/forms.py:638
 msgid "Content of message:"
 msgstr "Zawartość wiadomości"
 
-#: base/forms.py:636 base/forms.py:1284
+#: base/forms.py:639 base/forms.py:1287
 msgid "Sending Options:"
 msgstr "Opcje wysyłki"
 
-#: base/forms.py:637 base/forms.py:1285
+#: base/forms.py:640 base/forms.py:1288
 msgid "Add links to direct messages:"
 msgstr "Linki do celów w bezpośrednich wiadomościach:"
 
-#: base/forms.py:641
+#: base/forms.py:644
 #: base/templates/base/new_outline/new_outline_results.html:139
 msgid ""
 "By checking this option, players will see the commands of all other players "
@@ -249,11 +257,11 @@ msgstr ""
 "swoich celach. Domyślnie jest wyłączona, czyli gracze widzą tylko swoje "
 "komendy."
 
-#: base/forms.py:643
+#: base/forms.py:646
 msgid "Title, maximum length 200."
 msgstr "Tytuł, maksymalna długość 200."
 
-#: base/forms.py:645
+#: base/forms.py:648
 msgid ""
 "BBCode message, maximum length 2000. Hint: Format text in game and paste "
 "here."
@@ -261,7 +269,7 @@ msgstr ""
 "BBCode tekst wiadomości, maksymalna długość 2000. Wskazówka: Sformatuj "
 "wiadomość w grze i następnie wklej ją tutaj."
 
-#: base/forms.py:648
+#: base/forms.py:651
 msgid ""
 "Directly messages will bahave poorly with many (more than 80-100) commands"
 msgstr ""
@@ -269,22 +277,22 @@ msgstr ""
 "ilości rozkazów (więcej niż 80-100) z racji ograniczeń znaków w wiadomości w "
 "grze."
 
-#: base/forms.py:651
+#: base/forms.py:654
 msgid ""
 "If checked, direct messages from options above will have safe link to planer"
 msgstr ""
 "Jeśli opcja jest zaznaczona, bezpośrednie wiadomości będą zawierać "
 "indywidualny link do celów graczy"
 
-#: base/forms.py:661
+#: base/forms.py:664
 msgid "Set sending option as default choice for next outlines"
 msgstr "Ustaw opcję wysyłki wiadomości jako domyślna dla następnych rozpisek"
 
-#: base/forms.py:673
+#: base/forms.py:676
 msgid "Input type for planer"
 msgstr "Wykorzystywane dane dla zakładki Planer"
 
-#: base/forms.py:677 base/templates/base/new_outline/new_outline.html:36
+#: base/forms.py:680 base/templates/base/new_outline/new_outline.html:36
 msgid ""
 "Data for planer tab may be from Army or Defence tabs. Army - all troops "
 "(also that are outside of villages), Defence - only troops from villages."
@@ -293,55 +301,55 @@ msgstr ""
 "Pierwsza bierze wszystkie jednostki (także spoza wiosek!) zaś Zbiórka Obrona "
 "tylko te z wiosek."
 
-#: base/forms.py:687
+#: base/forms.py:690
 msgid "Set as default choice for next outlines"
 msgstr "Domyślny wybór dla następnych rozpisek"
 
-#: base/forms.py:700
+#: base/forms.py:703
 msgid "Set new date"
 msgstr "Wybierz nową datę"
 
-#: base/forms.py:766
+#: base/forms.py:769
 msgid "Choose the default distance of the written offs:"
 msgstr "Wybierz domyślny dystans dla rozpisywanych offów:"
 
-#: base/forms.py:769
+#: base/forms.py:772
 msgid "Choose the default distance of the written nobles:"
 msgstr "Wybierz domyślny dystans dla rozpisywanych szlachciców:"
 
-#: base/forms.py:771
+#: base/forms.py:774
 msgid "Choose how to split offs with nobles:"
 msgstr "Wybierz jak powinny być dzielone offy z szlachciami:"
 
-#: base/forms.py:773
+#: base/forms.py:776
 msgid "Choose prefered way of writing required nobles:"
 msgstr "Wybierz preferowany sposób rozpisywania wymaganych szlachiców:"
 
-#: base/forms.py:776
+#: base/forms.py:779
 msgid "Choose how noble commands should be written out:"
 msgstr "Wybierz jak komendy z wiosek z szlachtą powinny być rozpisane:"
 
-#: base/forms.py:779
+#: base/forms.py:782
 msgid "Maximum number of fakes from one off village:"
 msgstr "Maksymalna ilość fejk taranów z jednej wioski:"
 
-#: base/forms.py:782
+#: base/forms.py:785
 msgid "Determine which villages to write fake attacks from:"
 msgstr "Wybierz z jakich wiosek rozpisywać fejki:"
 
-#: base/forms.py:785
+#: base/forms.py:788
 msgid "Max. number of nobles send per village:"
 msgstr "Maksymalna ilość szlachciców z jednej wioski:"
 
-#: base/forms.py:788
+#: base/forms.py:791
 msgid "Min. off units for every noble"
 msgstr "Min. liczba jednostek w obstawie każdego szlachcica"
 
-#: base/forms.py:791
+#: base/forms.py:794
 msgid "Min. off units for every fake noble"
 msgstr "Min. liczba jednostek w obstawie każdego fake szlachcica"
 
-#: base/forms.py:796
+#: base/forms.py:799
 msgid ""
 "For 4 nobles in village, first option would <b>try</b> to send them all 4x "
 "on target X, second would randomly send from 1 to 4 nobles to single target "
@@ -353,7 +361,7 @@ msgstr ""
 "lub wiele celów (w ramach potrzeb), ostatnia zaś wyśle po 1 na cele "
 "X1,X2,X3,X4 (offoszlachty)."
 
-#: base/forms.py:799
+#: base/forms.py:802
 msgid ""
 "For 20000 troops and 4 nobles in village, first option would try to use 4 x "
 "5000, second 1 x 19700 + 3 x 100, and last 4 x 100, where 100 can be changed "
@@ -363,7 +371,7 @@ msgstr ""
 "druga 1 x 19700 + 3 x 100, ostatnia zaś 4 x 100, gdzie \"100\" może być "
 "zmienione w opcji \"Min. liczba jednostek w obstawie każdego szlachcica\"."
 
-#: base/forms.py:802
+#: base/forms.py:805
 msgid ""
 "Defaults to 8. Between 0 and 250. For example you may want only 4 nobles "
 "from single village or even 1 (with full off). Best works with \"Min. off "
@@ -374,7 +382,7 @@ msgstr ""
 "tylko 1 co wymusi offoszlachtę. Taki sam limit zostanie użyty do fake "
 "szlachciców."
 
-#: base/forms.py:809
+#: base/forms.py:812
 msgid ""
 "Defaults to just 100. Must be between 0 and 28000. This is strict minimum so "
 "if village have nobles, but not enough off units, Planer won't use it. Use "
@@ -389,7 +397,7 @@ msgstr ""
 "szlachciców i 250 jednostek off, a ta opcja to 100, tylko 2 szlachciców "
 "będzie kiedykolwiek użytych do ataku."
 
-#: base/forms.py:812
+#: base/forms.py:815
 msgid ""
 "Defaults to 0. Must be between 0 and 200. You probably don't want to waste "
 "troops for fake nobles, but there are cases where this makes sense."
@@ -397,15 +405,15 @@ msgstr ""
 "Domyślnie 0. Pomiędzy 0 a 200. Zwykle nie warto marnować jednostek na użytek "
 "fake szlachciców, ale są przypadki gdzie może mieć to sens."
 
-#: base/forms.py:840
+#: base/forms.py:843
 msgid "Minimum number of catapults in one ruin attack:"
 msgstr "Min. liczba katapult w każdym burzaku:"
 
-#: base/forms.py:843
+#: base/forms.py:846
 msgid "Minimum off units for every ruin attack:"
 msgstr "Min. liczba jednostek w obstawie każdego burzaka"
 
-#: base/forms.py:854
+#: base/forms.py:857
 #, python-format
 msgid ""
 "Defaults to %(default)s (between %(min)s-%(max)s). Minimum catapults that "
@@ -416,7 +424,7 @@ msgstr ""
 "wymagana do każdego ataku. Uwaga: Wartość maksymalna nie jest potrzebna, "
 "ponieważ obecny algorytm obsługuje dowolną liczbę katapult."
 
-#: base/forms.py:864
+#: base/forms.py:867
 #, python-format
 msgid ""
 "Defaults to %(default)s (between %(min)s-%(max)s). Minimum off units that "
@@ -426,48 +434,48 @@ msgstr ""
 "off, która zostanie dodana do każdego burzaka. Jeśli 0, oznacza to że "
 "wysyłane są tylko katapulty."
 
-#: base/forms.py:883
+#: base/forms.py:886
 msgid "Only attackers ABOVE this morale value can be used:"
 msgstr "Tylko atakujący POWYŻEJ tej wartości morale mogą zostać rozpisani"
 
-#: base/forms.py:885
+#: base/forms.py:888
 msgid "Is morale calculation active in this outline:"
 msgstr "Bierz pod uwagę morale w tej rozpisce"
 
-#: base/forms.py:930
+#: base/forms.py:933
 msgid "Choose whether to avoid the night bonus"
 msgstr "Wybierz czy wysyłki powinny omijać bonus nocny"
 
-#: base/forms.py:936
+#: base/forms.py:939
 msgid "Approximate hours of entry"
 msgstr "Przybliżone czasy wejścia akcji"
 
-#: base/forms.py:943
+#: base/forms.py:946
 msgid "Approximate hours of the last entry"
 msgstr "Przybliżone ostatnie czasy wejścia akcji"
 
-#: base/forms.py:963
+#: base/forms.py:966
 msgid "First value must be less or equal to second!"
 msgstr "Pierwsza godzina musi być mniejsza lub równa drugiej!"
 
-#: base/forms.py:974
+#: base/forms.py:977
 msgid "Sum of off"
 msgstr "Suma całego offa"
 
-#: base/forms.py:980
+#: base/forms.py:983
 msgid "Off without catapults"
 msgstr "Off bez katapult"
 
-#: base/forms.py:986
+#: base/forms.py:989
 #: base/templates/base/new_outline/new_outline_initial_period1.html:193
 msgid "Catapults"
 msgstr "Katapulty"
 
-#: base/forms.py:992 base/models/period_model.py:23
+#: base/forms.py:995 base/models/period_model.py:23
 msgid "Noble"
 msgstr "Szlachcic"
 
-#: base/forms.py:1002 base/forms.py:1020
+#: base/forms.py:1005 base/forms.py:1023
 #: base/templates/base/new_outline/new_outline_initial_period2_1.html:132
 #: base/templates/base/new_outline/new_outline_initial_period2_1.html:201
 #: base/templates/base/new_outline/new_outline_initial_period2_1.html:243
@@ -475,7 +483,7 @@ msgstr "Szlachcic"
 msgid "From"
 msgstr "Od"
 
-#: base/forms.py:1005 base/forms.py:1021
+#: base/forms.py:1008 base/forms.py:1024
 #: base/templates/base/new_outline/new_outline_initial_period2_1.html:133
 #: base/templates/base/new_outline/new_outline_initial_period2_1.html:202
 #: base/templates/base/new_outline/new_outline_initial_period2_1.html:244
@@ -483,7 +491,7 @@ msgstr "Od"
 msgid "To"
 msgstr "Do"
 
-#: base/forms.py:1019
+#: base/forms.py:1022
 #: base/templates/base/new_outline/new_outline_initial_period2_1.html:128
 #: base/templates/base/new_outline/new_outline_initial_period2_1.html:196
 #: base/templates/base/new_outline/new_outline_initial_period2_1.html:238
@@ -491,7 +499,7 @@ msgstr "Do"
 msgid "Mode"
 msgstr "Tryb"
 
-#: base/forms.py:1022
+#: base/forms.py:1025
 #: base/templates/base/new_outline/new_outline_initial_period2_1.html:129
 #: base/templates/base/new_outline/new_outline_initial_period2_1.html:198
 #: base/templates/base/new_outline/new_outline_initial_period2_1.html:240
@@ -499,7 +507,7 @@ msgstr "Tryb"
 msgid "Unit"
 msgstr "Jednostka"
 
-#: base/forms.py:1023
+#: base/forms.py:1026
 #: base/templates/base/new_outline/new_outline_initial_period2_1.html:130
 #: base/templates/base/new_outline/new_outline_initial_period2_1.html:203
 #: base/templates/base/new_outline/new_outline_initial_period2_1.html:245
@@ -507,7 +515,7 @@ msgstr "Jednostka"
 msgid "Min. time"
 msgstr "Min. czas"
 
-#: base/forms.py:1024
+#: base/forms.py:1027
 #: base/templates/base/new_outline/new_outline_initial_period2_1.html:131
 #: base/templates/base/new_outline/new_outline_initial_period2_1.html:204
 #: base/templates/base/new_outline/new_outline_initial_period2_1.html:246
@@ -515,23 +523,23 @@ msgstr "Min. czas"
 msgid "Max. time"
 msgstr "Max. czas"
 
-#: base/forms.py:1108 base/forms.py:1118
+#: base/forms.py:1111 base/forms.py:1121
 msgid "Mode All can be used only once per unit"
 msgstr "Tryb Wszystkie może być użyty tylko raz dla obu jednostek"
 
-#: base/forms.py:1126
+#: base/forms.py:1129
 msgid "Mode All must be used at least once for noble and for off."
 msgstr "Tryb Wszystkie musi być użyty dokładnie raz dla szlachty oraz taranów."
 
-#: base/forms.py:1166
+#: base/forms.py:1169
 msgid "You need a premium account to add more targets here."
 msgstr "Potrzebujesz konta premium by dodawać cele w tym miejscu."
 
-#: base/forms.py:1176
+#: base/forms.py:1179
 msgid "Village with that coords did not found."
 msgstr "Wioska o podanych kordach nie istnieje."
 
-#: base/forms.py:1183
+#: base/forms.py:1186
 msgid ""
 "Found more than one village in database, this is the bug. Write me: "
 "<rafal.safin@rafsaf.pl>"
@@ -539,63 +547,63 @@ msgstr ""
 "Znaleziono więcej niż 1 wioskę w bazie, jest to błąd. Napisz do mnie: "
 "<rafal.safin@rafsaf.pl>"
 
-#: base/forms.py:1197
+#: base/forms.py:1200
 msgid "Choose server"
 msgstr "Wybierz serwer"
 
-#: base/forms.py:1198
+#: base/forms.py:1201
 msgid "World prefix"
 msgstr "Przedrostek świata"
 
-#: base/forms.py:1209
+#: base/forms.py:1212
 msgid "Unallowed symbols in postfix field! Are you sure it is valid?"
 msgstr "Niedozwolone znaki w podanym przedrostku, sprwadź jego poprawność"
 
-#: base/forms.py:1229
+#: base/forms.py:1232
 msgid "World is already added!"
 msgstr "Ten świat już został dodany!"
 
-#: base/forms.py:1237 base/forms.py:1248
+#: base/forms.py:1240 base/forms.py:1251
 msgid "Connection error, world does not exists or is archived!"
 msgstr "Błąd połączenia, świat nie istnieje lub jest archiwalny!"
 
-#: base/forms.py:1261 base/forms.py:1278
+#: base/forms.py:1264 base/forms.py:1281
 msgid "Please select your server:"
 msgstr "Ustaw swój serwer:"
 
-#: base/forms.py:1280
+#: base/forms.py:1283
 msgid "Turn on morale calculations in every outline by default:"
 msgstr ""
 "Włącz domyślną obsługę morali dla każdej nowej rozpiski (domyślnie wyłączone)"
 
-#: base/forms.py:1282
+#: base/forms.py:1285
 msgid "Default input type for planer"
 msgstr "Wybierz typ danych dla planera"
 
-#: base/forms.py:1283
+#: base/forms.py:1286
 msgid "Please select your currency:"
 msgstr "Ustaw swoją walutę płatności:"
 
-#: base/forms.py:1286
+#: base/forms.py:1289
 msgid "Enable shipments feature:"
 msgstr "Włącz panel wysyłek"
 
-#: base/forms.py:1289
+#: base/forms.py:1292
 msgid "Prefered sending option in Results tab"
 msgstr "Preferowana opcja wysyłki wiadomości w zakładce Wyniki"
 
-#: base/forms.py:1291
+#: base/forms.py:1294
 msgid ""
 "If checked, direct messages in Results tab will have safe link to planer"
 msgstr ""
 "Jeśli ta opcja jest zaznaczona, bezpośrednie wiadomości w zakładce Wyniki "
 "będą zawierać linki do celów"
 
-#: base/forms.py:1302
+#: base/forms.py:1305
 msgid "Too many emails were sent to this address. Please try again in an hour."
 msgstr "Wysłano zbyt wiele emaili na ten adres. Spróbuj ponownie za godzinę."
 
-#: base/forms.py:1317
+#: base/forms.py:1328
 msgid "Email"
 msgstr "Adres email"
 
@@ -3268,7 +3276,11 @@ msgid ""
 "protection law (GDPR), personal data must not be kept longer than necessary, "
 "so inactive accounts are permanently deleted together with their data. Your "
 "account will be deleted on %(removal_date)s."
-msgstr "Twoje konto nie było używane od %(last_activity)s. Zgodnie z unijnymi przepisami o ochronie danych (RODO) dane osobowe nie mogą być przechowywane dłużej, niż jest to niezbędne, dlatego nieaktywne konta są trwale usuwane wraz z ich danymi. Twoje konto zostanie usunięte %(removal_date)s."
+msgstr ""
+"Twoje konto nie było używane od %(last_activity)s. Zgodnie z unijnymi "
+"przepisami o ochronie danych (RODO) dane osobowe nie mogą być przechowywane "
+"dłużej, niż jest to niezbędne, dlatego nieaktywne konta są trwale usuwane "
+"wraz z ich danymi. Twoje konto zostanie usunięte %(removal_date)s."
 
 #: templates/email_inactive_account_body.html:7
 msgid "You don't need to do anything."
@@ -3278,7 +3290,9 @@ msgstr "Nie musisz nic robić."
 msgid ""
 "If you want to keep the account, log in again before that date and the "
 "removal will be stopped."
-msgstr "Jeśli chcesz zachować konto, zaloguj się ponownie przed tą datą, a proces usuwania zostanie zatrzymany."
+msgstr ""
+"Jeśli chcesz zachować konto, zaloguj się ponownie przed tą datą, a proces "
+"usuwania zostanie zatrzymany."
 
 #: templates/email_inactive_account_title.html:1
 msgid "Plemiona-Planer.pl inactive account removal"
@@ -3429,7 +3443,7 @@ msgstr ""
 msgid "You are already logged in as"
 msgstr "Jesteś obecnie zalogowany jako"
 
-#: tribal_wars_planer/settings.py:530
+#: tribal_wars_planer/settings.py:538
 msgid "Your Plemiona Planer Login Code"
 msgstr "Plemiona Planer: Twój kod logowania"
 
