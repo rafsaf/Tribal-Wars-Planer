@@ -426,7 +426,7 @@ ALTCHA_ENABLED = env_altcha_enabled not in ["False", "false"] and not TESTING
 ALTCHA_HMAC_SECRET = hashlib.sha256(f"altcha:{SECRET_KEY}".encode()).hexdigest()
 # scrypt: cost is N, memory per attempt is 128 * N * r bytes (r=8)
 ALTCHA_ALGORITHM = "SCRYPT"
-ALTCHA_COST = int(os.environ.get("ALTCHA_COST", "2048"))
+ALTCHA_COST = int(os.environ.get("ALTCHA_COST", "4096"))
 ALTCHA_SCRYPT_BLOCK_SIZE = 8
 ALTCHA_EXPIRE_SECONDS = 20 * 60
 

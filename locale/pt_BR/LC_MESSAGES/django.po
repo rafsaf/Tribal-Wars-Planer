@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-20 16:41+0100\n"
+"POT-Creation-Date: 2026-12-20 20:17+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -17,11 +17,11 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n > 1);\n"
 
-#: base/altcha.py:70
+#: base/altcha.py:83
 msgid "Please complete the verification."
 msgstr "Por favor, conclua a verificação."
 
-#: base/altcha.py:71
+#: base/altcha.py:84
 msgid "Verification failed, please try again."
 msgstr "A verificação falhou, tente novamente."
 
@@ -129,7 +129,7 @@ msgstr "Aldeias inimigas excluídas"
 msgid "Exact coords separated by a space or an entry."
 msgstr "Coordenadas exatas separadas por um espaço ou uma entrada."
 
-#: base/forms.py:473 base/templates/base/base.html:250
+#: base/forms.py:473 base/templates/base/base.html:267
 #: base/templates/base/new_outline/new_outline_initial_period2.html:37
 #: base/templates/base/new_outline/new_outline_initial_period2_1.html:47
 msgid "Targets"
@@ -863,13 +863,13 @@ msgstr "Resumo de pagamentos"
 msgid "Sign out"
 msgstr "Sair"
 
-#: base/templates/base/base.html:124 base/templates/base/base.html:210
-#: base/templates/base/base.html:221
+#: base/templates/base/base.html:124 base/templates/base/base.html:227
+#: base/templates/base/base.html:238
 msgid "Sign in"
 msgstr "Entrar"
 
-#: base/templates/base/base.html:125 base/templates/base/base.html:213
-#: base/templates/base/base.html:225 templates/two_factor/_wizard_forms.html:12
+#: base/templates/base/base.html:125 base/templates/base/base.html:230
+#: base/templates/base/base.html:242 templates/two_factor/_wizard_forms.html:12
 msgid "Sign up"
 msgstr "Cadastre-se"
 
@@ -877,88 +877,97 @@ msgstr "Cadastre-se"
 msgid "Language"
 msgstr "Idioma"
 
-#: base/templates/base/base.html:195
+#: base/templates/base/base.html:191
+#, python-format
+msgid "New privacy policy and terms of service apply from %(date)s."
+msgstr "A partir de %(date)s, entram em vigor uma nova política de privacidade e novos termos de serviço."
+
+#: base/templates/base/base.html:192
+msgid "Read it here"
+msgstr "Leia aqui"
+
+#: base/templates/base/base.html:212
 msgid "You can now setup two factor authentication in "
 msgstr "Agora você pode configurar a autenticação de dois fatores em "
 
-#: base/templates/base/base.html:195
+#: base/templates/base/base.html:212
 msgid "Account settings"
 msgstr "Configurações da conta"
 
-#: base/templates/base/base.html:202
+#: base/templates/base/base.html:219
 #: templates/django_registration/registration_disallowed.html:7
 msgid "This is test environment, registration is not allowed. Go to"
 msgstr "Este é um ambiente de teste, o registro não é permitido. Vá para"
 
-#: base/templates/base/base.html:208 base/templates/base/base.html:219
+#: base/templates/base/base.html:225 base/templates/base/base.html:236
 msgid "Create simple and fast outlines"
 msgstr "Crie planos simples e rápidos"
 
-#: base/templates/base/base.html:213 base/templates/base/base.html:223
+#: base/templates/base/base.html:230 base/templates/base/base.html:240
 #: templates/two_factor/_wizard_forms.html:12
 msgid "Don't have an account? "
 msgstr "Não tem uma conta? "
 
-#: base/templates/base/base.html:233
+#: base/templates/base/base.html:250
 msgid "Planer in numbers"
 msgstr "Planejador em números"
 
-#: base/templates/base/base.html:239
+#: base/templates/base/base.html:256
 msgid "Users"
 msgstr "Usuários"
 
-#: base/templates/base/base.html:245
+#: base/templates/base/base.html:262
 msgid "Outlines"
 msgstr "Planos"
 
-#: base/templates/base/base.html:255
+#: base/templates/base/base.html:272
 msgid "Orders"
 msgstr "Ordens"
 
-#: base/templates/base/base.html:264
+#: base/templates/base/base.html:281
 msgid "PL version"
 msgstr "Versão PL"
 
-#: base/templates/base/base.html:273
+#: base/templates/base/base.html:290
 msgid "ENG version"
 msgstr "Versão ENG"
 
-#: base/templates/base/base.html:282
+#: base/templates/base/base.html:299
 msgid "Code tests"
 msgstr "Testes de código"
 
-#: base/templates/base/base.html:292
+#: base/templates/base/base.html:309
 msgid "Benefits"
 msgstr "Benefícios"
 
-#: base/templates/base/base.html:295
+#: base/templates/base/base.html:312
 msgid "Security"
 msgstr "Segurança"
 
-#: base/templates/base/base.html:298
+#: base/templates/base/base.html:315
 msgid "Author"
 msgstr "Autor"
 
-#: base/templates/base/base.html:305
+#: base/templates/base/base.html:322
 msgid "You save a tons of time and have all outlines in one place."
 msgstr "Você economiza muito tempo e tem todos os planos em um só lugar."
 
-#: base/templates/base/base.html:307
+#: base/templates/base/base.html:324
 msgid ""
 "Players receive final orders ready to paste in the in-game notes and send."
 msgstr ""
 "Os jogadores recebem ordens finais prontas para colar nas notas do jogo e "
 "enviar."
 
-#: base/templates/base/base.html:309
+#: base/templates/base/base.html:326
 msgid "Instantly distribute created objectives to players."
 msgstr "Distribua instantaneamente os objetivos criados para os jogadores."
 
-#: base/templates/base/base.html:311
+#: base/templates/base/base.html:328
 msgid "Friendly and easy-to-use interface."
 msgstr "Interface amigável e fácil de usar."
 
-#: base/templates/base/base.html:313
+#: base/templates/base/base.html:330
 msgid ""
 "The ability to accurately describe each axeman yourself or leave it to the "
 "Planer, choosing from dozens of options."
@@ -966,31 +975,31 @@ msgstr ""
 "A capacidade de descrever com precisão cada bárbaro ou deixar para o "
 "Planejador, escolhendo entre dezenas de opções."
 
-#: base/templates/base/base.html:315
+#: base/templates/base/base.html:332
 msgid "Growing number of users."
 msgstr "Número crescente de usuários."
 
-#: base/templates/base/base.html:317
+#: base/templates/base/base.html:334
 msgid "Constantly adding new options and fixing bugs."
 msgstr "Adicionando constantemente novas opções e corrigindo bugs."
 
-#: base/templates/base/base.html:319
+#: base/templates/base/base.html:336
 msgid "The scripts used are reported and approved by the game support."
 msgstr "Os scripts usados são relatados e aprovados pelo suporte do jogo."
 
-#: base/templates/base/base.html:321
+#: base/templates/base/base.html:338
 msgid "Putting away notebooks, sheets and excel sheets in the trash."
 msgstr "Jogando fora cadernos, folhas e planilhas do excel."
 
-#: base/templates/base/base.html:323
+#: base/templates/base/base.html:340
 msgid "You will avoid common problems like doubled commands."
 msgstr "Você evitará problemas comuns como comandos duplicados."
 
-#: base/templates/base/base.html:325
+#: base/templates/base/base.html:342
 msgid "No more mistakes when sending messages to players."
 msgstr "Chega de erros ao enviar mensagens para os jogadores."
 
-#: base/templates/base/base.html:329
+#: base/templates/base/base.html:346
 msgid ""
 "The application is written in the modern and very secure <a "
 "target=\"_blank\" href=\"https://www.djangoproject.com/\">Django</a> "
@@ -1006,7 +1015,7 @@ msgstr ""
 "request forgery e clickjacking, além de fornecer uma maneira segura de "
 "gerenciar contas de usuário."
 
-#: base/templates/base/base.html:331
+#: base/templates/base/base.html:348
 msgid ""
 "When designing the application, special emphasis was placed on the security "
 "of user accounts, preventing access to the data entered by them for other "
@@ -1016,7 +1025,7 @@ msgstr ""
 "usuário, impedindo o acesso aos dados inseridos por eles por outros usuários "
 "e terceiros."
 
-#: base/templates/base/base.html:333
+#: base/templates/base/base.html:350
 msgid ""
 "Both the web server and the database server are located in the <a "
 "href=\"https://cloud.oracle.com/\">Oracle Cloud</a> cloud, with special "
@@ -1026,7 +1035,7 @@ msgstr ""
 "na nuvem <a href=\"https://cloud.oracle.com/\">Oracle Cloud</a>, com atenção "
 "especial a todas as suas recomendações de segurança."
 
-#: base/templates/base/base.html:335
+#: base/templates/base/base.html:352
 msgid ""
 "The only one person involved in code writing and project maintenance from "
 "the beginning to date, means little risk of accidental sudden exposure of "
@@ -1036,7 +1045,7 @@ msgstr ""
 "desde o início até hoje, significa pouco risco de exposição acidental e "
 "súbita dos dados do usuário."
 
-#: base/templates/base/base.html:337
+#: base/templates/base/base.html:354
 msgid ""
 "Ensuring the privacy of users is the most important task of this project, "
 "your data will never be passed on to other users, game players or third "
@@ -1046,7 +1055,7 @@ msgstr ""
 "projeto, seus dados nunca serão repassados a outros usuários, jogadores ou "
 "terceiros ou a qualquer outra pessoa para qualquer finalidade."
 
-#: base/templates/base/base.html:339
+#: base/templates/base/base.html:356
 msgid ""
 "My name is Rafał, I am a professional Software Engineer. I am interested in "
 "web applications, both backend and frontend, cloud technologies and security "
@@ -1056,7 +1065,7 @@ msgstr ""
 "interesse em aplicações web, tanto backend quanto frontend, tecnologias em "
 "nuvem e segurança na web. Escrevo principalmente em Python, Go e Typescript."
 
-#: base/templates/base/base.html:339
+#: base/templates/base/base.html:356
 msgid ""
 "In addition to the above, I am a fan of fantasy, I have been reading series "
 "more or less regularly since childhood, my favourite author is Ursula Le "
@@ -1069,7 +1078,7 @@ msgstr ""
 "Earthsea. Sou um corredor sazonal (minha maior conquista é a participação em "
 "competições provinciais), adoro xadrez e pôquer e um bom filme também."
 
-#: base/templates/base/base.html:345
+#: base/templates/base/base.html:362
 msgid ""
 "Join the discord to be up to date with news, ask about what is unclear, "
 "report bugs and propose changes."
@@ -1077,7 +1086,7 @@ msgstr ""
 "Junte-se ao discord para ficar por dentro das novidades, perguntar sobre o "
 "que não está claro, relatar bugs e propor mudanças."
 
-#: base/templates/base/base.html:363
+#: base/templates/base/base.html:380
 msgid ""
 "This site is licensed under AGPLv3. It is free of 3rd party trackers, refer "
 "to "
@@ -1085,11 +1094,11 @@ msgstr ""
 "Este site está licenciado sob a AGPLv3. Ele é livre de rastreadores de "
 "terceiros, consulte:"
 
-#: base/templates/base/base.html:363
+#: base/templates/base/base.html:380
 msgid "our privacy policy and regulations."
 msgstr "nossa política de privacidade e regulamentos."
 
-#: base/templates/base/base.html:364
+#: base/templates/base/base.html:381
 msgid "Version"
 msgstr "Versão"
 
@@ -2152,6 +2161,7 @@ msgstr "de"
 
 #: base/templates/base/new_outline/new_outline_initial_period3.html:273
 #: base/templates/base/new_outline/new_outline_initial_period3.html:279
+#: templates/two_factor/_wizard_actions.html:14
 msgid "Next"
 msgstr "Próximo"
 
@@ -3386,11 +3396,20 @@ msgstr ""
 "Redefina a senha da sua conta plemiona-planer.pl - link para alterar sua "
 "senha"
 
+#: templates/two_factor/_wizard_actions.html:5
+msgid "Cancel"
+msgstr "Cancelar"
+
+#: templates/two_factor/_wizard_actions.html:10
+#: templates/two_factor/_wizard_actions.html:12
+msgid "Back"
+msgstr "Voltar"
+
 #: templates/two_factor/_wizard_forms.html:6
 msgid "You are already logged in as"
 msgstr "Você já está logado como"
 
-#: tribal_wars_planer/settings.py:538
+#: tribal_wars_planer/settings.py:540
 msgid "Your Plemiona Planer Login Code"
 msgstr "Seu código de login do Plemiona Planer"
 

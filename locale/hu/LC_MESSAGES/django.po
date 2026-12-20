@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-20 16:41+0100\n"
+"POT-Creation-Date: 2026-12-20 20:17+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -17,11 +17,11 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
-#: base/altcha.py:70
+#: base/altcha.py:83
 msgid "Please complete the verification."
 msgstr "Kérjük, végezze el az ellenőrzést."
 
-#: base/altcha.py:71
+#: base/altcha.py:84
 msgid "Verification failed, please try again."
 msgstr "Az ellenőrzés sikertelen, kérjük, próbálja újra."
 
@@ -129,7 +129,7 @@ msgstr "Kizárt ellenséges falvak"
 msgid "Exact coords separated by a space or an entry."
 msgstr "Pontos koordináták szóközzel vagy bejegyzéssel elválasztva."
 
-#: base/forms.py:473 base/templates/base/base.html:250
+#: base/forms.py:473 base/templates/base/base.html:267
 #: base/templates/base/new_outline/new_outline_initial_period2.html:37
 #: base/templates/base/new_outline/new_outline_initial_period2_1.html:47
 msgid "Targets"
@@ -869,13 +869,13 @@ msgstr "Fizetési összefoglaló"
 msgid "Sign out"
 msgstr "Kijelentkezés"
 
-#: base/templates/base/base.html:124 base/templates/base/base.html:210
-#: base/templates/base/base.html:221
+#: base/templates/base/base.html:124 base/templates/base/base.html:227
+#: base/templates/base/base.html:238
 msgid "Sign in"
 msgstr "Bejelentkezés"
 
-#: base/templates/base/base.html:125 base/templates/base/base.html:213
-#: base/templates/base/base.html:225 templates/two_factor/_wizard_forms.html:12
+#: base/templates/base/base.html:125 base/templates/base/base.html:230
+#: base/templates/base/base.html:242 templates/two_factor/_wizard_forms.html:12
 msgid "Sign up"
 msgstr "Regisztráció"
 
@@ -883,88 +883,97 @@ msgstr "Regisztráció"
 msgid "Language"
 msgstr "Nyelv"
 
-#: base/templates/base/base.html:195
+#: base/templates/base/base.html:191
+#, python-format
+msgid "New privacy policy and terms of service apply from %(date)s."
+msgstr "%(date)s napjától új adatvédelmi szabályzat és felhasználási feltételek érvényesek."
+
+#: base/templates/base/base.html:192
+msgid "Read it here"
+msgstr "Itt olvashatod"
+
+#: base/templates/base/base.html:212
 msgid "You can now setup two factor authentication in "
 msgstr "Most beállíthatja a kétfaktoros hitelesítést a "
 
-#: base/templates/base/base.html:195
+#: base/templates/base/base.html:212
 msgid "Account settings"
 msgstr "Fiókbeállítások"
 
-#: base/templates/base/base.html:202
+#: base/templates/base/base.html:219
 #: templates/django_registration/registration_disallowed.html:7
 msgid "This is test environment, registration is not allowed. Go to"
 msgstr "Ez egy tesztkörnyezet, a regisztráció nem engedélyezett. Menj a"
 
-#: base/templates/base/base.html:208 base/templates/base/base.html:219
+#: base/templates/base/base.html:225 base/templates/base/base.html:236
 msgid "Create simple and fast outlines"
 msgstr "Készítsen egyszerű és gyors terveket"
 
-#: base/templates/base/base.html:213 base/templates/base/base.html:223
+#: base/templates/base/base.html:230 base/templates/base/base.html:240
 #: templates/two_factor/_wizard_forms.html:12
 msgid "Don't have an account? "
 msgstr "Nincs fiókod? "
 
-#: base/templates/base/base.html:233
+#: base/templates/base/base.html:250
 msgid "Planer in numbers"
 msgstr "Tervező számokban"
 
-#: base/templates/base/base.html:239
+#: base/templates/base/base.html:256
 msgid "Users"
 msgstr "Felhasználók"
 
-#: base/templates/base/base.html:245
+#: base/templates/base/base.html:262
 msgid "Outlines"
 msgstr "Tervek"
 
-#: base/templates/base/base.html:255
+#: base/templates/base/base.html:272
 msgid "Orders"
 msgstr "Parancsok"
 
-#: base/templates/base/base.html:264
+#: base/templates/base/base.html:281
 msgid "PL version"
 msgstr "PL verzió"
 
-#: base/templates/base/base.html:273
+#: base/templates/base/base.html:290
 msgid "ENG version"
 msgstr "ENG verzió"
 
-#: base/templates/base/base.html:282
+#: base/templates/base/base.html:299
 msgid "Code tests"
 msgstr "Kód tesztek"
 
-#: base/templates/base/base.html:292
+#: base/templates/base/base.html:309
 msgid "Benefits"
 msgstr "Előnyök"
 
-#: base/templates/base/base.html:295
+#: base/templates/base/base.html:312
 msgid "Security"
 msgstr "Biztonság"
 
-#: base/templates/base/base.html:298
+#: base/templates/base/base.html:315
 msgid "Author"
 msgstr "Szerző"
 
-#: base/templates/base/base.html:305
+#: base/templates/base/base.html:322
 msgid "You save a tons of time and have all outlines in one place."
 msgstr "Rengeteg időt takarít meg, és minden terve egy helyen van."
 
-#: base/templates/base/base.html:307
+#: base/templates/base/base.html:324
 msgid ""
 "Players receive final orders ready to paste in the in-game notes and send."
 msgstr ""
 "A játékosok végleges parancsokat kapnak, amelyeket beilleszthetnek a játékon "
 "belüli jegyzetekbe és elküldhetnek."
 
-#: base/templates/base/base.html:309
+#: base/templates/base/base.html:326
 msgid "Instantly distribute created objectives to players."
 msgstr "A létrehozott célokat azonnal ossza szét a játékosok között."
 
-#: base/templates/base/base.html:311
+#: base/templates/base/base.html:328
 msgid "Friendly and easy-to-use interface."
 msgstr "Barátságos és könnyen használható felület."
 
-#: base/templates/base/base.html:313
+#: base/templates/base/base.html:330
 msgid ""
 "The ability to accurately describe each axeman yourself or leave it to the "
 "Planer, choosing from dozens of options."
@@ -972,31 +981,31 @@ msgstr ""
 "Lehetőség van minden támadósereget pontosan leírni, vagy a Tervezőre bízni, "
 "több tucat lehetőség közül választva."
 
-#: base/templates/base/base.html:315
+#: base/templates/base/base.html:332
 msgid "Growing number of users."
 msgstr "Növekvő felhasználószám."
 
-#: base/templates/base/base.html:317
+#: base/templates/base/base.html:334
 msgid "Constantly adding new options and fixing bugs."
 msgstr "Folyamatosan új lehetőségek hozzáadása és hibajavítás."
 
-#: base/templates/base/base.html:319
+#: base/templates/base/base.html:336
 msgid "The scripts used are reported and approved by the game support."
 msgstr "A használt szkripteket a játék támogatása jelenti és hagyja jóvá."
 
-#: base/templates/base/base.html:321
+#: base/templates/base/base.html:338
 msgid "Putting away notebooks, sheets and excel sheets in the trash."
 msgstr "A jegyzetfüzetek, lapok és excel táblák kidobása a szemétbe."
 
-#: base/templates/base/base.html:323
+#: base/templates/base/base.html:340
 msgid "You will avoid common problems like doubled commands."
 msgstr "Elkerülheti a gyakori problémákat, mint például a duplikált parancsok."
 
-#: base/templates/base/base.html:325
+#: base/templates/base/base.html:342
 msgid "No more mistakes when sending messages to players."
 msgstr "Nincs több hiba az üzenetek küldésekor a játékosoknak."
 
-#: base/templates/base/base.html:329
+#: base/templates/base/base.html:346
 msgid ""
 "The application is written in the modern and very secure <a "
 "target=\"_blank\" href=\"https://www.djangoproject.com/\">Django</a> "
@@ -1012,7 +1021,7 @@ msgstr ""
 "forgery és a clickjacking, valamint biztonságos módot biztosít a "
 "felhasználói fiókok kezelésére."
 
-#: base/templates/base/base.html:331
+#: base/templates/base/base.html:348
 msgid ""
 "When designing the application, special emphasis was placed on the security "
 "of user accounts, preventing access to the data entered by them for other "
@@ -1022,7 +1031,7 @@ msgstr ""
 "biztonságára, megakadályozva, hogy más felhasználók és harmadik felek "
 "hozzáférjenek az általuk bevitt adatokhoz."
 
-#: base/templates/base/base.html:333
+#: base/templates/base/base.html:350
 msgid ""
 "Both the web server and the database server are located in the <a "
 "href=\"https://cloud.oracle.com/\">Oracle Cloud</a> cloud, with special "
@@ -1032,7 +1041,7 @@ msgstr ""
 "cloud.oracle.com/\">Oracle Cloud</a> felhőben található, különös figyelmet "
 "fordítva minden biztonsági ajánlásukra."
 
-#: base/templates/base/base.html:335
+#: base/templates/base/base.html:352
 msgid ""
 "The only one person involved in code writing and project maintenance from "
 "the beginning to date, means little risk of accidental sudden exposure of "
@@ -1042,7 +1051,7 @@ msgstr ""
 "vesz a kezdetektől napjainkig, csekély kockázatot jelent a felhasználói "
 "adatok véletlen, hirtelen kitettségére."
 
-#: base/templates/base/base.html:337
+#: base/templates/base/base.html:354
 msgid ""
 "Ensuring the privacy of users is the most important task of this project, "
 "your data will never be passed on to other users, game players or third "
@@ -1052,7 +1061,7 @@ msgstr ""
 "adatait soha nem adjuk tovább más felhasználóknak, játékosoknak, harmadik "
 "feleknek vagy bárki másnak semmilyen célból."
 
-#: base/templates/base/base.html:339
+#: base/templates/base/base.html:356
 msgid ""
 "My name is Rafał, I am a professional Software Engineer. I am interested in "
 "web applications, both backend and frontend, cloud technologies and security "
@@ -1062,7 +1071,7 @@ msgstr ""
 "alkalmazások, mind a backend, mind a frontend, a felhő technológiák és a "
 "webes biztonság. Főleg Pythonban, Go-ban és Typescriptben írok."
 
-#: base/templates/base/base.html:339
+#: base/templates/base/base.html:356
 msgid ""
 "In addition to the above, I am a fan of fantasy, I have been reading series "
 "more or less regularly since childhood, my favourite author is Ursula Le "
@@ -1076,7 +1085,7 @@ msgstr ""
 "tartományi versenyeken való részvétel), szeretem a sakkot és a pókert, és "
 "egy jó filmet is."
 
-#: base/templates/base/base.html:345
+#: base/templates/base/base.html:362
 msgid ""
 "Join the discord to be up to date with news, ask about what is unclear, "
 "report bugs and propose changes."
@@ -1084,7 +1093,7 @@ msgstr ""
 "Csatlakozz a discordhoz, hogy naprakész legyél a hírekkel, kérdezz a "
 "nejasnostokról, jelentsd a hibákat és javasolj változtatásokat."
 
-#: base/templates/base/base.html:363
+#: base/templates/base/base.html:380
 msgid ""
 "This site is licensed under AGPLv3. It is free of 3rd party trackers, refer "
 "to "
@@ -1092,11 +1101,11 @@ msgstr ""
 "Ez az oldal AGPLv3 licenc alatt áll. Harmadik féltől származó nyomkövetőktől "
 "mentes, lásd:"
 
-#: base/templates/base/base.html:363
+#: base/templates/base/base.html:380
 msgid "our privacy policy and regulations."
 msgstr "adatvédelmi irányelveinket és szabályzatunkat."
 
-#: base/templates/base/base.html:364
+#: base/templates/base/base.html:381
 msgid "Version"
 msgstr "Verzió"
 
@@ -2158,6 +2167,7 @@ msgstr "-ból/-ből"
 
 #: base/templates/base/new_outline/new_outline_initial_period3.html:273
 #: base/templates/base/new_outline/new_outline_initial_period3.html:279
+#: templates/two_factor/_wizard_actions.html:14
 msgid "Next"
 msgstr "Következő"
 
@@ -3401,11 +3411,20 @@ msgstr ""
 "Állítsa vissza a plemiona-planer.pl fiókjának jelszavát - link a jelszó "
 "megváltoztatásához"
 
+#: templates/two_factor/_wizard_actions.html:5
+msgid "Cancel"
+msgstr "Mégse"
+
+#: templates/two_factor/_wizard_actions.html:10
+#: templates/two_factor/_wizard_actions.html:12
+msgid "Back"
+msgstr "Vissza"
+
 #: templates/two_factor/_wizard_forms.html:6
 msgid "You are already logged in as"
 msgstr "Már be van jelentkezve mint"
 
-#: tribal_wars_planer/settings.py:538
+#: tribal_wars_planer/settings.py:540
 msgid "Your Plemiona Planer Login Code"
 msgstr "Az Ön Plemiona Planer bejelentkezési kódja"
 

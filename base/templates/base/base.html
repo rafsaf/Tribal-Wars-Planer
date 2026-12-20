@@ -185,6 +185,23 @@
                     </div>
                 </nav>
                 <div class="container-fluid" style="margin-top: 10px;">
+                    {% if LANG == 'pl' %}{% static 'privacy-policy-pl-20-12-2026.pdf' as privacy_policy_url %}{% else %}{% static 'privacy-policy-en-20-12-2026.pdf' as privacy_policy_url %}{% endif %}
+                    {# temporary, remove ~2 weeks after the date #}
+                    <div id="privacy-policy-banner" class="alert alert-info alert-dismissible fade show d-none" role="alert">
+                        {% blocktranslate with date="27.12.2026" %}New privacy policy and terms of service apply from {{ date }}.{% endblocktranslate %}
+                        <a target="_blank" href="{{ privacy_policy_url }}">{% trans 'Read it here' %}</a>
+                        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                    </div>
+                    <script>
+                        (function () {
+                            var banner = document.getElementById("privacy-policy-banner");
+                            try { if (localStorage.getItem(banner.id) === "20-12-2026") return; } catch (e) {}
+                            banner.classList.remove("d-none");
+                            banner.addEventListener("closed.bs.alert", function () {
+                                try { localStorage.setItem(banner.id, "20-12-2026"); } catch (e) {}
+                            });
+                        })();
+                    </script>
 
                     <div style="min-height: 91vh;">
                         {% block content_wrapper %}
@@ -360,7 +377,7 @@
                     {% block footer %}
                         <footer class="footer-center">
                             <div>
-                                <p>{% trans 'This site is licensed under AGPLv3. It is free of 3rd party trackers, refer to '%} <a target="_blank" href="{% static 'privacy-policy-04-02-2023.pdf' %}">{% trans 'our privacy policy and regulations.' %}</a></p>
+                                <p>{% trans 'This site is licensed under AGPLv3. It is free of 3rd party trackers, refer to '%} <a target="_blank" href="{{ privacy_policy_url }}">{% trans 'our privacy policy and regulations.' %}</a></p>
                                 <p>{% trans 'Version' %}: <i>{{ BUILD_TAG }}</i></p>
                                 <p class="footer-link">&copy; <span id="footer-years">2020 </span> <a href='https://www.rafsaf.pl'>rafsaf.pl</a></p>
                             </div>
