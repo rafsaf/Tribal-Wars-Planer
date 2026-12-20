@@ -11,6 +11,7 @@ from django.db import transaction
 from django.db.models.signals import post_save, pre_delete
 from django.dispatch import receiver
 from django.utils import timezone
+from django_registration.signals import user_registered
 from django_ses import signals as ses_signals
 lazy from dateutil.relativedelta import relativedelta
 
@@ -36,10 +37,19 @@ def update_profile_on_login(sender, request, user, **kwargs) -> None:
     # updates the instance, post_save of User re-saves the cached profile
     profile: Profile = user.profile
     profile.inactivity_warning_sent_at = None
-    language = getattr(request, "LANGUAGE_CODE", None)
+    language = getattr(request, "LANGUAGE_CODE", "")
     if language in dict(settings.LANGUAGES):
         profile.language = language
     profile.save(update_fields=["inactivity_warning_sent_at", "language"])
+
+
+@receiver(user_registered)
+def set_profile_language_on_register(sender, user, request, **kwargs) -> None:
+    language = getattr(request, "LANGUAGE_CODE", "")
+    if language in dict(settings.LANGUAGES):
+        profile: Profile = user.profile
+        profile.language = language
+        profile.save(update_fields=["language"])
 
 
 @receiver(pre_delete, sender=User)
