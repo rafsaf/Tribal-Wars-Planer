@@ -12,7 +12,7 @@ class Stats(models.Model):
         Outline, on_delete=models.SET_NULL, null=True, blank=True
     )
     outline_pk = models.IntegerField()
-    owner_name = models.CharField(max_length=300)
+    owner_name = models.CharField(max_length=300, db_index=True)
     created = models.DateTimeField(auto_now_add=True)
     world = models.CharField(max_length=50)
     premium_user = models.BooleanField()

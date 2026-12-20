@@ -52,6 +52,14 @@ class Command(BaseCommand):
             schedule.every().hour.do(
                 run_threaded, call_command, command_name="processdeletedusers"
             )
+            # business hours, process local time (UTC in container)
+            for day in ("monday", "tuesday", "wednesday", "thursday", "friday"):
+                for hour in range(12, 16):
+                    getattr(schedule.every(), day).at(f"{hour:02d}:00").do(
+                        run_threaded,
+                        call_command,
+                        command_name="inactiveaccountsremove",
+                    )
             schedule.every().hour.do(
                 run_threaded,
                 call_command,

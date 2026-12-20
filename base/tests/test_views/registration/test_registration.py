@@ -6,11 +6,13 @@ import re
 from django.contrib.auth.models import User
 from django.core import mail
 from django.core.cache import cache
-from django.test import TestCase, override_settings
+from django.test import RequestFactory, TestCase, override_settings
 from django.urls import reverse
-from django.utils import timezone
+from django.utils import timezone, translation
+from django_registration.signals import user_registered
 
 from base.forms import EMAIL_SEND_LIMIT, EMAIL_SEND_LIMIT_ERROR
+from base.models import Profile
 
 LOCMEM_CACHE = {"default": {"BACKEND": "django.core.cache.backends.locmem.LocMemCache"}}
 
@@ -23,9 +25,11 @@ def create_inactive_user(username: str, email: str) -> User:
 
 
 class Registration(TestCase):
-    def register(self, username: str, email: str):
+    def register(self, username: str, email: str, language: str = "en"):
+        with translation.override(language):
+            url = reverse("django_registration_register")
         return self.client.post(
-            reverse("django_registration_register"),
+            url,
             data={
                 "username": username,
                 "email": email,
@@ -43,6 +47,43 @@ class Registration(TestCase):
         assert not user.is_active
         assert len(mail.outbox) == 1
         assert mail.outbox[0].to == ["new@example.com"]
+
+    def test_register___saves_request_language_in_profile(self):
+        for language in ("hu", "en", "pt-br"):
+            response = self.register(
+                f"user_{language}", f"{language}@example.com", language
+            )
+
+            assert response.status_code == 302
+            profile = Profile.objects.get(user__username=f"user_{language}")
+            assert profile.language == language
+
+    def test_register___language_kept_after_activation(self):
+        self.register("newuser", "new@example.com", "de")
+        match = re.search(r"\?activation_key=(\S+)", str(mail.outbox[0].body))
+        assert match is not None
+
+        response = self.client.post(
+            reverse(
+                "django_registration_activate",
+                kwargs={"activation_key": match.group(1)},
+            ),
+            data={"activation_key": match.group(1)},
+        )
+
+        assert response.status_code == 302
+        user = User.objects.get(username="newuser")
+        assert user.is_active
+        assert Profile.objects.get(user=user).language == "de"
+
+    def test_register___unsupported_language_keeps_default(self):
+        user = User.objects.create_user(username="newuser", email="new@example.com")
+        request = RequestFactory().post("/")
+        request.LANGUAGE_CODE = "fr"  # type: ignore
+
+        user_registered.send(sender=None, user=user, request=request)
+
+        assert Profile.objects.get(user=user).language == "pl"
 
     def test_register___duplicate_email_case_insensitive_rejected(self):
         User.objects.create_user(username="old", email="Taken@Example.com")

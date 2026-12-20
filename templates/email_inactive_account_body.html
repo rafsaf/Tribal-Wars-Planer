@@ -1,0 +1,17 @@
+{% load i18n %}{% trans 'Hello, '%}<b>{{user.username}}</b>
+<br>
+<br>
+{% blocktranslate with last_activity=last_activity|date:"DATE_FORMAT" removal_date=removal_date|date:"DATE_FORMAT" %}Your account has not been used since {{last_activity}}. Under EU data protection law (GDPR), personal data must not be kept longer than necessary, so inactive accounts are permanently deleted together with their data. Your account will be deleted on {{removal_date}}.{% endblocktranslate %}
+<br>
+<br>
+{% trans "You don't need to do anything." %}
+<br>
+{% trans "If you want to keep the account, log in again before that date and the removal will be stopped." %}
+<br>
+<br>
+<b>{% trans 'This e-mail was generated automatically, please do not reply.' %}</b>
+<br>
+<br>
+{% trans 'Sincerely,' %}
+<br>
+{{domain}}

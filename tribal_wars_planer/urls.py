@@ -39,6 +39,7 @@ from two_factor.urls import urlpatterns as tf_urls
 
 from base.forms import LimitedPasswordResetForm
 from base.views.analytics import plausible_config_script, plausible_proxy_script
+from base.views.profile import set_language
 from base.views.registration import activation_resend
 
 urlpatterns = [
@@ -80,7 +81,7 @@ urlpatterns += i18n_patterns(  # type: ignore
     path("", include("base.urls")),
     path("shipments/", include("shipments.urls")),
     path("", include(tf_urls)),
-    path("i18n/", include("django.conf.urls.i18n")),
+    path("i18n/setlang/", set_language, name="set_language"),
     path(
         "activate/complete/",
         TemplateView.as_view(

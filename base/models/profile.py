@@ -52,6 +52,10 @@ class Profile(models.Model):
     feature_flag_shipments = models.BooleanField(default=True)
     deleted_at = models.DateTimeField(default=None, blank=True, null=True)
     deleted_at_exp = models.DateTimeField(default=None, blank=True, null=True)
+    inactivity_warning_sent_at = models.DateTimeField(
+        default=None, blank=True, null=True
+    )
+    language = models.CharField(max_length=16, default="pl", choices=settings.LANGUAGES)
 
     objects = FetchErrorManager()
 
