@@ -3,6 +3,8 @@
 
 import datetime
 import importlib
+from collections.abc import Generator
+from smtplib import SMTPException
 from time import time
 from unittest import mock
 
@@ -11,12 +13,16 @@ import requests
 from django.apps import apps as django_apps
 from django.contrib.auth.models import User
 from django.contrib.auth.signals import user_logged_in
+from django.core.mail import send_mail
 from django.core.management import call_command
+from django.template import TemplateSyntaxError
+from django.template.loader import render_to_string
 from django.test import RequestFactory
 from django.utils import timezone
 from django_ses.models import SESStat
 from freezegun import freeze_time
 
+import metrics
 from base.models import (
     Outline,
     OutlineOverview,
@@ -479,17 +485,42 @@ def test_inactiveaccountsremove_deletes_after_removal_days(mailoutbox) -> None:
     call_command("inactiveaccountsremove")
     assert len(mailoutbox) == 1
 
-    with freeze_time("2026-08-31 11:59:00"):
+    # 23:59 Warsaw on day 6
+    with freeze_time("2026-08-30 21:59:00"):
         call_command("inactiveaccountsremove")
         assert User.objects.filter(pk=user.pk).exists()
 
-    with freeze_time("2026-08-31 12:01:00"):
+    # 00:01 Warsaw on day 7
+    with freeze_time("2026-08-30 22:01:00"):
         call_command("inactiveaccountsremove")
         assert not User.objects.filter(pk=user.pk).exists()
 
     payment.refresh_from_db()
     assert payment.user is None
     assert len(mailoutbox) == 1
+
+
+def test_inactiveaccountsremove_late_warning_deleted_on_removal_date(
+    mailoutbox, no_sleep
+) -> None:
+    # friday 15:00:03, last retry of the day
+    with freeze_time("2026-08-28 15:00:03"):
+        user = _create_user_last_login(
+            "inactive", timezone.now() - datetime.timedelta(days=731)
+        )
+        call_command("inactiveaccountsremove")
+    assert len(mailoutbox) == 1
+    assert "31 sierpnia 2026" not in mailoutbox[0].alternatives[0][0]
+    assert "4 września 2026" in mailoutbox[0].alternatives[0][0]
+
+    with freeze_time("2026-09-03 15:00:05"):
+        call_command("inactiveaccountsremove")
+        assert User.objects.filter(pk=user.pk).exists()
+
+    # next friday first run, earlier than the warning time of day
+    with freeze_time("2026-09-04 12:00:01"):
+        call_command("inactiveaccountsremove")
+        assert not User.objects.filter(pk=user.pk).exists()
 
 
 @freeze_time("2026-08-24 12:00:00")
@@ -520,25 +551,331 @@ def test_inactiveaccountsremove_login_signal_clears_warning(client) -> None:
     assert profile.inactivity_warning_sent_at is None
 
 
-@freeze_time("2026-08-24 12:00:00")
 def test_inactiveaccountsremove_respects_daily_email_limit(
     settings, mailoutbox
 ) -> None:
     settings.INACTIVE_ACCOUNT_MAX_EMAILS_PER_DAY = 2
+    with freeze_time("2026-08-24 12:00:05"):
+        old = timezone.now() - datetime.timedelta(days=731)
+        for i in range(3):
+            _create_user_last_login(f"inactive_{i}", old)
+        call_command("inactiveaccountsremove")
+        assert len(mailoutbox) == 2
+
+    # 23:59 Warsaw, same day
+    with freeze_time("2026-08-24 21:59:00"):
+        call_command("inactiveaccountsremove")
+        assert len(mailoutbox) == 2
+
+    # next day first run, earlier time of day than yesterday's batch
+    with freeze_time("2026-08-25 12:00:01"):
+        call_command("inactiveaccountsremove")
+        assert len(mailoutbox) == 3
+
+
+INACTIVE_CMD = "base.management.commands.inactiveaccountsremove"
+
+
+@pytest.fixture
+def no_sleep() -> Generator[mock.MagicMock]:
+    with mock.patch(f"{INACTIVE_CMD}.sleep") as sleep:
+        yield sleep
+
+
+def _inactive_errors() -> float:
+    return metrics.ERRORS.labels("inactiveaccountsremove")._value.get()
+
+
+def _warned_at(user: User) -> datetime.datetime | None:
+    return Profile.objects.get(user=user).inactivity_warning_sent_at
+
+
+@freeze_time("2026-08-24 12:00:00")
+def test_inactiveaccountsremove_email_content(settings, mailoutbox, no_sleep) -> None:
+    user = _create_user_last_login(
+        "inactive", timezone.now() - datetime.timedelta(days=731)
+    )
+    Profile.objects.filter(user=user).update(language="en")
+
+    call_command("inactiveaccountsremove")
+
+    assert len(mailoutbox) == 1
+    message = mailoutbox[0]
+    assert message.subject == "Plemiona-Planer.pl inactive account removal - inactive"
+    assert message.to == ["inactive@example.com"]
+    assert message.from_email == settings.DEFAULT_FROM_EMAIL
+    assert message.body == ""
+    body, mimetype = message.alternatives[0]
+    assert mimetype == "text/html"
+    assert "<b>inactive</b>" in body
+    assert "has not been used since Aug. 23, 2024." in body
+    assert "will be deleted on Aug. 31, 2026." in body
+    assert settings.MAIN_DOMAIN in body
+    no_sleep.assert_called_once_with(0.1)
+
+
+@freeze_time("2026-08-24 12:00:00")
+def test_inactiveaccountsremove_marks_before_sending(no_sleep) -> None:
+    user = _create_user_last_login(
+        "inactive", timezone.now() - datetime.timedelta(days=731)
+    )
+
+    def send(*args, **kwargs) -> int:
+        assert _warned_at(user) == timezone.now()
+        return 1
+
+    with mock.patch(f"{INACTIVE_CMD}.send_mail", side_effect=send) as send_mail:
+        call_command("inactiveaccountsremove")
+
+    assert send_mail.call_count == 1
+
+
+def _fail_send_mail_raises(real):
+    def send(*args, **kwargs):
+        if kwargs["recipient_list"] == ["failing@example.com"]:
+            raise SMTPException("smtp down")
+        return real(*args, **kwargs)
+
+    return mock.patch(f"{INACTIVE_CMD}.send_mail", side_effect=send)
+
+
+def _fail_send_mail_returns_zero(real):
+    def send(*args, **kwargs):
+        if kwargs["recipient_list"] == ["failing@example.com"]:
+            return 0
+        return real(*args, **kwargs)
+
+    return mock.patch(f"{INACTIVE_CMD}.send_mail", side_effect=send)
+
+
+def _fail_render(real):
+    def render(template, context):
+        if context["user"].username == "failing":
+            raise TemplateSyntaxError("broken template")
+        return real(template, context)
+
+    return mock.patch(f"{INACTIVE_CMD}.render_to_string", side_effect=render)
+
+
+@pytest.mark.parametrize(
+    "failure",
+    [_fail_send_mail_raises, _fail_send_mail_returns_zero, _fail_render],
+)
+@freeze_time("2026-08-24 12:00:00")
+def test_inactiveaccountsremove_failed_warning_is_never_retried(
+    failure, mailoutbox, no_sleep
+) -> None:
+    now = timezone.now()
+    failing = _create_user_last_login("failing", now - datetime.timedelta(days=732))
+    ok = _create_user_last_login("ok", now - datetime.timedelta(days=731))
+    errors_before = _inactive_errors()
+
+    real = send_mail if failure is not _fail_render else render_to_string
+    with failure(real):
+        call_command("inactiveaccountsremove")
+
+    assert _warned_at(failing) == now
+    assert _warned_at(ok) == now
+    assert [m.to for m in mailoutbox] == [["ok@example.com"]]
+    assert _inactive_errors() == errors_before + 1
+    assert no_sleep.call_count == 2
+
+    # failure is gone, still no second attempt for anyone
+    call_command("inactiveaccountsremove")
+    with freeze_time("2026-08-25 13:00:00"):
+        call_command("inactiveaccountsremove")
+    assert len(mailoutbox) == 1
+    assert no_sleep.call_count == 2
+    assert _inactive_errors() == errors_before + 1
+
+    with freeze_time("2026-08-31 12:01:00"):
+        call_command("inactiveaccountsremove")
+    assert not User.objects.filter(pk__in=[failing.pk, ok.pk]).exists()
+
+
+@freeze_time("2026-08-24 12:00:00")
+def test_inactiveaccountsremove_skips_user_claimed_by_other_run(
+    mailoutbox, no_sleep
+) -> None:
+    now = timezone.now()
+    first = _create_user_last_login("first", now - datetime.timedelta(days=732))
+    claimed = _create_user_last_login("claimed", now - datetime.timedelta(days=731))
+    claimed_at = now - datetime.timedelta(minutes=1)
+
+    def send(*args, **kwargs) -> int:
+        # concurrent run marks the next user while this one is sending
+        Profile.objects.filter(user=claimed).update(
+            inactivity_warning_sent_at=claimed_at
+        )
+        return send_mail(*args, **kwargs)
+
+    with mock.patch(f"{INACTIVE_CMD}.send_mail", side_effect=send) as send_mock:
+        call_command("inactiveaccountsremove")
+
+    assert send_mock.call_count == 1
+    assert [m.to for m in mailoutbox] == [["first@example.com"]]
+    assert _warned_at(first) == now
+    assert _warned_at(claimed) == claimed_at
+    assert no_sleep.call_count == 1
+
+
+@freeze_time("2026-08-24 12:00:00")
+def test_inactiveaccountsremove_failed_warnings_count_to_daily_limit(
+    settings, no_sleep
+) -> None:
+    settings.INACTIVE_ACCOUNT_MAX_EMAILS_PER_DAY = 2
     old = timezone.now() - datetime.timedelta(days=731)
-    for i in range(3):
-        _create_user_last_login(f"inactive_{i}", old)
+    users = [_create_user_last_login(f"inactive_{i}", old) for i in range(3)]
+
+    with mock.patch(
+        f"{INACTIVE_CMD}.send_mail", side_effect=SMTPException("smtp down")
+    ) as send_mail_mock:
+        call_command("inactiveaccountsremove")
+        call_command("inactiveaccountsremove")
+
+    assert send_mail_mock.call_count == 2
+    assert [_warned_at(u) is not None for u in users] == [True, True, False]
+
+
+@freeze_time("2026-08-24 12:00:00")
+def test_inactiveaccountsremove_warns_oldest_first(
+    settings, mailoutbox, no_sleep
+) -> None:
+    settings.INACTIVE_ACCOUNT_MAX_EMAILS_PER_DAY = 3
+    now = timezone.now()
+    _create_user_last_login("old", now - datetime.timedelta(days=731))
+    _create_user_last_login("oldest", now - datetime.timedelta(days=900))
+    never_logged = _create_user_last_login(
+        "never_logged", now - datetime.timedelta(days=731)
+    )
+    User.objects.filter(pk=never_logged.pk).update(last_login=None)
+    _create_user_last_login("older", now - datetime.timedelta(days=800))
+
+    call_command("inactiveaccountsremove")
+
+    assert [m.to[0] for m in mailoutbox] == [
+        "never_logged@example.com",
+        "oldest@example.com",
+        "older@example.com",
+    ]
+
+
+@freeze_time("2026-08-24 12:00:00")
+def test_inactiveaccountsremove_excluded_users(mailoutbox, no_sleep) -> None:
+    now = timezone.now()
+    old = now - datetime.timedelta(days=731)
+    superuser = _create_user_last_login("superuser", old)
+    User.objects.filter(pk=superuser.pk).update(is_superuser=True)
+    disabled = _create_user_last_login("disabled", old)
+    User.objects.filter(pk=disabled.pk).update(is_active=False)
+    premium_today = _create_user_last_login("premium_today", old)
+    Profile.objects.filter(user=premium_today).update(
+        validity_date=timezone.localdate()
+    )
+    premium_expired = _create_user_last_login("premium_expired", old)
+    Profile.objects.filter(user=premium_expired).update(
+        validity_date=timezone.localdate() - datetime.timedelta(days=1)
+    )
+    joined_recently = _create_user_last_login("joined_recently", old)
+    User.objects.filter(pk=joined_recently.pk).update(
+        last_login=None, date_joined=now - datetime.timedelta(days=729)
+    )
+
+    call_command("inactiveaccountsremove")
+
+    assert [m.to[0] for m in mailoutbox] == ["premium_expired@example.com"]
+
+    with freeze_time("2026-09-01 12:00:00"):
+        call_command("inactiveaccountsremove")
+    assert set(User.objects.values_list("username", flat=True)) == {
+        "superuser",
+        "disabled",
+        "premium_today",
+        "joined_recently",
+    }
+
+
+@freeze_time("2026-08-24 12:00:00")
+def test_inactiveaccountsremove_not_deleted_when_premium_or_deleted_after_warning(
+    mailoutbox, no_sleep
+) -> None:
+    old = timezone.now() - datetime.timedelta(days=731)
+    premium = _create_user_last_login("premium", old)
+    self_deleted = _create_user_last_login("self_deleted", old)
 
     call_command("inactiveaccountsremove")
     assert len(mailoutbox) == 2
 
-    with freeze_time("2026-08-25 11:59:00"):
+    Profile.objects.filter(user=premium).update(
+        validity_date=timezone.localdate() + datetime.timedelta(days=30)
+    )
+    Profile.objects.filter(user=self_deleted).update(deleted_at=timezone.now())
+
+    with freeze_time("2026-09-01 12:00:00"):
+        call_command("inactiveaccountsremove")
+    assert User.objects.filter(pk__in=[premium.pk, self_deleted.pk]).count() == 2
+    assert len(mailoutbox) == 2
+
+
+@freeze_time("2026-08-24 12:00:00")
+def test_inactiveaccountsremove_never_logged_user_deleted(mailoutbox, no_sleep) -> None:
+    user = _create_user_last_login(
+        "never_logged", timezone.now() - datetime.timedelta(days=731)
+    )
+    User.objects.filter(pk=user.pk).update(last_login=None)
+
+    call_command("inactiveaccountsremove")
+    assert len(mailoutbox) == 1
+    # date_joined used when last_login is empty, profile default language pl
+    assert "nie było używane od 23 sierpnia 2024." in mailoutbox[0].alternatives[0][0]
+
+    with freeze_time("2026-08-31 12:01:00"):
+        call_command("inactiveaccountsremove")
+    assert not User.objects.filter(pk=user.pk).exists()
+
+
+@freeze_time("2026-08-24 12:00:00")
+def test_inactiveaccountsremove_warns_again_after_new_inactivity(
+    mailoutbox, no_sleep
+) -> None:
+    user = _create_user_last_login(
+        "inactive", timezone.now() - datetime.timedelta(days=731)
+    )
+    call_command("inactiveaccountsremove")
+    assert len(mailoutbox) == 1
+
+    # login without signal, warning timestamp stays older than last_login
+    User.objects.filter(pk=user.pk).update(
+        last_login=timezone.now() + datetime.timedelta(days=1)
+    )
+
+    with freeze_time("2027-08-24 12:00:00"):
+        call_command("inactiveaccountsremove")
+    assert len(mailoutbox) == 1
+
+    with freeze_time("2028-08-25 12:01:00"):
+        call_command("inactiveaccountsremove")
         call_command("inactiveaccountsremove")
         assert len(mailoutbox) == 2
+        assert _warned_at(user) == timezone.now()
 
-    with freeze_time("2026-08-25 12:01:00"):
+    with freeze_time("2028-09-01 12:02:00"):
         call_command("inactiveaccountsremove")
-        assert len(mailoutbox) == 3
+    assert not User.objects.filter(pk=user.pk).exists()
+    assert len(mailoutbox) == 2
+
+
+@freeze_time("2026-08-24 12:00:00")
+def test_inactiveaccountsremove_nothing_to_do(mailoutbox, no_sleep) -> None:
+    _create_user_last_login("active", timezone.now())
+    errors_before = _inactive_errors()
+
+    call_command("inactiveaccountsremove")
+
+    assert len(mailoutbox) == 0
+    no_sleep.assert_not_called()
+    assert _inactive_errors() == errors_before
+    assert User.objects.filter(username="active").exists()
 
 
 def test_user_delete_anonymizes_stats() -> None:

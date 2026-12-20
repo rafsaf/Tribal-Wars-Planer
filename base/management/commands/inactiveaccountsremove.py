@@ -3,6 +3,7 @@
 
 import logging
 from datetime import datetime, timedelta
+from time import sleep
 
 from django.conf import settings
 from django.contrib.auth.models import User
@@ -26,7 +27,10 @@ class Command(BaseCommand):
     def handle(self, *args, **options) -> None:
         now = timezone.now()
         inactive_before = now - timedelta(days=settings.INACTIVE_ACCOUNT_AFTER_DAYS)
-        warned_before = now - timedelta(days=settings.INACTIVE_ACCOUNT_REMOVAL_DAYS)
+        # by local date, same as removal_date in the email
+        removal_day = timezone.localdate(now) - timedelta(
+            days=settings.INACTIVE_ACCOUNT_REMOVAL_DAYS
+        )
 
         candidates = User.objects.filter(
             Q(last_login__lt=inactive_before)
@@ -40,15 +44,15 @@ class Command(BaseCommand):
         expired = candidates.filter(
             Q(last_login__isnull=True)
             | Q(last_login__lt=F("profile__inactivity_warning_sent_at")),
-            profile__inactivity_warning_sent_at__lt=warned_before,
+            profile__inactivity_warning_sent_at__date__lte=removal_day,
         )
         deleted = expired.delete()
         log.info(deleted)
 
-        sent_last_day = Profile.objects.filter(
-            inactivity_warning_sent_at__gte=now - timedelta(days=1)
+        sent_today = Profile.objects.filter(
+            inactivity_warning_sent_at__date=timezone.localdate(now)
         ).count()
-        limit = settings.INACTIVE_ACCOUNT_MAX_EMAILS_PER_DAY - sent_last_day
+        limit = settings.INACTIVE_ACCOUNT_MAX_EMAILS_PER_DAY - sent_today
         if limit <= 0:
             return
 
@@ -62,17 +66,25 @@ class Command(BaseCommand):
         )
 
         for user in to_warn:
-            try:
-                self.send_warning(user, now)
-            except Exception as e:
-                log.error("failed to send inactivity warning to %s: %s", user.pk, e)
-                metrics.ERRORS.labels("inactiveaccountsremove").inc()
+            # mark as warned before sending, so the email is never sent twice
+            marked = Profile.objects.filter(
+                Q(inactivity_warning_sent_at__isnull=True)
+                | Q(inactivity_warning_sent_at__lt=F("user__last_login")),
+                pk=user.profile.pk,  # type: ignore
+            ).update(inactivity_warning_sent_at=now)
+            if not marked:
                 continue
-            Profile.objects.filter(pk=user.profile.pk).update(  # type: ignore
-                inactivity_warning_sent_at=now
-            )
+            try:
+                sent = self.send_warning(user, now)
+            except Exception as e:
+                sent = 0
+                log.error("failed to send inactivity warning to %s: %s", user.pk, e)
+            if not sent:
+                log.error("inactivity warning not sent to %s", user.pk)
+                metrics.ERRORS.labels("inactiveaccountsremove").inc()
+            sleep(0.1)
 
-    def send_warning(self, user: User, now: datetime) -> None:
+    def send_warning(self, user: User, now: datetime) -> int:
         profile: Profile = user.profile  # type: ignore
         context = {
             "user": user,
@@ -85,7 +97,7 @@ class Command(BaseCommand):
         with translation.override(profile.language):
             title = render_to_string("email_inactive_account_title.html", context)
             msg_html = render_to_string("email_inactive_account_body.html", context)
-        send_mail(
+        return send_mail(
             title.strip(),
             "",
             from_email=None,

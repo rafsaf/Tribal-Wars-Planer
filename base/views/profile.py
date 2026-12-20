@@ -14,7 +14,6 @@ from django.shortcuts import get_object_or_404, redirect, render
 from django.template.loader import render_to_string
 from django.urls import reverse
 from django.utils import timezone
-from django.utils.translation import check_for_language
 from django.views.i18n import set_language as django_set_language
 
 from base import forms
@@ -29,7 +28,7 @@ def set_language(request: HttpRequest) -> HttpResponse:
     if (
         request.method == "POST"
         and request.user.is_authenticated
-        and check_for_language(language)
+        and language in dict(settings.LANGUAGES)
     ):
         Profile.objects.filter(user=request.user).update(language=language)
     return response

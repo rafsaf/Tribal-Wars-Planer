@@ -39,7 +39,7 @@ def test_admin_user___changelist_shows_profile_data() -> None:
     content = response.content.decode()
     assert "player" in content
     assert reverse("admin:base_profile_change", args=[user.profile.pk]) in content  # type: ignore
-    assert 'class="field-profile_language">de<' in content
+    assert 'class="field-profile__language">German<' in content
 
 
 def test_admin_user___change_view_works() -> None:

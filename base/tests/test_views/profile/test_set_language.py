@@ -25,4 +25,5 @@ class SetLanguage(MiniSetup):
     def test_set_language___invalid_language_ignored(self):
         self.login_me()
         self.client.post(reverse("set_language"), data={"language": "xx", "next": "/"})
+        self.client.post(reverse("set_language"), data={"language": "fr", "next": "/"})
         assert Profile.objects.get(user=self.me()).language == "pl"
