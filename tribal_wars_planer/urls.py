@@ -28,16 +28,22 @@ from django_registration.backends.activation.views import (
     ActivationView,
     RegistrationView,
 )
-from django_registration.forms import RegistrationFormUniqueEmail
 from django_ses.views import SESEventWebhookView
 from drf_spectacular.views import (
     SpectacularAPIView,
     SpectacularRedocView,
     SpectacularSwaggerView,
 )
+from two_factor.forms import AuthenticationTokenForm, BackupTokenForm
 from two_factor.urls import urlpatterns as tf_urls
+from two_factor.views import LoginView
 
-from base.forms import LimitedPasswordResetForm
+from base.forms import (
+    AltchaAuthenticationForm,
+    AltchaRegistrationForm,
+    LimitedPasswordResetForm,
+)
+from base.views.altcha import altcha_challenge
 from base.views.analytics import plausible_config_script, plausible_proxy_script
 from base.views.profile import set_language
 from base.views.registration import activation_resend
@@ -53,6 +59,11 @@ urlpatterns = [
         "api/public/analytics/plausible/script.js",
         plausible_proxy_script,
         name="public_plausible_proxy_script",
+    ),
+    path(
+        "api/public/altcha/challenge/",
+        altcha_challenge,
+        name="public_altcha_challenge",
     ),
     path("api/public/schema/", SpectacularAPIView.as_view(), name="schema"),
     path(
@@ -80,7 +91,28 @@ urlpatterns += i18n_patterns(  # type: ignore
     path("admin/", admin.site.urls),
     path("", include("base.urls")),
     path("shipments/", include("shipments.urls")),
-    path("", include(tf_urls)),
+    path(
+        "",
+        include(
+            (
+                [
+                    path(
+                        "account/login/",
+                        LoginView.as_view(
+                            form_list=(
+                                (LoginView.AUTH_STEP, AltchaAuthenticationForm),
+                                (LoginView.TOKEN_STEP, AuthenticationTokenForm),
+                                (LoginView.BACKUP_STEP, BackupTokenForm),
+                            )
+                        ),
+                        name="login",
+                    ),
+                    *tf_urls[0],
+                ],
+                tf_urls[1],
+            )
+        ),
+    ),
     path("i18n/setlang/", set_language, name="set_language"),
     path(
         "activate/complete/",
@@ -104,7 +136,7 @@ urlpatterns += i18n_patterns(  # type: ignore
     ),
     path(
         "register/",
-        RegistrationView.as_view(form_class=RegistrationFormUniqueEmail),
+        RegistrationView.as_view(form_class=AltchaRegistrationForm),
         name="django_registration_register",
     ),
     path(

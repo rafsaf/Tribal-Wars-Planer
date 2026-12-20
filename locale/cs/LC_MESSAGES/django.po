@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Tribal-Wars-Planer\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-17 22:22+0100\n"
+"POT-Creation-Date: 2026-12-20 20:17+0100\n"
 "PO-Revision-Date: 2025-09-27 11:36+0200\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: Czech\n"
@@ -16,26 +16,34 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=3; plural=(n==1) ? 0 : (n>=2 && n<=4) ? 1 : 2;\n"
 
-#: base/forms.py:104 base/forms.py:123 base/templates/base/base_planer.html:10
+#: base/altcha.py:83
+msgid "Please complete the verification."
+msgstr "Dokončete prosím ověření."
+
+#: base/altcha.py:84
+msgid "Verification failed, please try again."
+msgstr "Ověření se nezdařilo, zkuste to prosím znovu."
+
+#: base/forms.py:107 base/forms.py:126 base/templates/base/base_planer.html:10
 msgid "Outline Name"
 msgstr "Název přehledu"
 
-#: base/forms.py:107 base/forms.py:124 base/templates/base/base_planer.html:11
+#: base/forms.py:110 base/forms.py:127 base/templates/base/base_planer.html:11
 #: shipments/templates/my_shipments.html:11
 #: utils/basic/info_generatation.py:139
 msgid "Date"
 msgstr "Datum"
 
-#: base/forms.py:111 base/templates/base/base_planer.html:13
+#: base/forms.py:114 base/templates/base/base_planer.html:13
 #: shipments/templates/my_shipments.html:13
 msgid "World"
 msgstr "Svět"
 
-#: base/forms.py:128
+#: base/forms.py:131
 msgid "Use unused troops"
 msgstr "Použít nepoužité jednotky"
 
-#: base/forms.py:132
+#: base/forms.py:135
 msgid ""
 "Use unused army or deff troops from result tab from parent outline in Troops "
 "data tab"
@@ -43,21 +51,21 @@ msgstr ""
 "Použijte nepoužitou armádu nebo obranné jednotky z karty výsledků z "
 "nadřazeného přehledu na kartě Data jednotek"
 
-#: base/forms.py:143 base/models/outline.py:131 base/models/outline.py:309
+#: base/forms.py:146 base/models/outline.py:131 base/models/outline.py:309
 #: base/models/profile.py:19
 msgid "Army collection"
 msgstr "Sestava armády"
 
-#: base/forms.py:161 base/forms.py:287
+#: base/forms.py:164 base/forms.py:290
 msgid "Text cannot be empty!"
 msgstr "Text nemůže být prázdný!"
 
-#: base/forms.py:209 base/forms.py:340
+#: base/forms.py:212 base/forms.py:343
 #, python-format
 msgid "[coord: %(coord)s] - [world: %(world)s]: no such village"
 msgstr "[souřadnice: %(coord)s] - [svět: %(world)s]: nenalezena žádná vesnice"
 
-#: base/forms.py:217 base/forms.py:348
+#: base/forms.py:220 base/forms.py:351
 #, python-format
 msgid ""
 "[coord: %(coord)s] - [world: %(world)s] - [player: %(player)s] - [tribe: "
@@ -66,12 +74,12 @@ msgstr ""
 "[souřadnice: %(coord)s] - [svět: %(world)s] - [hráč: %(player)s] - [kmen: "
 "%(tribe)s]"
 
-#: base/forms.py:236 base/forms.py:370
+#: base/forms.py:239 base/forms.py:373
 #, python-format
 msgid "Village in this line is duplicated: %(coord)s"
 msgstr "Vesnice v tomto řádku je duplicitní: %(coord)s"
 
-#: base/forms.py:254
+#: base/forms.py:257
 msgid ""
 "This doesn't look like a valid input for THIS form. Did you want to input it "
 "into the 'Deff collection' form instead?"
@@ -79,12 +87,12 @@ msgstr ""
 "To nevypadá jako platný vstup pro TENTO formulář. Možná jste mysleli "
 "formulář 'Obranná sbírka'?"
 
-#: base/forms.py:267 base/models/outline.py:132 base/models/outline.py:311
+#: base/forms.py:270 base/models/outline.py:132 base/models/outline.py:311
 #: base/models/profile.py:20
 msgid "Deff collection "
 msgstr "Obranná sbírka "
 
-#: base/forms.py:388
+#: base/forms.py:391
 msgid ""
 "This doesn't look like a valid input for THIS form. Did you want to input it "
 "into the 'Army collection' form instead?"
@@ -92,41 +100,41 @@ msgstr ""
 "To nevypadá jako platný vstup pro TENTO formulář. Možná jste mysleli "
 "formulář 'Sestava armády'?"
 
-#: base/forms.py:399
+#: base/forms.py:402
 msgid "Ally tribe"
 msgstr "Spojenec"
 
-#: base/forms.py:406 base/forms.py:422
+#: base/forms.py:409 base/forms.py:425
 msgid "Select tribe from list"
 msgstr "Vyberte kmen ze seznamu"
 
-#: base/forms.py:415
+#: base/forms.py:418
 msgid "Enemy tribe"
 msgstr "Nepřítel"
 
-#: base/forms.py:433
+#: base/forms.py:436
 msgid "Radius"
 msgstr "Poloměr"
 
-#: base/forms.py:436
+#: base/forms.py:439
 msgid "Greater than or equal to 0 and less than or equal to 1000."
 msgstr "Větší nebo rovno 0 a menší nebo rovno 1000."
 
-#: base/forms.py:444
+#: base/forms.py:447
 msgid "Excluded enemy villages"
 msgstr "Vyloučené nepřátelské vesnice"
 
-#: base/forms.py:446
+#: base/forms.py:449
 msgid "Exact coords separated by a space or an entry."
 msgstr "Přesné souřadnice oddělené mezerou nebo enterem."
 
-#: base/forms.py:470 base/templates/base/base.html:250
+#: base/forms.py:473 base/templates/base/base.html:267
 #: base/templates/base/new_outline/new_outline_initial_period2.html:37
 #: base/templates/base/new_outline/new_outline_initial_period2_1.html:47
 msgid "Targets"
 msgstr "Cíle"
 
-#: base/forms.py:518
+#: base/forms.py:521
 #, python-format
 msgid ""
 "You are trying to mantain more than %s targets in total - that is global "
@@ -135,27 +143,27 @@ msgstr ""
 "Pokoušíte se udržet více než %s cílů celkem - to je globální limit pro počet "
 "cílů.<br> Snižte prosím celkový počet cílů."
 
-#: base/forms.py:541
+#: base/forms.py:544
 msgid "Min. off units number"
 msgstr "Min. počet útočných jednotek"
 
-#: base/forms.py:542
+#: base/forms.py:545
 msgid "Max. off units number"
 msgstr "Max. počet útočných jednotek"
 
-#: base/forms.py:544
+#: base/forms.py:547
 msgid "Minimum distance from front line"
 msgstr "Minimální vzdálenost od frontové linie"
 
-#: base/forms.py:546
+#: base/forms.py:549
 msgid "Max Distance for nobles"
 msgstr "Max. vzdálenost pro šlechtice"
 
-#: base/forms.py:548
+#: base/forms.py:551
 msgid "Max Distance for offs and ruins"
 msgstr "Max. vzdálenost pro útoky a zříceniny"
 
-#: base/forms.py:553
+#: base/forms.py:556
 msgid ""
 "Greater than or equal to 1 and less than or equal to 28000. Only offs above "
 "this value will be considered full offs and will be written out."
@@ -163,7 +171,7 @@ msgstr ""
 "Větší nebo rovno 1 a menší nebo rovno 28000. Pouze útoky nad touto hodnotou "
 "budou považovány za plné útoky a budou vypsány."
 
-#: base/forms.py:556
+#: base/forms.py:559
 msgid ""
 "Defaults to 28000. Similar to minimum off units number, must be greater than "
 "it."
@@ -171,7 +179,7 @@ msgstr ""
 "Výchozí hodnota je 28000. Podobně jako minimální počet útočných jednotek, "
 "musí být větší."
 
-#: base/forms.py:559
+#: base/forms.py:562
 msgid ""
 "Greater than or equal to 0 and less than or equal to 500. Villages closer to "
 "the enemy than this value will be considered front-line and not written out "
@@ -181,7 +189,7 @@ msgstr ""
 "tato hodnota budou považovány za frontové a ve výchozím nastavení nebudou "
 "vypsány."
 
-#: base/forms.py:562
+#: base/forms.py:565
 msgid ""
 "Greater than or equal to 0 and less than or equal to 1000. This is STRICT "
 "limit of distance for any OFF regardless of distance from the front line."
@@ -189,15 +197,15 @@ msgstr ""
 "Větší nebo rovno 0 a menší nebo rovno 1000. Toto je PŘÍSNÝ limit vzdálenosti "
 "pro jakýkoli ÚTOK bez ohledu na vzdálenost od frontové linie."
 
-#: base/forms.py:567
+#: base/forms.py:570
 msgid "Excluded enemy villages coords (secluded villages)"
 msgstr "Souřadnice vyloučených nepřátelských vesnic (odlehlé vesnice)"
 
-#: base/forms.py:571
+#: base/forms.py:574
 msgid "Exact coords separated by a space or an entry"
 msgstr "Přesné souřadnice oddělené mezerou nebo enterem"
 
-#: base/forms.py:579
+#: base/forms.py:582
 #, python-format
 msgid ""
 "Greater than or equal to 0 and less than or equal to your world maximum: "
@@ -208,32 +216,32 @@ msgstr ""
 "%(max_noble_distance)s. Toto je PŘÍSNÝ limit vzdálenosti pro jakéhokoli "
 "ŠLECHTICE bez ohledu na vzdálenost od frontové linie."
 
-#: base/forms.py:591
+#: base/forms.py:594
 #, python-format
 msgid "Ensure this value is less than or equal to %(value)s."
 msgstr "Ujistěte se, že tato hodnota je menší nebo rovna %(value)s."
 
-#: base/forms.py:633
+#: base/forms.py:636
 msgid "Show all hidden"
 msgstr "Zobrazit vše skryté"
 
-#: base/forms.py:634
+#: base/forms.py:637
 msgid "Title of message:"
 msgstr "Název zprávy:"
 
-#: base/forms.py:635
+#: base/forms.py:638
 msgid "Content of message:"
 msgstr "Obsah zprávy:"
 
-#: base/forms.py:636 base/forms.py:1284
+#: base/forms.py:639 base/forms.py:1287
 msgid "Sending Options:"
 msgstr "Možnosti odeslání:"
 
-#: base/forms.py:637 base/forms.py:1285
+#: base/forms.py:640 base/forms.py:1288
 msgid "Add links to direct messages:"
 msgstr "Přidat odkazy do přímých zpráv:"
 
-#: base/forms.py:641
+#: base/forms.py:644
 #: base/templates/base/new_outline/new_outline_results.html:139
 msgid ""
 "By checking this option, players will see the commands of all other players "
@@ -244,11 +252,11 @@ msgstr ""
 "vlastní cíle. Ve výchozím nastavení není zapnutá a hráči vidí pouze své "
 "příkazy."
 
-#: base/forms.py:643
+#: base/forms.py:646
 msgid "Title, maximum length 200."
 msgstr "Název, maximální délka 200."
 
-#: base/forms.py:645
+#: base/forms.py:648
 msgid ""
 "BBCode message, maximum length 2000. Hint: Format text in game and paste "
 "here."
@@ -256,27 +264,27 @@ msgstr ""
 "Zpráva v BBCode, maximální délka 2000. Tip: Zformátujte text ve hře a vložte "
 "ho sem."
 
-#: base/forms.py:648
+#: base/forms.py:651
 msgid ""
 "Directly messages will bahave poorly with many (more than 80-100) commands"
 msgstr "Přímé zprávy se budou chovat špatně s mnoha (více než 80-100) příkazy"
 
-#: base/forms.py:651
+#: base/forms.py:654
 msgid ""
 "If checked, direct messages from options above will have safe link to planer"
 msgstr ""
 "Pokud je zaškrtnuto, přímé zprávy z výše uvedených možností budou mít "
 "bezpečný odkaz na plánovač"
 
-#: base/forms.py:661
+#: base/forms.py:664
 msgid "Set sending option as default choice for next outlines"
 msgstr "Nastavit možnost odeslání jako výchozí volbu pro další přehledy"
 
-#: base/forms.py:673
+#: base/forms.py:676
 msgid "Input type for planer"
 msgstr "Typ vstupu pro plánovač"
 
-#: base/forms.py:677 base/templates/base/new_outline/new_outline.html:36
+#: base/forms.py:680 base/templates/base/new_outline/new_outline.html:36
 msgid ""
 "Data for planer tab may be from Army or Defence tabs. Army - all troops "
 "(also that are outside of villages), Defence - only troops from villages."
@@ -285,55 +293,55 @@ msgstr ""
 "všechny jednotky (i ty, které jsou mimo vesnice), Obrana - pouze jednotky z "
 "vesnic."
 
-#: base/forms.py:687
+#: base/forms.py:690
 msgid "Set as default choice for next outlines"
 msgstr "Nastavit jako výchozí volbu pro další přehledy"
 
-#: base/forms.py:700
+#: base/forms.py:703
 msgid "Set new date"
 msgstr "Nastavit nové datum"
 
-#: base/forms.py:766
+#: base/forms.py:769
 msgid "Choose the default distance of the written offs:"
 msgstr "Zvolte výchozí vzdálenost vypsaných útoků:"
 
-#: base/forms.py:769
+#: base/forms.py:772
 msgid "Choose the default distance of the written nobles:"
 msgstr "Zvolte výchozí vzdálenost vypsaných šlechticů:"
 
-#: base/forms.py:771
+#: base/forms.py:774
 msgid "Choose how to split offs with nobles:"
 msgstr "Zvolte, jak rozdělit útoky se šlechtici:"
 
-#: base/forms.py:773
+#: base/forms.py:776
 msgid "Choose prefered way of writing required nobles:"
 msgstr "Zvolte preferovaný způsob zápisu požadovaných šlechticů:"
 
-#: base/forms.py:776
+#: base/forms.py:779
 msgid "Choose how noble commands should be written out:"
 msgstr "Zvolte, jak mají být vypsány příkazy šlechticů:"
 
-#: base/forms.py:779
+#: base/forms.py:782
 msgid "Maximum number of fakes from one off village:"
 msgstr "Maximální počet fake útoků z jedné útočné vesnice:"
 
-#: base/forms.py:782
+#: base/forms.py:785
 msgid "Determine which villages to write fake attacks from:"
 msgstr "Určete, ze kterých vesnic se mají psát fake útoky:"
 
-#: base/forms.py:785
+#: base/forms.py:788
 msgid "Max. number of nobles send per village:"
 msgstr "Max. počet šlechticů odeslaných na vesnici:"
 
-#: base/forms.py:788
+#: base/forms.py:791
 msgid "Min. off units for every noble"
 msgstr "Min. útočných jednotek pro každého šlechtice"
 
-#: base/forms.py:791
+#: base/forms.py:794
 msgid "Min. off units for every fake noble"
 msgstr "Min. útočných jednotek pro každého falešného šlechtice"
 
-#: base/forms.py:796
+#: base/forms.py:799
 msgid ""
 "For 4 nobles in village, first option would <b>try</b> to send them all 4x "
 "on target X, second would randomly send from 1 to 4 nobles to single target "
@@ -345,7 +353,7 @@ msgstr ""
 "cílů (podle potřeby) a poslední možnost by poslala 1x na X1,X2,X2,X4 (jeden "
 "šlechtic na cíl)."
 
-#: base/forms.py:799
+#: base/forms.py:802
 msgid ""
 "For 20000 troops and 4 nobles in village, first option would try to use 4 x "
 "5000, second 1 x 19700 + 3 x 100, and last 4 x 100, where 100 can be changed "
@@ -355,7 +363,7 @@ msgstr ""
 "4 x 5000, druhá 1 x 19700 + 3 x 100 a poslední 4 x 100, kde 100 lze změnit v "
 "\"Min. útočných jednotek pro každého šlechtice\"."
 
-#: base/forms.py:802
+#: base/forms.py:805
 msgid ""
 "Defaults to 8. Between 0 and 250. For example you may want only 4 nobles "
 "from single village or even 1 (with full off). Best works with \"Min. off "
@@ -366,7 +374,7 @@ msgstr ""
 "útočných jednotek pro každého šlechtice\" níže. Stejný limit je respektován "
 "i pro falešné šlechtice."
 
-#: base/forms.py:809
+#: base/forms.py:812
 msgid ""
 "Defaults to just 100. Must be between 0 and 28000. This is strict minimum so "
 "if village have nobles, but not enough off units, Planer won't use it. Use "
@@ -381,7 +389,7 @@ msgstr ""
 "šlechtice a 250 útočných jednotek a tato možnost je nastavena na 100, lze "
 "použít pouze 2 šlechtice. Ostatní 2 budou vždy ignorovány."
 
-#: base/forms.py:812
+#: base/forms.py:815
 msgid ""
 "Defaults to 0. Must be between 0 and 200. You probably don't want to waste "
 "troops for fake nobles, but there are cases where this makes sense."
@@ -389,15 +397,15 @@ msgstr ""
 "Výchozí hodnota je 0. Musí být mezi 0 a 200. Pravděpodobně nechcete plýtvat "
 "jednotkami na falešné šlechtice, ale existují případy, kdy to má smysl."
 
-#: base/forms.py:840
+#: base/forms.py:843
 msgid "Minimum number of catapults in one ruin attack:"
 msgstr "Minimální počet katapultů v jednom útoku na ruiny:"
 
-#: base/forms.py:843
+#: base/forms.py:846
 msgid "Minimum off units for every ruin attack:"
 msgstr "Minimální počet útočných jednotek pro každý útok na ruiny:"
 
-#: base/forms.py:854
+#: base/forms.py:857
 #, python-format
 msgid ""
 "Defaults to %(default)s (between %(min)s-%(max)s). Minimum catapults that "
@@ -408,7 +416,7 @@ msgstr ""
 "vyžadovaný pro každý útok. Poznámka: Maximální počet není potřeba, protože "
 "současný algoritmus podporuje libovolný počet katapultů."
 
-#: base/forms.py:864
+#: base/forms.py:867
 #, python-format
 msgid ""
 "Defaults to %(default)s (between %(min)s-%(max)s). Minimum off units that "
@@ -418,48 +426,48 @@ msgstr ""
 "útočných jednotek, které budou přidány ke každému útoku na ruiny. Pokud je "
 "0, znamená to, že jsou odeslány pouze katapulty."
 
-#: base/forms.py:883
+#: base/forms.py:886
 msgid "Only attackers ABOVE this morale value can be used:"
 msgstr "Lze použít pouze útočníky NAD touto hodnotou morálky:"
 
-#: base/forms.py:885
+#: base/forms.py:888
 msgid "Is morale calculation active in this outline:"
 msgstr "Je v tomto přehledu aktivní výpočet morálky:"
 
-#: base/forms.py:930
+#: base/forms.py:933
 msgid "Choose whether to avoid the night bonus"
 msgstr "Zvolte, zda se vyhnout nočnímu bonusu"
 
-#: base/forms.py:936
+#: base/forms.py:939
 msgid "Approximate hours of entry"
 msgstr "Přibližné hodiny vstupu"
 
-#: base/forms.py:943
+#: base/forms.py:946
 msgid "Approximate hours of the last entry"
 msgstr "Přibližné hodiny posledního vstupu"
 
-#: base/forms.py:963
+#: base/forms.py:966
 msgid "First value must be less or equal to second!"
 msgstr "První hodnota musí být menší nebo rovna druhé!"
 
-#: base/forms.py:974
+#: base/forms.py:977
 msgid "Sum of off"
 msgstr "Součet útočných"
 
-#: base/forms.py:980
+#: base/forms.py:983
 msgid "Off without catapults"
 msgstr "Útočné bez katapultů"
 
-#: base/forms.py:986
+#: base/forms.py:989
 #: base/templates/base/new_outline/new_outline_initial_period1.html:193
 msgid "Catapults"
 msgstr "Katapulty"
 
-#: base/forms.py:992 base/models/period_model.py:23
+#: base/forms.py:995 base/models/period_model.py:23
 msgid "Noble"
 msgstr "Šlechtic"
 
-#: base/forms.py:1002 base/forms.py:1020
+#: base/forms.py:1005 base/forms.py:1023
 #: base/templates/base/new_outline/new_outline_initial_period2_1.html:132
 #: base/templates/base/new_outline/new_outline_initial_period2_1.html:201
 #: base/templates/base/new_outline/new_outline_initial_period2_1.html:243
@@ -467,7 +475,7 @@ msgstr "Šlechtic"
 msgid "From"
 msgstr "Od"
 
-#: base/forms.py:1005 base/forms.py:1021
+#: base/forms.py:1008 base/forms.py:1024
 #: base/templates/base/new_outline/new_outline_initial_period2_1.html:133
 #: base/templates/base/new_outline/new_outline_initial_period2_1.html:202
 #: base/templates/base/new_outline/new_outline_initial_period2_1.html:244
@@ -475,7 +483,7 @@ msgstr "Od"
 msgid "To"
 msgstr "Do"
 
-#: base/forms.py:1019
+#: base/forms.py:1022
 #: base/templates/base/new_outline/new_outline_initial_period2_1.html:128
 #: base/templates/base/new_outline/new_outline_initial_period2_1.html:196
 #: base/templates/base/new_outline/new_outline_initial_period2_1.html:238
@@ -483,7 +491,7 @@ msgstr "Do"
 msgid "Mode"
 msgstr "Režim"
 
-#: base/forms.py:1022
+#: base/forms.py:1025
 #: base/templates/base/new_outline/new_outline_initial_period2_1.html:129
 #: base/templates/base/new_outline/new_outline_initial_period2_1.html:198
 #: base/templates/base/new_outline/new_outline_initial_period2_1.html:240
@@ -491,7 +499,7 @@ msgstr "Režim"
 msgid "Unit"
 msgstr "Jednotka"
 
-#: base/forms.py:1023
+#: base/forms.py:1026
 #: base/templates/base/new_outline/new_outline_initial_period2_1.html:130
 #: base/templates/base/new_outline/new_outline_initial_period2_1.html:203
 #: base/templates/base/new_outline/new_outline_initial_period2_1.html:245
@@ -499,7 +507,7 @@ msgstr "Jednotka"
 msgid "Min. time"
 msgstr "Min. čas"
 
-#: base/forms.py:1024
+#: base/forms.py:1027
 #: base/templates/base/new_outline/new_outline_initial_period2_1.html:131
 #: base/templates/base/new_outline/new_outline_initial_period2_1.html:204
 #: base/templates/base/new_outline/new_outline_initial_period2_1.html:246
@@ -507,23 +515,23 @@ msgstr "Min. čas"
 msgid "Max. time"
 msgstr "Max. čas"
 
-#: base/forms.py:1108 base/forms.py:1118
+#: base/forms.py:1111 base/forms.py:1121
 msgid "Mode All can be used only once per unit"
 msgstr "Režim Vše lze použít pouze jednou na jednotku"
 
-#: base/forms.py:1126
+#: base/forms.py:1129
 msgid "Mode All must be used at least once for noble and for off."
 msgstr "Režim Vše musí být použit alespoň jednou pro šlechtice a pro útok."
 
-#: base/forms.py:1166
+#: base/forms.py:1169
 msgid "You need a premium account to add more targets here."
 msgstr "Pro přidání dalších cílů potřebujete prémiový účet."
 
-#: base/forms.py:1176
+#: base/forms.py:1179
 msgid "Village with that coords did not found."
 msgstr "Vesnice s těmito souřadnicemi nebyla nalezena."
 
-#: base/forms.py:1183
+#: base/forms.py:1186
 msgid ""
 "Found more than one village in database, this is the bug. Write me: "
 "<rafal.safin@rafsaf.pl>"
@@ -531,64 +539,64 @@ msgstr ""
 "V databázi byla nalezena více než jedna vesnice, jedná se o chybu. Napište "
 "mi: <rafal.safin@rafsaf.pl>"
 
-#: base/forms.py:1197
+#: base/forms.py:1200
 msgid "Choose server"
 msgstr "Vyberte server"
 
-#: base/forms.py:1198
+#: base/forms.py:1201
 msgid "World prefix"
 msgstr "Prefix světa"
 
-#: base/forms.py:1209
+#: base/forms.py:1212
 msgid "Unallowed symbols in postfix field! Are you sure it is valid?"
 msgstr "Nepovolené symboly v poli postfixu! Jste si jisti, že je platný?"
 
-#: base/forms.py:1229
+#: base/forms.py:1232
 msgid "World is already added!"
 msgstr "Svět je již přidán!"
 
-#: base/forms.py:1237 base/forms.py:1248
+#: base/forms.py:1240 base/forms.py:1251
 msgid "Connection error, world does not exists or is archived!"
 msgstr "Chyba připojení, svět neexistuje nebo je archivován!"
 
-#: base/forms.py:1261 base/forms.py:1278
+#: base/forms.py:1264 base/forms.py:1281
 msgid "Please select your server:"
 msgstr "Vyberte prosím svůj server:"
 
-#: base/forms.py:1280
+#: base/forms.py:1283
 msgid "Turn on morale calculations in every outline by default:"
 msgstr "Ve výchozím nastavení zapnout výpočty morálky v každém přehledu:"
 
-#: base/forms.py:1282
+#: base/forms.py:1285
 msgid "Default input type for planer"
 msgstr "Výchozí typ vstupu pro plánovač"
 
-#: base/forms.py:1283
+#: base/forms.py:1286
 msgid "Please select your currency:"
 msgstr "Vyberte prosím svou měnu:"
 
-#: base/forms.py:1286
+#: base/forms.py:1289
 msgid "Enable shipments feature:"
 msgstr "Povolit funkci zásilek:"
 
-#: base/forms.py:1289
+#: base/forms.py:1292
 msgid "Prefered sending option in Results tab"
 msgstr "Preferovaná možnost odeslání na kartě Výsledky"
 
-#: base/forms.py:1291
+#: base/forms.py:1294
 msgid ""
 "If checked, direct messages in Results tab will have safe link to planer"
 msgstr ""
 "Pokud je zaškrtnuto, přímé zprávy na kartě Výsledky budou mít bezpečný odkaz "
 "na plánovač"
 
-#: base/forms.py:1302
+#: base/forms.py:1305
 msgid "Too many emails were sent to this address. Please try again in an hour."
 msgstr ""
 "Na tuto adresu bylo odesláno příliš mnoho e-mailů. Zkuste to prosím znovu za "
 "hodinu."
 
-#: base/forms.py:1317
+#: base/forms.py:1328
 msgid "Email"
 msgstr "E-mail"
 
@@ -849,13 +857,13 @@ msgstr "Přehled plateb"
 msgid "Sign out"
 msgstr "Odhlásit se"
 
-#: base/templates/base/base.html:124 base/templates/base/base.html:210
-#: base/templates/base/base.html:221
+#: base/templates/base/base.html:124 base/templates/base/base.html:227
+#: base/templates/base/base.html:238
 msgid "Sign in"
 msgstr "Přihlásit se"
 
-#: base/templates/base/base.html:125 base/templates/base/base.html:213
-#: base/templates/base/base.html:225 templates/two_factor/_wizard_forms.html:12
+#: base/templates/base/base.html:125 base/templates/base/base.html:230
+#: base/templates/base/base.html:242 templates/two_factor/_wizard_forms.html:12
 msgid "Sign up"
 msgstr "Zaregistrovat se"
 
@@ -863,88 +871,97 @@ msgstr "Zaregistrovat se"
 msgid "Language"
 msgstr "Jazyk"
 
-#: base/templates/base/base.html:195
+#: base/templates/base/base.html:191
+#, python-format
+msgid "New privacy policy and terms of service apply from %(date)s."
+msgstr "Od %(date)s platí nové zásady ochrany osobních údajů a podmínky použití."
+
+#: base/templates/base/base.html:192
+msgid "Read it here"
+msgstr "Přečtěte si je zde"
+
+#: base/templates/base/base.html:212
 msgid "You can now setup two factor authentication in "
 msgstr "Nyní si můžete nastavit dvoufaktorové ověření v "
 
-#: base/templates/base/base.html:195
+#: base/templates/base/base.html:212
 msgid "Account settings"
 msgstr "Nastavení účtu"
 
-#: base/templates/base/base.html:202
+#: base/templates/base/base.html:219
 #: templates/django_registration/registration_disallowed.html:7
 msgid "This is test environment, registration is not allowed. Go to"
 msgstr "Toto je testovací prostředí, registrace není povolena. Přejděte na"
 
-#: base/templates/base/base.html:208 base/templates/base/base.html:219
+#: base/templates/base/base.html:225 base/templates/base/base.html:236
 msgid "Create simple and fast outlines"
 msgstr "Vytvářejte jednoduché a rychlé přehledy"
 
-#: base/templates/base/base.html:213 base/templates/base/base.html:223
+#: base/templates/base/base.html:230 base/templates/base/base.html:240
 #: templates/two_factor/_wizard_forms.html:12
 msgid "Don't have an account? "
 msgstr "Nemáte účet? "
 
-#: base/templates/base/base.html:233
+#: base/templates/base/base.html:250
 msgid "Planer in numbers"
 msgstr "Plánovač v číslech"
 
-#: base/templates/base/base.html:239
+#: base/templates/base/base.html:256
 msgid "Users"
 msgstr "Uživatelé"
 
-#: base/templates/base/base.html:245
+#: base/templates/base/base.html:262
 msgid "Outlines"
 msgstr "Přehledy"
 
-#: base/templates/base/base.html:255
+#: base/templates/base/base.html:272
 msgid "Orders"
 msgstr "Příkazy"
 
-#: base/templates/base/base.html:264
+#: base/templates/base/base.html:281
 msgid "PL version"
 msgstr "PL verze"
 
-#: base/templates/base/base.html:273
+#: base/templates/base/base.html:290
 msgid "ENG version"
 msgstr "ENG verze"
 
-#: base/templates/base/base.html:282
+#: base/templates/base/base.html:299
 msgid "Code tests"
 msgstr "Testy kódu"
 
-#: base/templates/base/base.html:292
+#: base/templates/base/base.html:309
 msgid "Benefits"
 msgstr "Výhody"
 
-#: base/templates/base/base.html:295
+#: base/templates/base/base.html:312
 msgid "Security"
 msgstr "Bezpečnost"
 
-#: base/templates/base/base.html:298
+#: base/templates/base/base.html:315
 msgid "Author"
 msgstr "Autor"
 
-#: base/templates/base/base.html:305
+#: base/templates/base/base.html:322
 msgid "You save a tons of time and have all outlines in one place."
 msgstr "Ušetříte spoustu času a máte všechny přehledy na jednom místě."
 
-#: base/templates/base/base.html:307
+#: base/templates/base/base.html:324
 msgid ""
 "Players receive final orders ready to paste in the in-game notes and send."
 msgstr ""
 "Hráči obdrží finální příkazy připravené k vložení do poznámek ve hře a "
 "odeslání."
 
-#: base/templates/base/base.html:309
+#: base/templates/base/base.html:326
 msgid "Instantly distribute created objectives to players."
 msgstr "Okamžitě distribuujte vytvořené cíle hráčům."
 
-#: base/templates/base/base.html:311
+#: base/templates/base/base.html:328
 msgid "Friendly and easy-to-use interface."
 msgstr "Přátelské a snadno použitelné rozhraní."
 
-#: base/templates/base/base.html:313
+#: base/templates/base/base.html:330
 msgid ""
 "The ability to accurately describe each axeman yourself or leave it to the "
 "Planer, choosing from dozens of options."
@@ -952,31 +969,31 @@ msgstr ""
 "Možnost přesně popsat každého sekeromlatníka sami nebo to nechat na "
 "Plánovači a vybrat si z desítek možností."
 
-#: base/templates/base/base.html:315
+#: base/templates/base/base.html:332
 msgid "Growing number of users."
 msgstr "Rostoucí počet uživatelů."
 
-#: base/templates/base/base.html:317
+#: base/templates/base/base.html:334
 msgid "Constantly adding new options and fixing bugs."
 msgstr "Neustálé přidávání nových možností a opravování chyb."
 
-#: base/templates/base/base.html:319
+#: base/templates/base/base.html:336
 msgid "The scripts used are reported and approved by the game support."
 msgstr "Použité skripty jsou nahlášeny a schváleny podporou hry."
 
-#: base/templates/base/base.html:321
+#: base/templates/base/base.html:338
 msgid "Putting away notebooks, sheets and excel sheets in the trash."
 msgstr "Vyhození poznámkových bloků, listů a excelových tabulek do koše."
 
-#: base/templates/base/base.html:323
+#: base/templates/base/base.html:340
 msgid "You will avoid common problems like doubled commands."
 msgstr "Vyhnete se běžným problémům, jako jsou zdvojené příkazy."
 
-#: base/templates/base/base.html:325
+#: base/templates/base/base.html:342
 msgid "No more mistakes when sending messages to players."
 msgstr "Už žádné chyby při posílání zpráv hráčům."
 
-#: base/templates/base/base.html:329
+#: base/templates/base/base.html:346
 msgid ""
 "The application is written in the modern and very secure <a "
 "target=\"_blank\" href=\"https://www.djangoproject.com/\">Django</a> "
@@ -991,7 +1008,7 @@ msgstr ""
 "injection, cross-site scripting, cross-site request forgery a clickjacking, "
 "a také poskytuje bezpečný způsob správy uživatelských účtů."
 
-#: base/templates/base/base.html:331
+#: base/templates/base/base.html:348
 msgid ""
 "When designing the application, special emphasis was placed on the security "
 "of user accounts, preventing access to the data entered by them for other "
@@ -1001,7 +1018,7 @@ msgstr ""
 "účtů, aby se zabránilo přístupu k datům zadaným jinými uživateli a třetími "
 "stranami."
 
-#: base/templates/base/base.html:333
+#: base/templates/base/base.html:350
 msgid ""
 "Both the web server and the database server are located in the <a "
 "href=\"https://cloud.oracle.com/\">Oracle Cloud</a> cloud, with special "
@@ -1011,7 +1028,7 @@ msgstr ""
 "cloud.oracle.com/\">Oracle Cloud</a> se zvláštním důrazem na všechna jejich "
 "bezpečnostní doporučení."
 
-#: base/templates/base/base.html:335
+#: base/templates/base/base.html:352
 msgid ""
 "The only one person involved in code writing and project maintenance from "
 "the beginning to date, means little risk of accidental sudden exposure of "
@@ -1020,7 +1037,7 @@ msgstr ""
 "Jediná osoba zapojená do psaní kódu a údržby projektu od začátku do "
 "současnosti znamená malé riziko náhodného náhlého odhalení uživatelských dat."
 
-#: base/templates/base/base.html:337
+#: base/templates/base/base.html:354
 msgid ""
 "Ensuring the privacy of users is the most important task of this project, "
 "your data will never be passed on to other users, game players or third "
@@ -1030,7 +1047,7 @@ msgstr ""
 "data nebudou nikdy předána jiným uživatelům, hráčům hry ani třetím stranám "
 "ani nikomu jinému za žádným účelem."
 
-#: base/templates/base/base.html:339
+#: base/templates/base/base.html:356
 msgid ""
 "My name is Rafał, I am a professional Software Engineer. I am interested in "
 "web applications, both backend and frontend, cloud technologies and security "
@@ -1040,7 +1057,7 @@ msgstr ""
 "aplikace, backend i frontend, cloudové technologie a bezpečnost na webu. "
 "Píšu hlavně v Pythonu, Go a Typescriptu."
 
-#: base/templates/base/base.html:339
+#: base/templates/base/base.html:356
 msgid ""
 "In addition to the above, I am a fan of fantasy, I have been reading series "
 "more or less regularly since childhood, my favourite author is Ursula Le "
@@ -1053,7 +1070,7 @@ msgstr ""
 "Zeměmoří. Jsem sezónní běžec (mým největším úspěchem je účast na krajských "
 "závodech), miluji šachy a poker a také dobrý film."
 
-#: base/templates/base/base.html:345
+#: base/templates/base/base.html:362
 msgid ""
 "Join the discord to be up to date with news, ask about what is unclear, "
 "report bugs and propose changes."
@@ -1061,7 +1078,7 @@ msgstr ""
 "Připojte se na discord, abyste byli v obraze s novinkami, ptali se na to, co "
 "je nejasné, hlásili chyby a navrhovali změny."
 
-#: base/templates/base/base.html:363
+#: base/templates/base/base.html:380
 msgid ""
 "This site is licensed under AGPLv3. It is free of 3rd party trackers, refer "
 "to "
@@ -1069,11 +1086,11 @@ msgstr ""
 "Tato stránka je licencována pod AGPLv3. Neobsahuje žádné sledovací prvky "
 "třetích stran, viz:"
 
-#: base/templates/base/base.html:363
+#: base/templates/base/base.html:380
 msgid "our privacy policy and regulations."
 msgstr "naše zásady ochrany osobních údajů a předpisy."
 
-#: base/templates/base/base.html:364
+#: base/templates/base/base.html:381
 msgid "Version"
 msgstr "Verze"
 
@@ -2133,6 +2150,7 @@ msgstr "z"
 
 #: base/templates/base/new_outline/new_outline_initial_period3.html:273
 #: base/templates/base/new_outline/new_outline_initial_period3.html:279
+#: templates/two_factor/_wizard_actions.html:14
 msgid "Next"
 msgstr "Další"
 
@@ -3189,7 +3207,11 @@ msgid ""
 "protection law (GDPR), personal data must not be kept longer than necessary, "
 "so inactive accounts are permanently deleted together with their data. Your "
 "account will be deleted on %(removal_date)s."
-msgstr "Váš účet nebyl používán od %(last_activity)s. Podle právních předpisů EU o ochraně osobních údajů (GDPR) nesmí být osobní údaje uchovávány déle, než je nezbytné, proto jsou neaktivní účty trvale smazány včetně svých údajů. Váš účet bude smazán %(removal_date)s."
+msgstr ""
+"Váš účet nebyl používán od %(last_activity)s. Podle právních předpisů EU o "
+"ochraně osobních údajů (GDPR) nesmí být osobní údaje uchovávány déle, než je "
+"nezbytné, proto jsou neaktivní účty trvale smazány včetně svých údajů. Váš "
+"účet bude smazán %(removal_date)s."
 
 #: templates/email_inactive_account_body.html:7
 msgid "You don't need to do anything."
@@ -3199,7 +3221,9 @@ msgstr "Nemusíte nic dělat."
 msgid ""
 "If you want to keep the account, log in again before that date and the "
 "removal will be stopped."
-msgstr "Pokud si chcete účet ponechat, přihlaste se znovu před tímto datem a smazání bude zastaveno."
+msgstr ""
+"Pokud si chcete účet ponechat, přihlaste se znovu před tímto datem a smazání "
+"bude zastaveno."
 
 #: templates/email_inactive_account_title.html:1
 msgid "Plemiona-Planer.pl inactive account removal"
@@ -3346,11 +3370,20 @@ msgid ""
 "Reset your plemiona-planer.pl account password - link to change your password"
 msgstr "Resetujte si heslo k účtu plemiona-planer.pl - odkaz na změnu hesla"
 
+#: templates/two_factor/_wizard_actions.html:5
+msgid "Cancel"
+msgstr "Zrušit"
+
+#: templates/two_factor/_wizard_actions.html:10
+#: templates/two_factor/_wizard_actions.html:12
+msgid "Back"
+msgstr "Zpět"
+
 #: templates/two_factor/_wizard_forms.html:6
 msgid "You are already logged in as"
 msgstr "Jste již přihlášeni jako"
 
-#: tribal_wars_planer/settings.py:530
+#: tribal_wars_planer/settings.py:540
 msgid "Your Plemiona Planer Login Code"
 msgstr "Váš přihlašovací kód do Plánovače pro Divoké Kmeny"
 

@@ -104,6 +104,22 @@ debug_available_troops:
 	uv run python -m cProfile -o debug_available_troops.prof manage.py debug_available_troops 3
 	uv run snakeviz debug_available_troops.prof
 
+.PHONY: altcha_update
+altcha_update:
+	# make altcha_update [ALTCHA_VERSION=x.y.z], defaults to latest
+	./scripts/altcha_update.sh $(ALTCHA_VERSION)
+
+.PHONY: privacy_policy
+privacy_policy:
+	# make privacy_policy DATE=20-12-2026
+	$(if $(DATE),,$(error DATE is required, e.g. make privacy_policy DATE=20-12-2026))
+	for lang in pl en; do \
+		docker run --rm -v $(CURDIR)/base/static:/data:ro --entrypoint sh pandoc/extra:3.6 -c \
+			"pandoc privacy-policy-$$lang-$(DATE).md -o /tmp/out.pdf --pdf-engine=xelatex -V geometry:margin=2cm && cat /tmp/out.pdf" \
+			> base/static/privacy-policy-$$lang-$(DATE).pdf \
+			|| { rm -f base/static/privacy-policy-$$lang-$(DATE).pdf; exit 1; }; \
+	done
+
 .PHONY: stripe_listen
 stripe_listen:
 	stripe listen --forward-to http://localhost:8000/api/stripe-webhook/
