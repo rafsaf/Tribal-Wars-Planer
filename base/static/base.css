@@ -909,3 +909,80 @@ Retrieved 2026-09-18, License - CC BY-SA 3.0
 .modal-open[style] {
   padding-right: 0px !important;
 }
+
+altcha-widget {
+  --altcha-max-width: 100%;
+  --altcha-padding: 0.75rem;
+  --altcha-border-color: var(--bs-border-color);
+  --altcha-border-radius: var(--bs-border-radius);
+  --altcha-color-base: var(--bs-body-bg);
+  --altcha-color-base-content: var(--bs-body-color);
+  --altcha-color-neutral-content: var(--bs-secondary-color);
+  --altcha-color-primary: teal;
+  --altcha-color-success: teal;
+  --altcha-color-error: var(--bs-danger);
+  --altcha-checkbox-size: 20px;
+  --altcha-checkbox-border-color: #adb5bd;
+  --altcha-checkbox-border-radius: 0.25rem;
+  --altcha-checkbox-outline: 0.2rem solid rgba(0, 128, 128, 0.35);
+  --altcha-checkbox-outline-offset: 1px;
+  --altcha-spinner-color: teal;
+  display: block;
+  padding-top: 0.5rem;
+}
+
+/* single row with the same height as bootstrap inputs */
+altcha-widget .altcha-main {
+  flex-direction: row;
+  flex-wrap: wrap;
+  align-items: center;
+  column-gap: 0.75rem;
+  row-gap: 0.125rem;
+  padding: 0.25rem 0.75rem;
+  min-height: calc(1.5em + 0.75rem + calc(var(--bs-border-width) * 2));
+  transition: border-color 0.3s ease-in-out;
+}
+
+altcha-widget .altcha-main > div:first-child {
+  display: contents;
+}
+
+altcha-widget .altcha-checkbox-wrap {
+  flex-grow: 1;
+  inline-size: auto;
+}
+
+altcha-widget .altcha-checkbox-wrap label {
+  white-space: nowrap;
+}
+
+altcha-widget .altcha-main > div:first-child > div:last-child {
+  order: 2;
+  inline-size: auto;
+}
+
+altcha-widget .altcha-logo {
+  display: flex;
+}
+
+altcha-widget .altcha-logo svg {
+  width: 18px;
+  height: 18px;
+}
+
+altcha-widget .altcha[data-state="verified"] .altcha-main {
+  border-color: rgba(0, 128, 128, 0.5);
+}
+
+altcha-widget.is-invalid,
+altcha-widget .altcha[data-state="error"] {
+  --altcha-border-color: var(--bs-form-invalid-border-color);
+}
+
+altcha-widget .altcha-footer {
+  color: var(--bs-secondary-color);
+  opacity: 1;
+  inline-size: auto;
+  order: 1;
+  white-space: nowrap;
+}
