@@ -986,3 +986,99 @@ altcha-widget .altcha-footer {
   order: 1;
   white-space: nowrap;
 }
+
+/* shared layout for short auth forms (login, register, password reset...) */
+.auth-page {
+  padding-top: 3rem;
+  padding-bottom: 3rem;
+  min-height: 70vh;
+}
+
+.auth-card {
+  padding: 2rem;
+  background-color: var(--bs-body-bg);
+  border: 1px solid var(--bs-border-color-translucent);
+  border-radius: 0.75rem;
+  box-shadow: 0 0.25rem 1.25rem rgba(0, 0, 0, 0.06);
+}
+
+.auth-card h1 {
+  font-size: 1.5rem;
+  font-weight: 600;
+  margin-bottom: 0.5rem;
+}
+
+.auth-card .auth-lead,
+.auth-card h1 + p {
+  color: var(--bs-secondary-color);
+  margin-bottom: 1.5rem;
+}
+
+.auth-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 3rem;
+  height: 3rem;
+  margin-bottom: 1rem;
+  border-radius: 50%;
+  font-size: 1.5rem;
+  color: teal;
+  background-color: rgba(0, 128, 128, 0.1);
+}
+
+.auth-icon-danger {
+  color: var(--bs-danger);
+  background-color: rgba(var(--bs-danger-rgb), 0.1);
+}
+
+.auth-icon-warning {
+  color: #b58100;
+  background-color: rgba(var(--bs-warning-rgb), 0.15);
+}
+
+.auth-list {
+  padding-left: 1.25rem;
+  margin-bottom: 1.5rem;
+}
+
+.auth-list li {
+  margin-bottom: 0.5rem;
+}
+
+.auth-details {
+  margin-bottom: 1.5rem;
+}
+
+.auth-details dt {
+  font-weight: normal;
+  font-size: 0.875rem;
+  color: var(--bs-secondary-color);
+}
+
+.auth-details dd {
+  font-weight: 600;
+}
+
+.auth-footer {
+  margin-top: 1.5rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--bs-border-color-translucent);
+  text-align: center;
+  font-size: 0.9rem;
+}
+
+.auth-footer p {
+  margin-bottom: 0.25rem;
+}
+
+@media (max-width: 575.98px) {
+  .auth-page {
+    padding-top: 1.5rem;
+    padding-bottom: 1.5rem;
+  }
+
+  .auth-card {
+    padding: 1.25rem;
+  }
+}

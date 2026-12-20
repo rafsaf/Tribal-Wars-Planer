@@ -1,25 +1,31 @@
-{% extends "base/base.html" %}
+{% extends "two_factor/_base_focus.html" %}
 {% load i18n %}
 {% load crispy_forms_tags %}
-{% block content %}
-    <div class="container-md py-5" style="min-height: 70vh; max-width:900px !important; font-size:larger;">
-        <div style="margin-left:-15px;margin-right:-15px;">
-            {% if activation_error %}
-                <h2>{% trans 'Activation failed!' %}</h2>
-                <br>
-                <p>{% trans 'Activation failed! It looks like your account is already activated, link is already expired or username does not correspond to any user account.' %}</p>
 
-                <p>{% trans 'Code: ' %}<i>{{ activation_error.code }}</i></p>
-            {% else %}
-                <form class="no-ind-ul" method='POST'>{% csrf_token %}
-                    {{ form|crispy }}
-                    <button onclick="this.disabled=true;this.form.submit();" class="btn btn-ocean my-3" type="submit">{% trans 'Activate account' %}</button>
-                </form>
-            {% endif %}
-            {% if activation_error or form.errors %}
-                <hr class="mt-4 mb-3">
-                <p><a href="{% url 'activation_resend' %}">{% trans 'Resend activation email' %}</a></p>
-            {% endif %}
+{% block content %}
+    {% if activation_error or form.errors %}
+        <div class="auth-icon auth-icon-danger"><i class="bi bi-x-lg"></i></div>
+        <h1>{% trans 'Activation failed!' %}</h1>
+        {% if activation_error %}
+            <p class="auth-lead">{% trans 'Activation failed! It looks like your account is already activated, link is already expired or username does not correspond to any user account.' %}</p>
+            <p class="small text-body-secondary">{% trans 'Code: ' %}<i>{{ activation_error.code }}</i></p>
+        {% else %}
+            {% for error in form.activation_key.errors %}<p class="auth-lead">{{ error }}</p>{% endfor %}
+            {% for error in form.non_field_errors %}<p class="auth-lead">{{ error }}</p>{% endfor %}
+        {% endif %}
+        <div class="auth-footer">
+            <p><a href="{% url 'activation_resend' %}">{% trans 'Resend activation email' %}</a> · <a href="{% url 'password_reset' %}">{% trans 'Password recovery' %}</a></p>
         </div>
-    </div>
+    {% else %}
+        <h1>{% block title %}{% trans 'Activate account' %}{% endblock %}</h1>
+        <p class="auth-lead">{% trans 'Click the button below to activate your account.' %}</p>
+        <form class="no-ind-ul" method="POST">{% csrf_token %}
+            {% if form.activation_key.value %}
+                {{ form.activation_key.as_hidden }}
+            {% else %}
+                {{ form|crispy }}
+            {% endif %}
+            <button onclick="this.disabled=true;this.form.submit();" class="btn btn-ocean" type="submit">{% trans 'Activate account' %}</button>
+        </form>
+    {% endif %}
 {% endblock %}

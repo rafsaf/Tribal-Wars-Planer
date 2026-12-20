@@ -22,15 +22,18 @@ CLASS_CHANGES = {
         ('class="btn btn-primary"', 'class="btn btn-ocean"'),
     ],
     "two_factor/_base_focus.html": [
-        ('class="container"', 'class="container py-4"'),
+        ('class="container"', 'class="container auth-page"'),
         ('class="row"', 'class="row justify-content-center"'),
-        ('class="col-md-5 offset-md-3"', 'class="col-md-8 col-lg-6 col-xl-5"'),
+        (
+            'class="col-md-5 offset-md-3"',
+            'class="col-md-8 col-lg-6 col-xl-5 auth-card"',
+        ),
     ],
 }
 
 NEXT_BUTTON = b'<button type="submit" class="btn btn-ocean">'
 BACK_BUTTON = b'class="btn btn-secondary me-2"'
-CENTERED_COLUMN = b'<div class="col-md-8 col-lg-6 col-xl-5">'
+CENTERED_COLUMN = b'<div class="col-md-8 col-lg-6 col-xl-5 auth-card">'
 
 
 class TemplateOverrides(MiniSetup):

@@ -1,15 +1,11 @@
-{% extends "base/base.html" %}
+{% extends "two_factor/_base_focus.html" %}
 {% load i18n %}
 
 {% block content %}
-    <div class="container-md py-5" style="min-height: 70vh; max-width:900px !important; font-size:larger;">
-        <div style="margin-left:-15px;margin-right:-15px;">
-            <h2>{% trans 'Congratulations, you have successfully registered!' %}</h2>
-            <br>
-            {% trans 'Please check you email, you should get activation url in a second. The link is valid for 24h.' %}
-            <br>
-            <br>
-            {% trans "Didn't get the email? Check your spam folder or" %} <a href="{% url 'activation_resend' %}">{% trans 'resend activation email' %}</a>.
-        </div>
+    <div class="auth-icon"><i class="bi bi-envelope-check"></i></div>
+    <h1>{% trans 'Congratulations, you have successfully registered!' %}</h1>
+    <p class="auth-lead">{% trans 'Please check you email, you should get activation url in a second. The link is valid for 24h.' %}</p>
+    <div class="auth-footer">
+        <p>{% trans "Didn't get the email? Check your spam folder or" %} <a href="{% url 'activation_resend' %}">{% trans 'resend activation email' %}</a>.</p>
     </div>
 {% endblock %}

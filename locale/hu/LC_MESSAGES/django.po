@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-20 20:17+0100\n"
+"POT-Creation-Date: 2026-12-20 21:02+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -852,6 +852,8 @@ msgstr "Fiók"
 
 #: base/templates/base/base.html:113
 #: base/templates/base/new_outline/new_outline_create.html:60
+#: templates/registration/password_change_done.html:8
+#: templates/registration/password_change_form.html:13
 msgid "My account"
 msgstr "Fiókom"
 
@@ -871,11 +873,21 @@ msgstr "Kijelentkezés"
 
 #: base/templates/base/base.html:124 base/templates/base/base.html:227
 #: base/templates/base/base.html:238
+#: templates/django_registration/activation_complete.html:13
+#: templates/django_registration/activation_resend_done.html:9
+#: templates/django_registration/activation_resend_form.html:12
+#: templates/django_registration/registration_form.html:17
+#: templates/registration/password_reset_complete.html:8
+#: templates/registration/password_reset_confirm.html:20
+#: templates/registration/password_reset_done.html:9
+#: templates/registration/password_reset_form.html:13
 msgid "Sign in"
 msgstr "Bejelentkezés"
 
 #: base/templates/base/base.html:125 base/templates/base/base.html:230
-#: base/templates/base/base.html:242 templates/two_factor/_wizard_forms.html:12
+#: base/templates/base/base.html:242
+#: templates/django_registration/registration_form.html:10
+#: templates/two_factor/core/login.html:8
 msgid "Sign up"
 msgstr "Regisztráció"
 
@@ -886,7 +898,9 @@ msgstr "Nyelv"
 #: base/templates/base/base.html:191
 #, python-format
 msgid "New privacy policy and terms of service apply from %(date)s."
-msgstr "%(date)s napjától új adatvédelmi szabályzat és felhasználási feltételek érvényesek."
+msgstr ""
+"%(date)s napjától új adatvédelmi szabályzat és felhasználási feltételek "
+"érvényesek."
 
 #: base/templates/base/base.html:192
 msgid "Read it here"
@@ -901,7 +915,7 @@ msgid "Account settings"
 msgstr "Fiókbeállítások"
 
 #: base/templates/base/base.html:219
-#: templates/django_registration/registration_disallowed.html:7
+#: templates/django_registration/registration_disallowed.html:6
 msgid "This is test environment, registration is not allowed. Go to"
 msgstr "Ez egy tesztkörnyezet, a regisztráció nem engedélyezett. Menj a"
 
@@ -910,7 +924,7 @@ msgid "Create simple and fast outlines"
 msgstr "Készítsen egyszerű és gyors terveket"
 
 #: base/templates/base/base.html:230 base/templates/base/base.html:240
-#: templates/two_factor/_wizard_forms.html:12
+#: templates/two_factor/core/login.html:8
 msgid "Don't have an account? "
 msgstr "Nincs fiókod? "
 
@@ -1227,7 +1241,7 @@ msgstr "Ez a művelet nem vonható vissza!"
 #: base/templates/base/new_outline/new_outline_initial_period2.html:415
 #: base/templates/base/new_outline/new_outline_initial_period2.html:441
 #: base/templates/base/user/add_world.html:25
-#: base/templates/base/user/restore.html:21
+#: base/templates/base/user/restore.html:19
 #: shipments/templates/my_shipments.html:78
 msgid "Processing..."
 msgstr "Feldolgozás..."
@@ -2722,13 +2736,13 @@ msgstr ""
 
 #: base/templates/base/user/profile_settings.html:28
 #: base/templates/base/user/profile_settings.html:52
-#: base/templates/base/user/restore.html:13
+#: base/templates/base/user/restore.html:11
 msgid "Username"
 msgstr "Felhasználónév"
 
 #: base/templates/base/user/profile_settings.html:29
 #: base/templates/base/user/profile_settings.html:57
-#: base/templates/base/user/restore.html:14
+#: base/templates/base/user/restore.html:13
 msgid "Email address"
 msgstr "E-mail cím"
 
@@ -2777,16 +2791,16 @@ msgid "Contact with admin to change your email address. "
 msgstr ""
 "Lépjen kapcsolatba az adminisztrátorral az e-mail cím megváltoztatásához. "
 
-#: base/templates/base/user/restore.html:4
-#: base/templates/base/user/restore.html:12
+#: base/templates/base/user/restore.html:6
+#: base/templates/base/user/restore.html:9
 msgid "Account recovery"
 msgstr ""
 
-#: base/templates/base/user/restore.html:9
+#: base/templates/base/user/restore.html:7
 msgid "Link already expired"
 msgstr ""
 
-#: base/templates/base/user/restore.html:22
+#: base/templates/base/user/restore.html:20
 msgid "Recover my account"
 msgstr ""
 
@@ -3014,17 +3028,17 @@ msgstr ""
 "Hoppá, szerverhiba történt. Kérjük, próbálja újra egy pillanat múlva, és ha "
 "ez nem segít, lépjen kapcsolatba az adminisztrációval."
 
-#: templates/django_registration/activation_complete.html:7
+#: templates/django_registration/activation_complete.html:6
 msgid "Congratulations, account was activated, you can log in!"
 msgstr "Gratulálunk, a fiók aktiválva lett, bejelentkezhet!"
 
-#: templates/django_registration/activation_complete.html:10
+#: templates/django_registration/activation_complete.html:8
 msgid ""
 "You can optionally enable two factor authentication in tab 'My account'."
 msgstr ""
 "Opcionálisan engedélyezheti a kétfaktoros hitelesítést a 'Fiókom' lapon."
 
-#: templates/django_registration/activation_complete.html:11
+#: templates/django_registration/activation_complete.html:9
 msgid ""
 "You can change the language version and log in and out by expanding <b>Menu</"
 "b> in the navigation bar."
@@ -3032,7 +3046,7 @@ msgstr ""
 "A nyelvi verziót a navigációs sáv <b>Menü</b> kibontásával módosíthatja, "
 "valamint be- és kijelentkezhet."
 
-#: templates/django_registration/activation_complete.html:12
+#: templates/django_registration/activation_complete.html:10
 msgid ""
 "To create a first outline, go to the tab <span class=\"md-error\">Create new "
 "outline</span>."
@@ -3040,7 +3054,7 @@ msgstr ""
 "Az első terv létrehozásához lépjen az <span class=\"md-error\">Új terv "
 "létrehozása</span> lapra."
 
-#: templates/django_registration/activation_complete.html:13
+#: templates/django_registration/activation_complete.html:11
 msgid ""
 "Don't forget to join <b><a class='plausible-event-name=TWP+Auth+Click "
 "plausible-event-action=open plausible-event-target=discord' target='_blank' "
@@ -3053,11 +3067,11 @@ msgstr ""
 "g5pcsCteCT'>Discord</a></b>-hoz, ott minden segítséget megtalál, és "
 "javaslatokat és hibákat tehet."
 
-#: templates/django_registration/activation_complete.html:14
+#: templates/django_registration/activation_complete.html:15
 msgid "You should start by reading:"
 msgstr "Kezdje az olvasással:"
 
-#: templates/django_registration/activation_complete.html:15
+#: templates/django_registration/activation_complete.html:16
 msgid "The test world that is first steps with Planer"
 msgstr "A teszt világ, amely az első lépések a Tervezővel"
 
@@ -3114,25 +3128,43 @@ msgstr ""
 "lejárt, vagy a felhasználónév nem felel meg egyetlen felhasználói fióknak "
 "sem."
 
-#: templates/django_registration/activation_form.html:12
+#: templates/django_registration/activation_form.html:11
 msgid "Code: "
 msgstr "Kód: "
 
-#: templates/django_registration/activation_form.html:16
+#: templates/django_registration/activation_form.html:17
+#: templates/django_registration/activation_resend_form.html:5
+#: templates/django_registration/registration_form.html:18
+#: templates/registration/password_reset_done.html:9
+#: templates/registration/password_reset_form.html:13
+#: templates/two_factor/core/login.html:9
+msgid "Resend activation email"
+msgstr "Aktiváló e-mail újraküldése"
+
+#: templates/django_registration/activation_form.html:17
+#: templates/django_registration/activation_resend_done.html:9
+#: templates/django_registration/activation_resend_form.html:12
+#: templates/django_registration/registration_form.html:18
+#: templates/registration/password_reset_confirm.html:15
+#: templates/registration/password_reset_form.html:6
+#: templates/two_factor/core/login.html:9
+msgid "Password recovery"
+msgstr "Jelszó-helyreállítás"
+
+#: templates/django_registration/activation_form.html:20
+#: templates/django_registration/activation_form.html:28
 msgid "Activate account"
 msgstr "Fiók aktiválása"
 
 #: templates/django_registration/activation_form.html:21
-#: templates/django_registration/activation_resend_form.html:7
-#: templates/django_registration/registration_form.html:19
-msgid "Resend activation email"
-msgstr "Aktiváló e-mail újraküldése"
+msgid "Click the button below to activate your account."
+msgstr "Kattints az alábbi gombra a fiókod aktiválásához."
 
-#: templates/django_registration/activation_resend_done.html:7
+#: templates/django_registration/activation_resend_done.html:6
 msgid "Activation email sent."
 msgstr "Az aktiváló e-mail elküldve."
 
-#: templates/django_registration/activation_resend_done.html:8
+#: templates/django_registration/activation_resend_done.html:7
 msgid ""
 "If a not activated account exists with the email you entered, you should "
 "receive a new activation link shortly. The link is valid for 24h. Please "
@@ -3143,13 +3175,7 @@ msgstr ""
 "linket kap. A link 24 óráig érvényes. Kérjük, ellenőrizze a spam mappát is. "
 "Ha fiókja már aktív, használja helyette a jelszó-helyreállítást."
 
-#: templates/django_registration/activation_resend_done.html:9
-#: templates/django_registration/registration_form.html:18
-#: templates/two_factor/_wizard_forms.html:13
-msgid "Password recovery"
-msgstr "Jelszó-helyreállítás"
-
-#: templates/django_registration/activation_resend_form.html:8
+#: templates/django_registration/activation_resend_form.html:6
 msgid ""
 "Enter the email address you registered with. If your account is not "
 "activated yet, we will send you a new activation link."
@@ -3157,15 +3183,15 @@ msgstr ""
 "Adja meg a regisztrációkor használt e-mail-címet. Ha fiókja még nincs "
 "aktiválva, új aktiváló linket küldünk."
 
-#: templates/django_registration/activation_resend_form.html:11
+#: templates/django_registration/activation_resend_form.html:9
 msgid "Send activation email"
 msgstr "Aktiváló e-mail küldése"
 
-#: templates/django_registration/registration_complete.html:7
+#: templates/django_registration/registration_complete.html:6
 msgid "Congratulations, you have successfully registered!"
 msgstr "Gratulálunk, sikeresen regisztrált!"
 
-#: templates/django_registration/registration_complete.html:9
+#: templates/django_registration/registration_complete.html:7
 msgid ""
 "Please check you email, you should get activation url in a second. The link "
 "is valid for 24h."
@@ -3173,15 +3199,15 @@ msgstr ""
 "Kérjük, ellenőrizze az e-mailjét, egy másodpercen belül meg kell kapnia az "
 "aktiválási URL-t. A link 24 órán át érvényes."
 
-#: templates/django_registration/registration_complete.html:12
+#: templates/django_registration/registration_complete.html:9
 msgid "Didn't get the email? Check your spam folder or"
 msgstr "Nem kapta meg az e-mailt? Ellenőrizze a spam mappát, vagy"
 
-#: templates/django_registration/registration_complete.html:12
+#: templates/django_registration/registration_complete.html:9
 msgid "resend activation email"
 msgstr "kérje az aktiváló e-mail újraküldését"
 
-#: templates/django_registration/registration_disallowed.html:9
+#: templates/django_registration/registration_disallowed.html:7
 msgid ""
 "Please investigate full domain url, the only environment with registration "
 "allowed is production under"
@@ -3195,11 +3221,15 @@ msgstr ""
 "Csatlakozzon most ingyen, és hozzon létre professzionális klánháborús "
 "terveket."
 
-#: templates/django_registration/registration_form.html:13
+#: templates/django_registration/registration_form.html:11
+msgid "Create a free account and start planning your outlines."
+msgstr "Hozz létre egy ingyenes fiókot, és kezdj el terveket készíteni."
+
+#: templates/django_registration/registration_form.html:14
 msgid "Create an account"
 msgstr "Fiók létrehozása"
 
-#: templates/django_registration/registration_form.html:16
+#: templates/django_registration/registration_form.html:17
 msgid "Already registered?"
 msgstr "Már regisztrált?"
 
@@ -3341,35 +3371,61 @@ msgstr ""
 "Ha kérdése van, felveheti velünk a kapcsolatot a következő címen: "
 "rafal.safin@rafsaf.pl"
 
-#: templates/registration/password_change_done.html:7
+#: templates/registration/password_change_done.html:6
 #: templates/registration/password_reset_complete.html:6
 msgid "You have successfully changed your password."
 msgstr "Sikeresen megváltoztatta a jelszavát."
 
-#: templates/registration/password_change_done.html:8
-#: templates/registration/password_reset_complete.html:7
-#: templates/registration/password_reset_confirm.html:26
-#: templates/registration/password_reset_done.html:9
+#: templates/registration/password_change_done.html:7
+msgid "Your password was changed."
+msgstr "Megváltozott a jelszava."
+
+#: templates/registration/password_change_done.html:10
 msgid "Back to home page"
 msgstr "Vissza a kezdőlapra"
 
-#: templates/registration/password_change_form.html:16
+#: templates/registration/password_change_form.html:6
+#: templates/registration/password_change_form.html:10
 msgid "Change password"
 msgstr "Jelszó megváltoztatása"
 
-#: templates/registration/password_reset_confirm.html:18
+#: templates/registration/password_change_form.html:7
+msgid ""
+"Please enter your old password, for security’s sake, and then enter your new "
+"password twice so we can verify you typed it in correctly."
+msgstr "Kérjük a biztoság kedvéért adja meg a jelenlegi jelszavát, majd az újat, kétszer, hogy biztosak lehessünk abban, hogy megfelelően gépelte be."
+
+#: templates/registration/password_reset_complete.html:7
+msgid "Your password has been set.  You may go ahead and log in now."
+msgstr "Jelszava beállításra került.  Most már bejelentkezhet."
+
+#: templates/registration/password_reset_confirm.html:7
+#: templates/registration/password_reset_confirm.html:11
 msgid "Set password"
 msgstr "Jelszó beállítása"
 
-#: templates/registration/password_reset_confirm.html:25
-msgid "Sorry, Resource Not Found."
-msgstr "Sajnáljuk, az erőforrás nem található."
+#: templates/registration/password_reset_confirm.html:8
+msgid ""
+"Please enter your new password twice so we can verify you typed it in "
+"correctly."
+msgstr "Írja be az új jelszavát kétszer, hogy megbizonyosodhassunk annak helyességéről."
 
-#: templates/registration/password_reset_done.html:7
+#: templates/registration/password_reset_confirm.html:16
+msgid ""
+"The password reset link was invalid, possibly because it has already been "
+"used.  Please request a new password reset."
+msgstr "A jelszóbeállító link érvénytelen. Ennek egyik oka az lehet, hogy már felhasználták.  Kérem indítson új jelszóbeállítást."
+
+#: templates/registration/password_reset_confirm.html:17
+#: templates/registration/password_reset_form.html:10
+msgid "Reset password"
+msgstr "Jelszó visszaállítása"
+
+#: templates/registration/password_reset_done.html:6
 msgid "Password reset sent."
 msgstr "Jelszó-visszaállítás elküldve."
 
-#: templates/registration/password_reset_done.html:8
+#: templates/registration/password_reset_done.html:7
 msgid ""
 "We’ve emailed you instructions for setting your password. If an account "
 "exists with the email you entered, You should receive them shortly. If you "
@@ -3400,9 +3456,11 @@ msgstr ""
 "jelszavát, kérjük, látogasson el a plemiona-planer.pl oldalra, és kérjen "
 "újabb visszaállítást."
 
-#: templates/registration/password_reset_form.html:17
-msgid "Reset password"
-msgstr "Jelszó visszaállítása"
+#: templates/registration/password_reset_form.html:7
+msgid ""
+"Forgotten your password? Enter your email address below, and we’ll email "
+"instructions for setting a new one."
+msgstr "Elfelejtette jelszavát? Adja meg az e-mail-címet, amellyel regisztrált oldalunkon, és e-mailben elküldjük a leírását, hogy hogyan tud újat beállítani."
 
 #: templates/registration/password_reset_subject.txt:2
 msgid ""
@@ -3843,6 +3901,9 @@ msgstr "FAKE küldése"
 #: utils/send_text.py:20
 msgid "Send RUIN"
 msgstr "ROMBOLÁS küldése"
+
+#~ msgid "Sorry, Resource Not Found."
+#~ msgstr "Sajnáljuk, az erőforrás nem található."
 
 #~ msgid "MAX number of catapults in one ruin attack:"
 #~ msgstr "MAX katapultok száma egy romboló támadásban:"
