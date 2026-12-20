@@ -1,0 +1,12 @@
+{% extends "two_factor/core/login.html" %}
+{% load i18n %}
+
+{% block 'backup_tokens' %}
+  {{ block.super }}
+  {% if wizard.steps.current == 'auth' %}
+    <div class="auth-footer">
+      <p>{% trans "Don't have an account? " %}<a href="{% url 'django_registration_register' %}">{% trans 'Sign up' %}</a></p>
+      <p><a href="{% url 'password_reset' %}">{% trans 'Password recovery' %}</a> · <a href="{% url 'activation_resend' %}">{% trans 'Resend activation email' %}</a></p>
+    </div>
+  {% endif %}
+{% endblock %}

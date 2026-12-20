@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Tribal-Wars-Planer\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-20 20:17+0100\n"
+"POT-Creation-Date: 2026-12-20 21:02+0100\n"
 "PO-Revision-Date: 2025-09-27 11:36+0200\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: Czech\n"
@@ -840,6 +840,8 @@ msgstr "Účet"
 
 #: base/templates/base/base.html:113
 #: base/templates/base/new_outline/new_outline_create.html:60
+#: templates/registration/password_change_done.html:8
+#: templates/registration/password_change_form.html:13
 msgid "My account"
 msgstr "Můj účet"
 
@@ -859,11 +861,21 @@ msgstr "Odhlásit se"
 
 #: base/templates/base/base.html:124 base/templates/base/base.html:227
 #: base/templates/base/base.html:238
+#: templates/django_registration/activation_complete.html:13
+#: templates/django_registration/activation_resend_done.html:9
+#: templates/django_registration/activation_resend_form.html:12
+#: templates/django_registration/registration_form.html:17
+#: templates/registration/password_reset_complete.html:8
+#: templates/registration/password_reset_confirm.html:20
+#: templates/registration/password_reset_done.html:9
+#: templates/registration/password_reset_form.html:13
 msgid "Sign in"
 msgstr "Přihlásit se"
 
 #: base/templates/base/base.html:125 base/templates/base/base.html:230
-#: base/templates/base/base.html:242 templates/two_factor/_wizard_forms.html:12
+#: base/templates/base/base.html:242
+#: templates/django_registration/registration_form.html:10
+#: templates/two_factor/core/login.html:8
 msgid "Sign up"
 msgstr "Zaregistrovat se"
 
@@ -874,7 +886,8 @@ msgstr "Jazyk"
 #: base/templates/base/base.html:191
 #, python-format
 msgid "New privacy policy and terms of service apply from %(date)s."
-msgstr "Od %(date)s platí nové zásady ochrany osobních údajů a podmínky použití."
+msgstr ""
+"Od %(date)s platí nové zásady ochrany osobních údajů a podmínky použití."
 
 #: base/templates/base/base.html:192
 msgid "Read it here"
@@ -889,7 +902,7 @@ msgid "Account settings"
 msgstr "Nastavení účtu"
 
 #: base/templates/base/base.html:219
-#: templates/django_registration/registration_disallowed.html:7
+#: templates/django_registration/registration_disallowed.html:6
 msgid "This is test environment, registration is not allowed. Go to"
 msgstr "Toto je testovací prostředí, registrace není povolena. Přejděte na"
 
@@ -898,7 +911,7 @@ msgid "Create simple and fast outlines"
 msgstr "Vytvářejte jednoduché a rychlé přehledy"
 
 #: base/templates/base/base.html:230 base/templates/base/base.html:240
-#: templates/two_factor/_wizard_forms.html:12
+#: templates/two_factor/core/login.html:8
 msgid "Don't have an account? "
 msgstr "Nemáte účet? "
 
@@ -1212,7 +1225,7 @@ msgstr "Tuto operaci nelze vrátit zpět!"
 #: base/templates/base/new_outline/new_outline_initial_period2.html:415
 #: base/templates/base/new_outline/new_outline_initial_period2.html:441
 #: base/templates/base/user/add_world.html:25
-#: base/templates/base/user/restore.html:21
+#: base/templates/base/user/restore.html:19
 #: shipments/templates/my_shipments.html:78
 msgid "Processing..."
 msgstr "Zpracovávání..."
@@ -2702,13 +2715,13 @@ msgstr ""
 
 #: base/templates/base/user/profile_settings.html:28
 #: base/templates/base/user/profile_settings.html:52
-#: base/templates/base/user/restore.html:13
+#: base/templates/base/user/restore.html:11
 msgid "Username"
 msgstr "Uživatelské jméno"
 
 #: base/templates/base/user/profile_settings.html:29
 #: base/templates/base/user/profile_settings.html:57
-#: base/templates/base/user/restore.html:14
+#: base/templates/base/user/restore.html:13
 msgid "Email address"
 msgstr "E-mailová adresa"
 
@@ -2756,16 +2769,16 @@ msgstr "Platnost prémiového účtu"
 msgid "Contact with admin to change your email address. "
 msgstr "Kontaktujte administrátora pro změnu vaší e-mailové adresy. "
 
-#: base/templates/base/user/restore.html:4
-#: base/templates/base/user/restore.html:12
+#: base/templates/base/user/restore.html:6
+#: base/templates/base/user/restore.html:9
 msgid "Account recovery"
 msgstr ""
 
-#: base/templates/base/user/restore.html:9
+#: base/templates/base/user/restore.html:7
 msgid "Link already expired"
 msgstr ""
 
-#: base/templates/base/user/restore.html:22
+#: base/templates/base/user/restore.html:20
 msgid "Recover my account"
 msgstr ""
 
@@ -2989,16 +3002,16 @@ msgstr ""
 "Jejda, došlo k chybě serveru. Zkuste to prosím za chvíli znovu, a pokud to "
 "nepomůže, kontaktujte administraci."
 
-#: templates/django_registration/activation_complete.html:7
+#: templates/django_registration/activation_complete.html:6
 msgid "Congratulations, account was activated, you can log in!"
 msgstr "Gratulujeme, účet byl aktivován, můžete se přihlásit!"
 
-#: templates/django_registration/activation_complete.html:10
+#: templates/django_registration/activation_complete.html:8
 msgid ""
 "You can optionally enable two factor authentication in tab 'My account'."
 msgstr "Volitelně můžete povolit dvoufaktorové ověření na kartě 'Můj účet'."
 
-#: templates/django_registration/activation_complete.html:11
+#: templates/django_registration/activation_complete.html:9
 msgid ""
 "You can change the language version and log in and out by expanding <b>Menu</"
 "b> in the navigation bar."
@@ -3006,7 +3019,7 @@ msgstr ""
 "Jazykovou verzi a přihlášení a odhlášení můžete změnit rozbalením <b>Menu</"
 "b> v navigační liště."
 
-#: templates/django_registration/activation_complete.html:12
+#: templates/django_registration/activation_complete.html:10
 msgid ""
 "To create a first outline, go to the tab <span class=\"md-error\">Create new "
 "outline</span>."
@@ -3014,7 +3027,7 @@ msgstr ""
 "Chcete-li vytvořit první přehled, přejděte na kartu <span class=\"md-"
 "error\">Vytvořit nový přehled</span>."
 
-#: templates/django_registration/activation_complete.html:13
+#: templates/django_registration/activation_complete.html:11
 msgid ""
 "Don't forget to join <b><a class='plausible-event-name=TWP+Auth+Click "
 "plausible-event-action=open plausible-event-target=discord' target='_blank' "
@@ -3026,11 +3039,11 @@ msgstr ""
 "href='https://discord.gg/g5pcsCteCT'>Discord</a></b>, tam najdete veškerou "
 "pomoc a můžete podávat návrhy a hlásit chyby."
 
-#: templates/django_registration/activation_complete.html:14
+#: templates/django_registration/activation_complete.html:15
 msgid "You should start by reading:"
 msgstr "Měli byste začít čtením:"
 
-#: templates/django_registration/activation_complete.html:15
+#: templates/django_registration/activation_complete.html:16
 msgid "The test world that is first steps with Planer"
 msgstr "Testovací svět, který je prvními kroky s Plánovačem"
 
@@ -3085,25 +3098,43 @@ msgstr ""
 "Aktivace se nezdařila! Vypadá to, že váš účet je již aktivován, odkaz již "
 "vypršel nebo uživatelské jméno neodpovídá žádnému uživatelskému účtu."
 
-#: templates/django_registration/activation_form.html:12
+#: templates/django_registration/activation_form.html:11
 msgid "Code: "
 msgstr "Kód: "
 
-#: templates/django_registration/activation_form.html:16
+#: templates/django_registration/activation_form.html:17
+#: templates/django_registration/activation_resend_form.html:5
+#: templates/django_registration/registration_form.html:18
+#: templates/registration/password_reset_done.html:9
+#: templates/registration/password_reset_form.html:13
+#: templates/two_factor/core/login.html:9
+msgid "Resend activation email"
+msgstr "Znovu odeslat aktivační e-mail"
+
+#: templates/django_registration/activation_form.html:17
+#: templates/django_registration/activation_resend_done.html:9
+#: templates/django_registration/activation_resend_form.html:12
+#: templates/django_registration/registration_form.html:18
+#: templates/registration/password_reset_confirm.html:15
+#: templates/registration/password_reset_form.html:6
+#: templates/two_factor/core/login.html:9
+msgid "Password recovery"
+msgstr "Obnova hesla"
+
+#: templates/django_registration/activation_form.html:20
+#: templates/django_registration/activation_form.html:28
 msgid "Activate account"
 msgstr "Aktivovat účet"
 
 #: templates/django_registration/activation_form.html:21
-#: templates/django_registration/activation_resend_form.html:7
-#: templates/django_registration/registration_form.html:19
-msgid "Resend activation email"
-msgstr "Znovu odeslat aktivační e-mail"
+msgid "Click the button below to activate your account."
+msgstr "Klikněte na tlačítko níže pro aktivaci účtu."
 
-#: templates/django_registration/activation_resend_done.html:7
+#: templates/django_registration/activation_resend_done.html:6
 msgid "Activation email sent."
 msgstr "Aktivační e-mail byl odeslán."
 
-#: templates/django_registration/activation_resend_done.html:8
+#: templates/django_registration/activation_resend_done.html:7
 msgid ""
 "If a not activated account exists with the email you entered, you should "
 "receive a new activation link shortly. The link is valid for 24h. Please "
@@ -3114,13 +3145,7 @@ msgstr ""
 "aktivační odkaz. Odkaz je platný 24 hodin. Zkontrolujte také složku se "
 "spamem. Pokud je váš účet již aktivní, použijte obnovu hesla."
 
-#: templates/django_registration/activation_resend_done.html:9
-#: templates/django_registration/registration_form.html:18
-#: templates/two_factor/_wizard_forms.html:13
-msgid "Password recovery"
-msgstr "Obnova hesla"
-
-#: templates/django_registration/activation_resend_form.html:8
+#: templates/django_registration/activation_resend_form.html:6
 msgid ""
 "Enter the email address you registered with. If your account is not "
 "activated yet, we will send you a new activation link."
@@ -3128,15 +3153,15 @@ msgstr ""
 "Zadejte e-mailovou adresu, kterou jste použili při registraci. Pokud váš "
 "účet ještě není aktivován, pošleme vám nový aktivační odkaz."
 
-#: templates/django_registration/activation_resend_form.html:11
+#: templates/django_registration/activation_resend_form.html:9
 msgid "Send activation email"
 msgstr "Odeslat aktivační e-mail"
 
-#: templates/django_registration/registration_complete.html:7
+#: templates/django_registration/registration_complete.html:6
 msgid "Congratulations, you have successfully registered!"
 msgstr "Gratulujeme, úspěšně jste se zaregistrovali!"
 
-#: templates/django_registration/registration_complete.html:9
+#: templates/django_registration/registration_complete.html:7
 msgid ""
 "Please check you email, you should get activation url in a second. The link "
 "is valid for 24h."
@@ -3144,15 +3169,15 @@ msgstr ""
 "Zkontrolujte prosím svůj e-mail, za chvíli byste měli obdržet aktivační URL. "
 "Odkaz je platný 24 hodin."
 
-#: templates/django_registration/registration_complete.html:12
+#: templates/django_registration/registration_complete.html:9
 msgid "Didn't get the email? Check your spam folder or"
 msgstr "Nepřišel vám e-mail? Zkontrolujte složku se spamem nebo"
 
-#: templates/django_registration/registration_complete.html:12
+#: templates/django_registration/registration_complete.html:9
 msgid "resend activation email"
 msgstr "si nechte znovu poslat aktivační e-mail"
 
-#: templates/django_registration/registration_disallowed.html:9
+#: templates/django_registration/registration_disallowed.html:7
 msgid ""
 "Please investigate full domain url, the only environment with registration "
 "allowed is production under"
@@ -3165,11 +3190,15 @@ msgid "Join now for free and create tribal wars proffesional outlines."
 msgstr ""
 "Připojte se nyní zdarma a vytvářejte profesionální přehledy pro Divoké kmeny."
 
-#: templates/django_registration/registration_form.html:13
+#: templates/django_registration/registration_form.html:11
+msgid "Create a free account and start planning your outlines."
+msgstr "Vytvořte si bezplatný účet a začněte vytvářet své přehledy."
+
+#: templates/django_registration/registration_form.html:14
 msgid "Create an account"
 msgstr "Vytvořit účet"
 
-#: templates/django_registration/registration_form.html:16
+#: templates/django_registration/registration_form.html:17
 msgid "Already registered?"
 msgstr "Už jste zaregistrováni?"
 
@@ -3303,35 +3332,61 @@ msgstr ""
 "Pokud máte nějaké dotazy, můžete nás kontaktovat na adrese: "
 "rafal.safin@rafsaf.pl"
 
-#: templates/registration/password_change_done.html:7
+#: templates/registration/password_change_done.html:6
 #: templates/registration/password_reset_complete.html:6
 msgid "You have successfully changed your password."
 msgstr "Úspěšně jste změnili své heslo."
 
-#: templates/registration/password_change_done.html:8
-#: templates/registration/password_reset_complete.html:7
-#: templates/registration/password_reset_confirm.html:26
-#: templates/registration/password_reset_done.html:9
+#: templates/registration/password_change_done.html:7
+msgid "Your password was changed."
+msgstr "Vaše heslo bylo změněno."
+
+#: templates/registration/password_change_done.html:10
 msgid "Back to home page"
 msgstr "Zpět na domovskou stránku"
 
-#: templates/registration/password_change_form.html:16
+#: templates/registration/password_change_form.html:6
+#: templates/registration/password_change_form.html:10
 msgid "Change password"
 msgstr "Změnit heslo"
 
-#: templates/registration/password_reset_confirm.html:18
+#: templates/registration/password_change_form.html:7
+msgid ""
+"Please enter your old password, for security’s sake, and then enter your new "
+"password twice so we can verify you typed it in correctly."
+msgstr "Zadejte svoje současné heslo a poté dvakrát heslo nové. Omezíme tak možnost překlepu."
+
+#: templates/registration/password_reset_complete.html:7
+msgid "Your password has been set.  You may go ahead and log in now."
+msgstr "Vaše heslo bylo nastaveno. Nyní se můžete přihlásit."
+
+#: templates/registration/password_reset_confirm.html:7
+#: templates/registration/password_reset_confirm.html:11
 msgid "Set password"
 msgstr "Nastavit heslo"
 
-#: templates/registration/password_reset_confirm.html:25
-msgid "Sorry, Resource Not Found."
-msgstr "Litujeme, zdroj nebyl nalezen."
+#: templates/registration/password_reset_confirm.html:8
+msgid ""
+"Please enter your new password twice so we can verify you typed it in "
+"correctly."
+msgstr "Zadejte dvakrát nové heslo. Tak ověříme, že bylo zadáno správně."
 
-#: templates/registration/password_reset_done.html:7
+#: templates/registration/password_reset_confirm.html:16
+msgid ""
+"The password reset link was invalid, possibly because it has already been "
+"used.  Please request a new password reset."
+msgstr "Odkaz pro obnovení hesla byl neplatný, možná již byl použit. Požádejte o obnovení hesla znovu."
+
+#: templates/registration/password_reset_confirm.html:17
+#: templates/registration/password_reset_form.html:10
+msgid "Reset password"
+msgstr "Resetovat heslo"
+
+#: templates/registration/password_reset_done.html:6
 msgid "Password reset sent."
 msgstr "Odesláno resetování hesla."
 
-#: templates/registration/password_reset_done.html:8
+#: templates/registration/password_reset_done.html:7
 msgid ""
 "We’ve emailed you instructions for setting your password. If an account "
 "exists with the email you entered, You should receive them shortly. If you "
@@ -3361,9 +3416,11 @@ msgstr ""
 "Tento odkaz lze použít pouze jednou. Pokud potřebujete heslo resetovat "
 "znovu, navštivte prosím plemiona-planer.pl a požádejte o další reset."
 
-#: templates/registration/password_reset_form.html:17
-msgid "Reset password"
-msgstr "Resetovat heslo"
+#: templates/registration/password_reset_form.html:7
+msgid ""
+"Forgotten your password? Enter your email address below, and we’ll email "
+"instructions for setting a new one."
+msgstr "Zapomněli jste heslo? Zadejte níže e-mailovou adresu a systém vám odešle postup k nastavení nového."
 
 #: templates/registration/password_reset_subject.txt:2
 msgid ""
@@ -3800,6 +3857,9 @@ msgstr "Poslat FALEŠNÝ"
 #: utils/send_text.py:20
 msgid "Send RUIN"
 msgstr "Poslat ZŘÍCENINU"
+
+#~ msgid "Sorry, Resource Not Found."
+#~ msgstr "Litujeme, zdroj nebyl nalezen."
 
 #~ msgid "MAX number of catapults in one ruin attack:"
 #~ msgstr "MAX počet katapultů v jednom útoku na ruiny:"

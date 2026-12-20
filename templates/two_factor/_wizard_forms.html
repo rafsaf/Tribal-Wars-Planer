@@ -8,9 +8,5 @@
   <table class="mb-3">
     {{ wizard.management_form }}
     {{ wizard.form|crispy }}
-    {% if path_without_lang|slice:'0:15' == '/account/login/' %}
-      <p>{% trans "Don't have an account? "  %}<a href="{% url 'django_registration_register' %}">{% trans 'Sign up' %}</a>.</p>
-      <p><a href="{% url 'password_reset' %}">{% trans 'Password recovery' %}</a></p>
-    {% endif %}
   </table>
 {% endwith %}

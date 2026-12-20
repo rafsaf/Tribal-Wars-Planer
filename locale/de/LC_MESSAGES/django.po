@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-20 20:17+0100\n"
+"POT-Creation-Date: 2026-12-20 21:02+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -847,6 +847,8 @@ msgstr "Konto"
 
 #: base/templates/base/base.html:113
 #: base/templates/base/new_outline/new_outline_create.html:60
+#: templates/registration/password_change_done.html:8
+#: templates/registration/password_change_form.html:13
 msgid "My account"
 msgstr "Mein Konto"
 
@@ -866,11 +868,21 @@ msgstr "Abmelden"
 
 #: base/templates/base/base.html:124 base/templates/base/base.html:227
 #: base/templates/base/base.html:238
+#: templates/django_registration/activation_complete.html:13
+#: templates/django_registration/activation_resend_done.html:9
+#: templates/django_registration/activation_resend_form.html:12
+#: templates/django_registration/registration_form.html:17
+#: templates/registration/password_reset_complete.html:8
+#: templates/registration/password_reset_confirm.html:20
+#: templates/registration/password_reset_done.html:9
+#: templates/registration/password_reset_form.html:13
 msgid "Sign in"
 msgstr "Anmelden"
 
 #: base/templates/base/base.html:125 base/templates/base/base.html:230
-#: base/templates/base/base.html:242 templates/two_factor/_wizard_forms.html:12
+#: base/templates/base/base.html:242
+#: templates/django_registration/registration_form.html:10
+#: templates/two_factor/core/login.html:8
 msgid "Sign up"
 msgstr "Registrieren"
 
@@ -881,7 +893,9 @@ msgstr "Sprache"
 #: base/templates/base/base.html:191
 #, python-format
 msgid "New privacy policy and terms of service apply from %(date)s."
-msgstr "Ab dem %(date)s gelten eine neue Datenschutzerklärung und neue Nutzungsbedingungen."
+msgstr ""
+"Ab dem %(date)s gelten eine neue Datenschutzerklärung und neue "
+"Nutzungsbedingungen."
 
 #: base/templates/base/base.html:192
 msgid "Read it here"
@@ -896,7 +910,7 @@ msgid "Account settings"
 msgstr "Kontoeinstellungen"
 
 #: base/templates/base/base.html:219
-#: templates/django_registration/registration_disallowed.html:7
+#: templates/django_registration/registration_disallowed.html:6
 msgid "This is test environment, registration is not allowed. Go to"
 msgstr ""
 "Dies ist eine Testumgebung, Registrierung ist nicht erlaubt. Gehen Sie zu"
@@ -906,7 +920,7 @@ msgid "Create simple and fast outlines"
 msgstr "Erstellen Sie einfache und schnelle Pläne"
 
 #: base/templates/base/base.html:230 base/templates/base/base.html:240
-#: templates/two_factor/_wizard_forms.html:12
+#: templates/two_factor/core/login.html:8
 msgid "Don't have an account? "
 msgstr "Haben Sie kein Konto? "
 
@@ -1225,7 +1239,7 @@ msgstr "Dieser Vorgang kann nicht rückgängig gemacht werden!"
 #: base/templates/base/new_outline/new_outline_initial_period2.html:415
 #: base/templates/base/new_outline/new_outline_initial_period2.html:441
 #: base/templates/base/user/add_world.html:25
-#: base/templates/base/user/restore.html:21
+#: base/templates/base/user/restore.html:19
 #: shipments/templates/my_shipments.html:78
 msgid "Processing..."
 msgstr "Verarbeitung..."
@@ -2722,13 +2736,13 @@ msgstr ""
 
 #: base/templates/base/user/profile_settings.html:28
 #: base/templates/base/user/profile_settings.html:52
-#: base/templates/base/user/restore.html:13
+#: base/templates/base/user/restore.html:11
 msgid "Username"
 msgstr "Benutzername"
 
 #: base/templates/base/user/profile_settings.html:29
 #: base/templates/base/user/profile_settings.html:57
-#: base/templates/base/user/restore.html:14
+#: base/templates/base/user/restore.html:13
 msgid "Email address"
 msgstr "E-Mail-Adresse"
 
@@ -2776,16 +2790,16 @@ msgstr "Premium-Gültigkeit"
 msgid "Contact with admin to change your email address. "
 msgstr "Kontaktieren Sie den Administrator, um Ihre E-Mail-Adresse zu ändern. "
 
-#: base/templates/base/user/restore.html:4
-#: base/templates/base/user/restore.html:12
+#: base/templates/base/user/restore.html:6
+#: base/templates/base/user/restore.html:9
 msgid "Account recovery"
 msgstr ""
 
-#: base/templates/base/user/restore.html:9
+#: base/templates/base/user/restore.html:7
 msgid "Link already expired"
 msgstr ""
 
-#: base/templates/base/user/restore.html:22
+#: base/templates/base/user/restore.html:20
 msgid "Recover my account"
 msgstr ""
 
@@ -3014,18 +3028,18 @@ msgstr ""
 "Ops, ein Serverfehler ist aufgetreten. Bitte versuchen Sie es in einem "
 "Moment erneut und wenn das nicht hilft, kontaktieren Sie die Verwaltung."
 
-#: templates/django_registration/activation_complete.html:7
+#: templates/django_registration/activation_complete.html:6
 msgid "Congratulations, account was activated, you can log in!"
 msgstr "Glückwunsch, das Konto wurde aktiviert, Sie können sich anmelden!"
 
-#: templates/django_registration/activation_complete.html:10
+#: templates/django_registration/activation_complete.html:8
 msgid ""
 "You can optionally enable two factor authentication in tab 'My account'."
 msgstr ""
 "Sie können optional die Zwei-Faktor-Authentifizierung im Tab 'Mein Konto' "
 "aktivieren."
 
-#: templates/django_registration/activation_complete.html:11
+#: templates/django_registration/activation_complete.html:9
 msgid ""
 "You can change the language version and log in and out by expanding <b>Menu</"
 "b> in the navigation bar."
@@ -3033,7 +3047,7 @@ msgstr ""
 "Sie können die Sprachversion ändern und sich an- und abmelden, indem Sie das "
 "<b>Menü</b> in der Navigationsleiste erweitern."
 
-#: templates/django_registration/activation_complete.html:12
+#: templates/django_registration/activation_complete.html:10
 msgid ""
 "To create a first outline, go to the tab <span class=\"md-error\">Create new "
 "outline</span>."
@@ -3041,7 +3055,7 @@ msgstr ""
 "Um eine erste Planung zu erstellen, gehen Sie zum Tab <span class=\"md-"
 "error\">Neue Planung erstellen</span>."
 
-#: templates/django_registration/activation_complete.html:13
+#: templates/django_registration/activation_complete.html:11
 msgid ""
 "Don't forget to join <b><a class='plausible-event-name=TWP+Auth+Click "
 "plausible-event-action=open plausible-event-target=discord' target='_blank' "
@@ -3053,11 +3067,11 @@ msgstr ""
 "href='https://discord.gg/g5pcsCteCT'>Discord</a></b> beizutreten, dort "
 "finden Sie alle Hilfe und können Vorschläge machen und Bugs melden."
 
-#: templates/django_registration/activation_complete.html:14
+#: templates/django_registration/activation_complete.html:15
 msgid "You should start by reading:"
 msgstr "Sie sollten mit dem Lesen beginnen:"
 
-#: templates/django_registration/activation_complete.html:15
+#: templates/django_registration/activation_complete.html:16
 msgid "The test world that is first steps with Planer"
 msgstr "Die Testwelt, die erste Schritte mit dem Planer ist"
 
@@ -3114,25 +3128,43 @@ msgstr ""
 "aktiviert ist, der Link bereits abgelaufen ist oder der Benutzername keinem "
 "Benutzerkonto entspricht."
 
-#: templates/django_registration/activation_form.html:12
+#: templates/django_registration/activation_form.html:11
 msgid "Code: "
 msgstr "Code: "
 
-#: templates/django_registration/activation_form.html:16
+#: templates/django_registration/activation_form.html:17
+#: templates/django_registration/activation_resend_form.html:5
+#: templates/django_registration/registration_form.html:18
+#: templates/registration/password_reset_done.html:9
+#: templates/registration/password_reset_form.html:13
+#: templates/two_factor/core/login.html:9
+msgid "Resend activation email"
+msgstr "Aktivierungs-E-Mail erneut senden"
+
+#: templates/django_registration/activation_form.html:17
+#: templates/django_registration/activation_resend_done.html:9
+#: templates/django_registration/activation_resend_form.html:12
+#: templates/django_registration/registration_form.html:18
+#: templates/registration/password_reset_confirm.html:15
+#: templates/registration/password_reset_form.html:6
+#: templates/two_factor/core/login.html:9
+msgid "Password recovery"
+msgstr "Passwort-Wiederherstellung"
+
+#: templates/django_registration/activation_form.html:20
+#: templates/django_registration/activation_form.html:28
 msgid "Activate account"
 msgstr "Konto aktivieren"
 
 #: templates/django_registration/activation_form.html:21
-#: templates/django_registration/activation_resend_form.html:7
-#: templates/django_registration/registration_form.html:19
-msgid "Resend activation email"
-msgstr "Aktivierungs-E-Mail erneut senden"
+msgid "Click the button below to activate your account."
+msgstr "Klicke auf die Schaltfläche unten, um dein Konto zu aktivieren."
 
-#: templates/django_registration/activation_resend_done.html:7
+#: templates/django_registration/activation_resend_done.html:6
 msgid "Activation email sent."
 msgstr "Aktivierungs-E-Mail gesendet."
 
-#: templates/django_registration/activation_resend_done.html:8
+#: templates/django_registration/activation_resend_done.html:7
 msgid ""
 "If a not activated account exists with the email you entered, you should "
 "receive a new activation link shortly. The link is valid for 24h. Please "
@@ -3144,13 +3176,7 @@ msgstr ""
 "24 Stunden gültig. Bitte prüfen Sie auch Ihren Spam-Ordner. Wenn Ihr Konto "
 "bereits aktiv ist, verwenden Sie stattdessen die Passwort-Wiederherstellung."
 
-#: templates/django_registration/activation_resend_done.html:9
-#: templates/django_registration/registration_form.html:18
-#: templates/two_factor/_wizard_forms.html:13
-msgid "Password recovery"
-msgstr "Passwort-Wiederherstellung"
-
-#: templates/django_registration/activation_resend_form.html:8
+#: templates/django_registration/activation_resend_form.html:6
 msgid ""
 "Enter the email address you registered with. If your account is not "
 "activated yet, we will send you a new activation link."
@@ -3159,15 +3185,15 @@ msgstr ""
 "Ihr Konto noch nicht aktiviert ist, senden wir Ihnen einen neuen "
 "Aktivierungslink."
 
-#: templates/django_registration/activation_resend_form.html:11
+#: templates/django_registration/activation_resend_form.html:9
 msgid "Send activation email"
 msgstr "Aktivierungs-E-Mail senden"
 
-#: templates/django_registration/registration_complete.html:7
+#: templates/django_registration/registration_complete.html:6
 msgid "Congratulations, you have successfully registered!"
 msgstr "Glückwunsch, Sie haben sich erfolgreich registriert!"
 
-#: templates/django_registration/registration_complete.html:9
+#: templates/django_registration/registration_complete.html:7
 msgid ""
 "Please check you email, you should get activation url in a second. The link "
 "is valid for 24h."
@@ -3175,15 +3201,15 @@ msgstr ""
 "Bitte überprüfen Sie Ihre E-Mail, Sie sollten in einer Sekunde die "
 "Aktivierungs-URL erhalten. Der Link ist 24 Stunden gültig."
 
-#: templates/django_registration/registration_complete.html:12
+#: templates/django_registration/registration_complete.html:9
 msgid "Didn't get the email? Check your spam folder or"
 msgstr "Keine E-Mail erhalten? Prüfen Sie Ihren Spam-Ordner oder"
 
-#: templates/django_registration/registration_complete.html:12
+#: templates/django_registration/registration_complete.html:9
 msgid "resend activation email"
 msgstr "fordern Sie die Aktivierungs-E-Mail erneut an"
 
-#: templates/django_registration/registration_disallowed.html:9
+#: templates/django_registration/registration_disallowed.html:7
 msgid ""
 "Please investigate full domain url, the only environment with registration "
 "allowed is production under"
@@ -3197,11 +3223,16 @@ msgstr ""
 "Treten Sie jetzt kostenlos bei und erstellen Sie professionelle Tribal Wars-"
 "Planungen."
 
-#: templates/django_registration/registration_form.html:13
+#: templates/django_registration/registration_form.html:11
+msgid "Create a free account and start planning your outlines."
+msgstr ""
+"Erstelle ein kostenloses Konto und beginne, deine Planungen zu erstellen."
+
+#: templates/django_registration/registration_form.html:14
 msgid "Create an account"
 msgstr "Ein Konto erstellen"
 
-#: templates/django_registration/registration_form.html:16
+#: templates/django_registration/registration_form.html:17
 msgid "Already registered?"
 msgstr "Bereits registriert?"
 
@@ -3345,35 +3376,61 @@ msgstr ""
 "Wenn Sie Fragen haben, können Sie uns kontaktieren unter: "
 "rafal.safin@rafsaf.pl"
 
-#: templates/registration/password_change_done.html:7
+#: templates/registration/password_change_done.html:6
 #: templates/registration/password_reset_complete.html:6
 msgid "You have successfully changed your password."
 msgstr "Sie haben Ihr Passwort erfolgreich geändert."
 
-#: templates/registration/password_change_done.html:8
-#: templates/registration/password_reset_complete.html:7
-#: templates/registration/password_reset_confirm.html:26
-#: templates/registration/password_reset_done.html:9
+#: templates/registration/password_change_done.html:7
+msgid "Your password was changed."
+msgstr "Ihr Passwort wurde geändert."
+
+#: templates/registration/password_change_done.html:10
 msgid "Back to home page"
 msgstr "Zurück zur Startseite"
 
-#: templates/registration/password_change_form.html:16
+#: templates/registration/password_change_form.html:6
+#: templates/registration/password_change_form.html:10
 msgid "Change password"
 msgstr "Passwort ändern"
 
-#: templates/registration/password_reset_confirm.html:18
+#: templates/registration/password_change_form.html:7
+msgid ""
+"Please enter your old password, for security’s sake, and then enter your new "
+"password twice so we can verify you typed it in correctly."
+msgstr "Aus Sicherheitsgründen bitte zuerst das alte Passwort und darunter dann zweimal das neue Passwort eingeben, um sicherzustellen, dass es es korrekt eingegeben wurde."
+
+#: templates/registration/password_reset_complete.html:7
+msgid "Your password has been set.  You may go ahead and log in now."
+msgstr "Ihr Passwort wurde zurückgesetzt. Sie können sich nun anmelden."
+
+#: templates/registration/password_reset_confirm.html:7
+#: templates/registration/password_reset_confirm.html:11
 msgid "Set password"
 msgstr "Passwort festlegen"
 
-#: templates/registration/password_reset_confirm.html:25
-msgid "Sorry, Resource Not Found."
-msgstr "Entschuldigung, Ressource nicht gefunden."
+#: templates/registration/password_reset_confirm.html:8
+msgid ""
+"Please enter your new password twice so we can verify you typed it in "
+"correctly."
+msgstr "Bitte geben Sie Ihr neues Passwort zweimal ein, damit wir überprüfen können, ob es richtig eingetippt wurde."
 
-#: templates/registration/password_reset_done.html:7
+#: templates/registration/password_reset_confirm.html:16
+msgid ""
+"The password reset link was invalid, possibly because it has already been "
+"used.  Please request a new password reset."
+msgstr "Der Link zum Zurücksetzen Ihres Passworts ist ungültig, wahrscheinlich weil er schon einmal benutzt wurde. Bitte setzen Sie Ihr Passwort erneut zurück."
+
+#: templates/registration/password_reset_confirm.html:17
+#: templates/registration/password_reset_form.html:10
+msgid "Reset password"
+msgstr "Passwort zurücksetzen"
+
+#: templates/registration/password_reset_done.html:6
 msgid "Password reset sent."
 msgstr ""
 
-#: templates/registration/password_reset_done.html:8
+#: templates/registration/password_reset_done.html:7
 msgid ""
 "We’ve emailed you instructions for setting your password. If an account "
 "exists with the email you entered, You should receive them shortly. If you "
@@ -3400,9 +3457,11 @@ msgstr ""
 "zurücksetzen müssen, besuchen Sie bitte plemiona-planer.pl und fordern Sie "
 "eine weitere Zurücksetzung an."
 
-#: templates/registration/password_reset_form.html:17
-msgid "Reset password"
-msgstr "Passwort zurücksetzen"
+#: templates/registration/password_reset_form.html:7
+msgid ""
+"Forgotten your password? Enter your email address below, and we’ll email "
+"instructions for setting a new one."
+msgstr "Passwort vergessen? Einfach die E-Mail-Adresse unten eingeben und den Anweisungen zum Zurücksetzen des Passworts in der E-Mail folgen."
 
 #: templates/registration/password_reset_subject.txt:2
 msgid ""
@@ -3795,6 +3854,9 @@ msgstr "FAKE senden"
 #: utils/send_text.py:20
 msgid "Send RUIN"
 msgstr "RUINE senden"
+
+#~ msgid "Sorry, Resource Not Found."
+#~ msgstr "Entschuldigung, Ressource nicht gefunden."
 
 #~ msgid "MAX number of catapults in one ruin attack:"
 #~ msgstr "MAX Anzahl von Katapulten in einem Ruinenangriff:"
