@@ -101,6 +101,8 @@ class AdminUser(UserAdmin):
 
     @admin.display(description="Profile")
     def custom_profile(self, obj):
+        if not hasattr(obj, "profile"):
+            return "-"
         link = reverse("admin:base_profile_change", args=[obj.profile.pk])
         return format_html('<a href="{}">{}</a>', link, obj.profile.pk)
 
