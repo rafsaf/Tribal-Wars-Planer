@@ -70,6 +70,7 @@ def test_runcronjobs___startup_commands_and_jobs_registered() -> None:
         "inactiveusersdelete",
         "processdeletedusers",
         "inactiveaccountsremove",
+        "inactiveaccountsdelete",
         "refreshplausiblescriptcache",
         "sesstatistics",
         "calculatepaymentfee",
@@ -103,6 +104,15 @@ def test_runcronjobs___inactiveaccountsremove_registered_on_weekdays_12_to_15() 
     }
 
 
+def test_runcronjobs___inactiveaccountsdelete_registered_daily_at_12() -> None:
+    _run_cronjobs()
+
+    jobs = _jobs("inactiveaccountsdelete")
+    assert len(jobs) == 1
+    assert jobs[0].unit == "days"
+    assert jobs[0].at_time == datetime.time(12, 0)
+
+
 def test_runcronjobs___inactiveaccountsremove_runs_once_per_business_hour() -> None:
     fired: list[datetime.datetime] = []
 
@@ -123,10 +133,26 @@ def test_runcronjobs___inactiveaccountsremove_runs_once_per_business_hour() -> N
 
     expected = [
         datetime.datetime(2026, 12, day, hour, 0)
-        for day in (21, 22, 23, 24, 25, 28)
+        for day in (21, 22, 23, 28)
         for hour in range(12, 16)
     ]
+    # 24 and 25 dec are public holidays
     assert fired == expected
+
+
+@pytest.mark.parametrize(
+    ("day", "holiday"),
+    [
+        (datetime.date(2026, 12, 25), True),
+        (datetime.date(2027, 1, 1), True),
+        (datetime.date(2026, 4, 3), True),
+        (datetime.date(2026, 4, 6), True),
+        (datetime.date(2026, 4, 7), False),
+        (datetime.date(2026, 12, 28), False),
+    ],
+)
+def test_is_public_holiday(day: datetime.date, holiday: bool) -> None:
+    assert runcronjobs.is_public_holiday(day) is holiday
 
 
 def test_runcronjobs___loop_runs_pending_until_exit() -> None:

@@ -4,9 +4,12 @@
 import logging
 import signal
 import threading
+from collections.abc import Callable
+from datetime import date, timedelta
 from types import FrameType
 
 import schedule
+from dateutil.easter import easter
 from django.conf import settings
 from django.core.management import call_command
 from django.core.management.base import BaseCommand
@@ -21,6 +24,25 @@ exit_event = threading.Event()
 def quit(sig: int, frame: FrameType | None) -> None:
     log.info("interrupted by %s, shutting down", sig)
     exit_event.set()
+
+
+# common in Europe: new year, labour day, christmas eve to boxing day, new year's eve
+FIXED_HOLIDAYS = {(1, 1), (5, 1), (12, 24), (12, 25), (12, 26), (12, 31)}
+
+
+def is_public_holiday(day: date) -> bool:
+    # good friday, easter monday
+    return (day.month, day.day) in FIXED_HOLIDAYS or day in (
+        easter(day.year) - timedelta(days=2),
+        easter(day.year) + timedelta(days=1),
+    )
+
+
+def run_threaded_unless_holiday(job_func: Callable[[], None], **kwargs) -> None:
+    if is_public_holiday(date.today()):
+        log.info("public holiday, skipping %s", kwargs.get("command_name"))
+        return
+    run_threaded(job_func, **kwargs)
 
 
 class Command(BaseCommand):
@@ -52,11 +74,14 @@ class Command(BaseCommand):
             schedule.every().hour.do(
                 run_threaded, call_command, command_name="processdeletedusers"
             )
+            schedule.every().day.at("12:00").do(
+                run_threaded, call_command, command_name="inactiveaccountsdelete"
+            )
             # business hours, process local time (UTC in container)
             for day in ("monday", "tuesday", "wednesday", "thursday", "friday"):
                 for hour in range(12, 16):
                     getattr(schedule.every(), day).at(f"{hour:02d}:00").do(
-                        run_threaded,
+                        run_threaded_unless_holiday,
                         call_command,
                         command_name="inactiveaccountsremove",
                     )

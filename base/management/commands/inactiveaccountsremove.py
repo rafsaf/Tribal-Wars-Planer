@@ -9,7 +9,7 @@ from django.conf import settings
 from django.contrib.auth.models import User
 from django.core.mail import send_mail
 from django.core.management.base import BaseCommand
-from django.db.models import F, Q
+from django.db.models import F, Q, QuerySet
 from django.template.loader import render_to_string
 from django.utils import timezone, translation
 
@@ -20,37 +20,29 @@ from base.models import Profile
 log = logging.getLogger(__name__)
 
 
+def inactive_candidates(now: datetime) -> QuerySet[User]:
+    inactive_before = now - timedelta(days=settings.INACTIVE_ACCOUNT_AFTER_DAYS)
+    return User.objects.filter(
+        Q(last_login__lt=inactive_before)
+        | Q(last_login__isnull=True, date_joined__lt=inactive_before),
+        is_active=True,
+        is_staff=False,
+        is_superuser=False,
+        profile__deleted_at__isnull=True,
+    ).exclude(profile__validity_date__gte=timezone.localdate(now))
+
+
 class Command(BaseCommand):
-    help = "Warn and then delete accounts inactive for a long time"
+    help = "Warn accounts inactive for a long time about removal"
 
     @job_logs_and_metrics(log)
     def handle(self, *args, **options) -> None:
         now = timezone.now()
-        inactive_before = now - timedelta(days=settings.INACTIVE_ACCOUNT_AFTER_DAYS)
-        # by local date, same as removal_date in the email
-        removal_day = timezone.localdate(now) - timedelta(
-            days=settings.INACTIVE_ACCOUNT_REMOVAL_DAYS
-        )
-
-        candidates = User.objects.filter(
-            Q(last_login__lt=inactive_before)
-            | Q(last_login__isnull=True, date_joined__lt=inactive_before),
-            is_active=True,
-            is_staff=False,
-            is_superuser=False,
-            profile__deleted_at__isnull=True,
-        ).exclude(profile__validity_date__gte=timezone.localdate())
-
-        expired = candidates.filter(
-            Q(last_login__isnull=True)
-            | Q(last_login__lt=F("profile__inactivity_warning_sent_at")),
-            profile__inactivity_warning_sent_at__date__lte=removal_day,
-        )
-        deleted = expired.delete()
-        log.info(deleted)
+        today = timezone.localdate(now)
+        candidates = inactive_candidates(now)
 
         sent_today = Profile.objects.filter(
-            inactivity_warning_sent_at__date=timezone.localdate(now)
+            inactivity_warning_sent_at__date=today
         ).count()
         limit = settings.INACTIVE_ACCOUNT_MAX_EMAILS_PER_DAY - sent_today
         if limit <= 0:
