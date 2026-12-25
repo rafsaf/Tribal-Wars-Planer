@@ -5,7 +5,7 @@ import logging
 import signal
 import threading
 from collections.abc import Callable
-from datetime import date, timedelta
+from datetime import date
 from types import FrameType
 
 import schedule
@@ -26,16 +26,27 @@ def quit(sig: int, frame: FrameType | None) -> None:
     exit_event.set()
 
 
-# common in Europe: new year, labour day, christmas eve to boxing day, new year's eve
-FIXED_HOLIDAYS = {(1, 1), (5, 1), (12, 24), (12, 25), (12, 26), (12, 31)}
+FIXED_HOLIDAYS = {
+    (1, 1),
+    (1, 6),
+    (5, 1),
+    (5, 3),
+    (8, 15),
+    (11, 1),
+    (11, 11),
+    (12, 24),
+    (12, 25),
+    (12, 26),
+    (12, 31),
+}
+# good friday, easter monday, ascension, whit monday, corpus christi
+EASTER_OFFSETS = (-2, 1, 39, 50, 60)
 
 
 def is_public_holiday(day: date) -> bool:
-    # good friday, easter monday
-    return (day.month, day.day) in FIXED_HOLIDAYS or day in (
-        easter(day.year) - timedelta(days=2),
-        easter(day.year) + timedelta(days=1),
-    )
+    return (day.month, day.day) in FIXED_HOLIDAYS or (
+        day - easter(day.year)
+    ).days in EASTER_OFFSETS
 
 
 def run_threaded_unless_holiday(job_func: Callable[[], None], **kwargs) -> None:
