@@ -4,9 +4,12 @@
 import logging
 import signal
 import threading
+from collections.abc import Callable
+from datetime import date
 from types import FrameType
 
 import schedule
+from dateutil.easter import easter
 from django.conf import settings
 from django.core.management import call_command
 from django.core.management.base import BaseCommand
@@ -21,6 +24,36 @@ exit_event = threading.Event()
 def quit(sig: int, frame: FrameType | None) -> None:
     log.info("interrupted by %s, shutting down", sig)
     exit_event.set()
+
+
+FIXED_HOLIDAYS = {
+    (1, 1),
+    (1, 6),
+    (5, 1),
+    (5, 3),
+    (8, 15),
+    (11, 1),
+    (11, 11),
+    (12, 24),
+    (12, 25),
+    (12, 26),
+    (12, 31),
+}
+# good friday, easter monday, ascension, whit monday, corpus christi
+EASTER_OFFSETS = (-2, 1, 39, 50, 60)
+
+
+def is_public_holiday(day: date) -> bool:
+    return (day.month, day.day) in FIXED_HOLIDAYS or (
+        day - easter(day.year)
+    ).days in EASTER_OFFSETS
+
+
+def run_threaded_unless_holiday(job_func: Callable[[], None], **kwargs) -> None:
+    if is_public_holiday(date.today()):
+        log.info("public holiday, skipping %s", kwargs.get("command_name"))
+        return
+    run_threaded(job_func, **kwargs)
 
 
 class Command(BaseCommand):
@@ -52,11 +85,14 @@ class Command(BaseCommand):
             schedule.every().hour.do(
                 run_threaded, call_command, command_name="processdeletedusers"
             )
+            schedule.every().day.at("12:00").do(
+                run_threaded, call_command, command_name="inactiveaccountsdelete"
+            )
             # business hours, process local time (UTC in container)
             for day in ("monday", "tuesday", "wednesday", "thursday", "friday"):
                 for hour in range(12, 16):
                     getattr(schedule.every(), day).at(f"{hour:02d}:00").do(
-                        run_threaded,
+                        run_threaded_unless_holiday,
                         call_command,
                         command_name="inactiveaccountsremove",
                     )

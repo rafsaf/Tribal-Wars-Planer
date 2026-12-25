@@ -487,12 +487,12 @@ def test_inactiveaccountsremove_deletes_after_removal_days(mailoutbox) -> None:
 
     # 23:59 Warsaw on day 6
     with freeze_time("2026-08-30 21:59:00"):
-        call_command("inactiveaccountsremove")
+        call_command("inactiveaccountsdelete")
         assert User.objects.filter(pk=user.pk).exists()
 
     # 00:01 Warsaw on day 7
     with freeze_time("2026-08-30 22:01:00"):
-        call_command("inactiveaccountsremove")
+        call_command("inactiveaccountsdelete")
         assert not User.objects.filter(pk=user.pk).exists()
 
     payment.refresh_from_db()
@@ -514,12 +514,12 @@ def test_inactiveaccountsremove_late_warning_deleted_on_removal_date(
     assert "4 września 2026" in mailoutbox[0].alternatives[0][0]
 
     with freeze_time("2026-09-03 15:00:05"):
-        call_command("inactiveaccountsremove")
+        call_command("inactiveaccountsdelete")
         assert User.objects.filter(pk=user.pk).exists()
 
     # next friday first run, earlier than the warning time of day
     with freeze_time("2026-09-04 12:00:01"):
-        call_command("inactiveaccountsremove")
+        call_command("inactiveaccountsdelete")
         assert not User.objects.filter(pk=user.pk).exists()
 
 
@@ -535,7 +535,7 @@ def test_inactiveaccountsremove_login_after_warning_stops_removal(mailoutbox) ->
     User.objects.filter(pk=user.pk).update(last_login=now + datetime.timedelta(days=1))
 
     with freeze_time("2026-09-01 12:00:00"):
-        call_command("inactiveaccountsremove")
+        call_command("inactiveaccountsdelete")
         assert User.objects.filter(pk=user.pk).exists()
 
 
@@ -689,7 +689,7 @@ def test_inactiveaccountsremove_failed_warning_is_never_retried(
     assert _inactive_errors() == errors_before + 1
 
     with freeze_time("2026-08-31 12:01:00"):
-        call_command("inactiveaccountsremove")
+        call_command("inactiveaccountsdelete")
     assert not User.objects.filter(pk__in=[failing.pk, ok.pk]).exists()
 
 
@@ -786,7 +786,7 @@ def test_inactiveaccountsremove_excluded_users(mailoutbox, no_sleep) -> None:
     assert [m.to[0] for m in mailoutbox] == ["premium_expired@example.com"]
 
     with freeze_time("2026-09-01 12:00:00"):
-        call_command("inactiveaccountsremove")
+        call_command("inactiveaccountsdelete")
     assert set(User.objects.values_list("username", flat=True)) == {
         "superuser",
         "disabled",
@@ -812,7 +812,7 @@ def test_inactiveaccountsremove_not_deleted_when_premium_or_deleted_after_warnin
     Profile.objects.filter(user=self_deleted).update(deleted_at=timezone.now())
 
     with freeze_time("2026-09-01 12:00:00"):
-        call_command("inactiveaccountsremove")
+        call_command("inactiveaccountsdelete")
     assert User.objects.filter(pk__in=[premium.pk, self_deleted.pk]).count() == 2
     assert len(mailoutbox) == 2
 
@@ -830,7 +830,7 @@ def test_inactiveaccountsremove_never_logged_user_deleted(mailoutbox, no_sleep) 
     assert "nie było używane od 23 sierpnia 2024." in mailoutbox[0].alternatives[0][0]
 
     with freeze_time("2026-08-31 12:01:00"):
-        call_command("inactiveaccountsremove")
+        call_command("inactiveaccountsdelete")
     assert not User.objects.filter(pk=user.pk).exists()
 
 
@@ -860,7 +860,7 @@ def test_inactiveaccountsremove_warns_again_after_new_inactivity(
         assert _warned_at(user) == timezone.now()
 
     with freeze_time("2028-09-01 12:02:00"):
-        call_command("inactiveaccountsremove")
+        call_command("inactiveaccountsdelete")
     assert not User.objects.filter(pk=user.pk).exists()
     assert len(mailoutbox) == 2
 
@@ -876,6 +876,16 @@ def test_inactiveaccountsremove_nothing_to_do(mailoutbox, no_sleep) -> None:
     no_sleep.assert_not_called()
     assert _inactive_errors() == errors_before
     assert User.objects.filter(username="active").exists()
+
+
+@freeze_time("2026-08-24 12:00:00")
+def test_inactiveaccountsdelete_sends_no_mail(mailoutbox, no_sleep) -> None:
+    user = _create_user_last_login(
+        "inactive", timezone.now() - datetime.timedelta(days=731)
+    )
+    call_command("inactiveaccountsdelete")
+    assert len(mailoutbox) == 0
+    assert _warned_at(user) is None
 
 
 def test_user_delete_anonymizes_stats() -> None:
